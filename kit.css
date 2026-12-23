@@ -1,12 +1,13 @@
 /* 공통 컴포넌트 (kit.css) — 모든 템플릿이 공유합니다. 값은 전부 tokens.css 의 변수만 씁니다. */
 *,*::before,*::after{box-sizing:border-box}
-.ds-root{font-family:var(--ds-font-sans);font-size:var(--ds-font-size-base);line-height:var(--ds-line-body);color:var(--ds-color-text-primary);background:var(--ds-color-bg-canvas);-webkit-font-smoothing:antialiased}
+.ds-root{font-family:var(--krds-font-family);font-size:var(--krds-font-size-label-md);line-height:var(--krds-line-height-body);color:var(--krds-text-basic);background:var(--krds-background-gray-subtler);-webkit-font-smoothing:antialiased}
 .ds-root h1,.ds-root h2,.ds-root h3,.ds-root p{margin:0}
 
-/* 카드 */
-.ds-card{background:var(--ds-color-bg-surface);border:1px solid var(--ds-color-border-default);border-radius:var(--ds-radius-lg);padding:var(--ds-space-card-padding)}
-.ds-divider{border:0;border-top:1px solid var(--ds-color-border-default);margin:0}
-.ds-divider--v{border:0;border-left:1px solid var(--ds-color-border-default);align-self:stretch}
+/* 카드 — KRDS 에 Card 컴포넌트가 없어 Color System 의 surface/border 와 radius/padding 숫자 토큰으로 구성 */
+.ds-card{background:var(--krds-surface-white);border:var(--krds-border-width-regular) solid var(--krds-border-gray-light);border-radius:var(--krds-radius-medium4);padding:var(--krds-padding-8)}
+/* 구분선 — Color System 의 divider/gray-light */
+.ds-divider{border:0;border-top:var(--krds-border-width-regular) solid var(--krds-divider-gray-light);margin:0}
+.ds-divider--v{border:0;border-left:var(--krds-border-width-regular) solid var(--krds-divider-gray-light);align-self:stretch}
 
 /* 버튼 — KRDS Button. 유형 3(primary/secondary/tertiary) × 크기 5(xl/lg/md/sm/xs) × 상태 4(default/hover/pressed/disabled) */
 .ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--krds-gap-2);height:var(--krds-size-height-8);min-width:var(--krds-button-min-width-lg);padding:0 var(--krds-padding-7);border:var(--krds-border-width-regular) solid transparent;border-radius:var(--krds-radius-medium3);font-family:var(--krds-font-family);font-size:var(--krds-font-size-label-lg);font-weight:var(--krds-font-weight-regular);line-height:var(--krds-line-height-body);cursor:pointer;text-decoration:none;white-space:nowrap}
@@ -26,7 +27,7 @@
 .ds-btn--tertiary:hover{background:var(--krds-button-tertiary-fill-hover)}
 .ds-btn--tertiary:active{background:var(--krds-button-tertiary-fill-pressed)}
 .ds-btn:disabled{background:var(--krds-button-disabled-fill);border-color:transparent;color:var(--krds-text-disabled-on);cursor:not-allowed}
-.ds-btn:focus-visible,.ds-input:focus-visible,.ds-chip:focus-visible{outline:2px solid var(--ds-color-action-primary-bg);outline-offset:var(--krds-focus-ring-offset)}
+.ds-btn:focus-visible,.ds-input:focus-visible,.ds-chip:focus-visible{outline:2px solid var(--krds-border-focus);outline-offset:var(--krds-focus-ring-offset)}
 .ds-btn__icon{flex:none;width:var(--krds-icon-size-lg);height:var(--krds-icon-size-lg);background-color:var(--icon-color,currentColor);-webkit-mask:var(--ico) center/100% 100% no-repeat;mask:var(--ico) center/100% 100% no-repeat}
 .ds-btn--md .ds-btn__icon{width:var(--krds-icon-size-md);height:var(--krds-icon-size-md)}
 .ds-btn--sm .ds-btn__icon,.ds-btn--xs .ds-btn__icon{width:var(--krds-icon-size-sm);height:var(--krds-icon-size-sm)}
@@ -44,7 +45,7 @@
 .ds-btn-text:hover{background:var(--krds-button-text-fill-hover)}
 .ds-btn-text:active{background:var(--krds-button-text-fill-pressed)}
 .ds-btn-text:disabled{background:var(--krds-button-text-fill);color:var(--krds-text-disabled);cursor:not-allowed}
-.ds-btn-text:focus-visible{outline:2px solid var(--ds-color-action-primary-bg);outline-offset:var(--krds-focus-ring-offset)}
+.ds-btn-text:focus-visible{outline:2px solid var(--krds-border-focus);outline-offset:var(--krds-focus-ring-offset)}
 
 /* 입력 필드 — KRDS 규칙: 라벨 → 박스 → 메시지 사이 간격 8 (gap/3) */
 .ds-field{display:flex;flex-direction:column;gap:var(--krds-gap-3);min-width:0;font-family:var(--krds-font-family)}
@@ -133,7 +134,7 @@ textarea.ds-input:focus{padding:calc(var(--krds-padding-5) - 1px) calc(var(--krd
 .ds-choice--radio>input:disabled:checked+.ds-choice__box::after{background:var(--krds-element-disabled-dark)}
 .ds-choice>input[type="checkbox"]:disabled:indeterminate+.ds-choice__box::after{background:var(--krds-element-disabled-dark)}
 .ds-choice:has(>input:disabled) .ds-choice__text,.ds-choice:has(>input:disabled) .ds-choice__hint{color:var(--krds-text-disabled)}
-.ds-choice>input:focus-visible+.ds-choice__box{outline:2px solid var(--ds-color-action-primary-bg);outline-offset:var(--krds-focus-ring-offset)}
+.ds-choice>input:focus-visible+.ds-choice__box{outline:2px solid var(--krds-border-focus);outline-offset:var(--krds-focus-ring-offset)}
 .ds-choice .more{margin-left:auto;color:var(--krds-text-subtle)}
 /* 정렬형 라디오 — KRDS Radio_button sorting (텍스트 토글). 선택되면 밑줄 */
 .ds-sorting{display:inline-flex;align-items:center;padding:0 var(--krds-padding-2);gap:var(--krds-gap-1);border:var(--krds-border-width-regular) solid var(--krds-border-transparency);border-radius:var(--krds-radius-small2);background:var(--krds-action-secondary);color:var(--krds-text-basic);font-family:var(--krds-font-family);font-size:var(--krds-font-size-label-md);line-height:var(--krds-line-height-body);cursor:pointer;position:relative}
@@ -142,13 +143,33 @@ textarea.ds-input:focus{padding:calc(var(--krds-padding-5) - 1px) calc(var(--krd
 .ds-sorting:active{background:var(--krds-action-secondary-pressed)}
 .ds-sorting:has(>input:checked){background:var(--krds-action-secondary-selected);text-decoration:underline}
 .ds-sorting--sm{padding:0 var(--krds-padding-1);font-size:var(--krds-font-size-label-sm)}
-.ds-sorting:has(>input:focus-visible){outline:2px solid var(--ds-color-action-primary-bg);outline-offset:var(--krds-focus-ring-offset)}
+.ds-sorting:has(>input:focus-visible){outline:2px solid var(--krds-border-focus);outline-offset:var(--krds-focus-ring-offset)}
 
-/* 칩(필터)·배지 */
-.ds-chip{display:inline-flex;align-items:center;height:var(--ds-control-sm);padding:0 var(--ds-space-component-gap-sm);border:1px solid transparent;border-radius:999px;background:var(--ds-color-bg-subtle);color:var(--ds-color-text-secondary);font:inherit;font-size:var(--ds-font-size-sm);cursor:pointer}
-.ds-chip:hover{color:var(--ds-color-text-primary)}
-.ds-chip[aria-pressed="true"]{background:var(--ds-color-action-primary-bg);color:var(--ds-color-action-primary-text)}
-.ds-badge{display:inline-flex;align-items:center;height:20px;padding:0 var(--ds-space-component-gap-xs);border-radius:var(--ds-radius-sm);font-size:var(--ds-font-size-xs);font-weight:var(--ds-font-weight-medium);background:var(--ds-color-status-info-bg);color:var(--ds-color-status-info-fg)}
-.ds-badge--success{background:var(--ds-color-status-success-bg);color:var(--ds-color-status-success-fg)}
-.ds-badge--warning{background:var(--ds-color-status-warning-bg);color:var(--ds-color-status-warning-fg)}
-.ds-badge--danger{background:var(--ds-color-status-danger-bg);color:var(--ds-color-status-danger-fg)}
+/* 칩 — KRDS Chip (single / multi). 크기 3종(lg 56 · md 48 · sm 40), 상태: 기본 · 선택(aria-pressed) · 비활성 */
+.ds-chip{display:inline-flex;align-items:center;justify-content:center;gap:var(--krds-gap-2);height:var(--krds-size-height-8);padding:0 var(--krds-padding-6);border:var(--krds-border-width-regular) solid var(--krds-border-gray);border-radius:var(--krds-radius-medium3);background:var(--krds-action-white);color:var(--krds-text-basic);font-family:var(--krds-font-family);font-size:var(--krds-font-size-label-lg);font-weight:var(--krds-font-weight-regular);line-height:var(--krds-line-height-body);cursor:pointer;white-space:nowrap;overflow:clip}
+.ds-chip--md{height:var(--krds-size-height-7);padding:0 var(--krds-padding-5);border-radius:var(--krds-radius-medium2);font-size:var(--krds-font-size-label-md)}
+.ds-chip--sm{height:var(--krds-size-height-6);padding:0 var(--krds-padding-4);border-radius:var(--krds-radius-medium1);font-size:var(--krds-font-size-label-sm)}
+.ds-chip[aria-pressed="true"]{background:var(--krds-action-primary-selected);border-color:var(--krds-border-primary);color:var(--krds-text-primary)}
+.ds-chip:disabled{background:var(--krds-action-disabled);border-color:var(--krds-border-disabled);color:var(--krds-text-disabled-on);cursor:not-allowed}
+/* 멀티 칩: 체크 표시가 항상 앞에 붙는다. 기본은 회색, 선택되면 파란색, 비활성은 어두운 회색 */
+.ds-chip--multi::before{content:"";flex:none;width:var(--krds-chip-check-size);height:var(--krds-chip-check-size);background-color:var(--krds-element-disabled-dark);-webkit-mask:var(--krds-icon-chip-check) center/100% 100% no-repeat;mask:var(--krds-icon-chip-check) center/100% 100% no-repeat}
+.ds-chip--multi[aria-pressed="true"]::before{background-color:var(--krds-element-primary)}
+.ds-chip--multi:disabled::before{background-color:var(--krds-text-disabled-on)}
+/* 싱글 칩: 선택되면 체크가 앞에 나타난다 */
+.ds-chip:not(.ds-chip--multi)[aria-pressed="true"]::before{content:"";flex:none;width:var(--krds-chip-check-size);height:var(--krds-chip-check-size);background-color:var(--krds-element-primary);-webkit-mask:var(--krds-icon-chip-check) center/100% 100% no-repeat;mask:var(--krds-icon-chip-check) center/100% 100% no-repeat}
+.ds-chip:focus-visible{outline:2px solid var(--krds-border-focus);outline-offset:var(--krds-focus-ring-offset)}
+/* 배지 — KRDS Badge. 유형 3종(outline · solid · solid-pastel) × 색 7종(primary · secondary · tertiary · point · danger · warning · success · info) × 크기 2종 */
+.ds-badge{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:var(--krds-badge-height-lg);padding:0 var(--krds-badge-padding);border:var(--krds-border-width-regular) solid transparent;border-radius:var(--krds-radius-small2);font-family:var(--krds-font-family);font-size:var(--krds-font-size-label-md);font-weight:var(--krds-font-weight-regular);line-height:var(--krds-line-height-body);white-space:nowrap;--b-fill:var(--krds-element-primary);--b-pastel:var(--krds-element-primary-lighter);--b-text:var(--krds-text-primary);--b-line:var(--krds-border-primary)}
+.ds-badge--md{height:var(--krds-badge-height-md);font-size:var(--krds-font-size-label-sm)}
+.ds-badge--secondary{--b-fill:var(--krds-element-secondary);--b-pastel:var(--krds-element-secondary-lighter);--b-text:var(--krds-text-secondary);--b-line:var(--krds-element-secondary)}
+.ds-badge--tertiary{--b-fill:var(--krds-element-gray);--b-pastel:var(--krds-element-gray-light);--b-text:var(--krds-text-subtle);--b-line:var(--krds-element-gray-dark)}
+.ds-badge--point{--b-fill:var(--krds-element-point);--b-pastel:var(--krds-element-point-lighter);--b-text:var(--krds-text-point);--b-line:var(--krds-element-point)}
+.ds-badge--danger{--b-fill:var(--krds-element-danger);--b-pastel:var(--krds-element-danger-lighter);--b-text:var(--krds-text-danger);--b-line:var(--krds-element-danger)}
+.ds-badge--warning{--b-fill:var(--krds-element-warning);--b-pastel:var(--krds-element-warning-lighter);--b-text:var(--krds-text-warning);--b-line:var(--krds-border-warning)}
+.ds-badge--success{--b-fill:var(--krds-element-success);--b-pastel:var(--krds-element-success-lighter);--b-text:var(--krds-text-success);--b-line:var(--krds-element-success)}
+.ds-badge--info{--b-fill:var(--krds-element-information);--b-pastel:var(--krds-element-information-lighter);--b-text:var(--krds-text-information);--b-line:var(--krds-element-information)}
+.ds-badge--outline{background:transparent;color:var(--b-text);border-color:var(--b-line)}
+.ds-badge--solid{background:var(--b-fill);color:var(--krds-text-inverse-static)}
+.ds-badge--solid.ds-badge--warning{color:var(--krds-text-static)}
+.ds-badge--pastel{background:var(--b-pastel);color:var(--b-text)}
+.ds-badge--disabled{background:var(--krds-element-disabled-light);color:var(--krds-text-disabled-on);border-color:transparent}

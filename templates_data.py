@@ -237,11 +237,11 @@ LIST = dict(
     markup='''<main class="l-page">
   <h1 class="l-title">콘텐츠 탐색</h1>
   <div class="l-chips" role="group" aria-label="카테고리 필터">
-    <button class="ds-chip" type="button" data-cat="all" aria-pressed="true">전체</button>
-    <button class="ds-chip" type="button" data-cat="a" aria-pressed="false">디자인</button>
-    <button class="ds-chip" type="button" data-cat="b" aria-pressed="false">개발</button>
-    <button class="ds-chip" type="button" data-cat="c" aria-pressed="false">기획</button>
-    <button class="ds-chip" type="button" data-cat="d" aria-pressed="false">마케팅</button>
+    <button class="ds-chip ds-chip--md" type="button" data-cat="all" aria-pressed="true">전체</button>
+    <button class="ds-chip ds-chip--md" type="button" data-cat="a" aria-pressed="false">디자인</button>
+    <button class="ds-chip ds-chip--md" type="button" data-cat="b" aria-pressed="false">개발</button>
+    <button class="ds-chip ds-chip--md" type="button" data-cat="c" aria-pressed="false">기획</button>
+    <button class="ds-chip ds-chip--md" type="button" data-cat="d" aria-pressed="false">마케팅</button>
   </div>
   <div class="l-grid" id="l-grid">
     <a class="l-item ds-card" href="#" data-cat="a"><div class="l-thumb" aria-hidden="true"></div><p class="l-name">콘텐츠 제목 1</p><p class="ds-help">디자인 · 3분</p></a>

@@ -76,14 +76,9 @@
 &lt;style&gt;
 /* 1. 토큰 — ds.json 에서 가져온 값 */
 :root{
-  --ds-font-sans:Pretendard, &#x27;Apple SD Gothic Neo&#x27;, &#x27;Noto Sans KR&#x27;, system-ui, sans-serif;
-  --ds-font-size-base:16px;
   --ds-font-size-xl:23px;
   --ds-font-weight-bold:700;
-  --ds-line-body:1.5;
   --ds-line-heading:1.25;
-  --ds-radius-lg:8px;
-  --ds-space-card-padding:24px;
   --ds-space-component-gap-md:16px;
   --ds-space-section-gap:40px;
   --ds-space-stack-group-gap:24px;
@@ -116,28 +111,29 @@
   --krds-padding-5:12px;
   --krds-padding-6:16px;
   --krds-padding-7:20px;
+  --krds-padding-8:24px;
   --krds-radio-dot-lg:12px;
   --krds-radio-dot-md:10px;
   --krds-radio-ring-lg:1.6px;
   --krds-radio-ring-md:1.4px;
   --krds-radius-max:1000px;
   --krds-radius-medium3:8px;
+  --krds-radius-medium4:8px;
   --krds-radius-small1:4px;
   --krds-radius-small2:4px;
   --krds-size-height-3:20px;
   --krds-size-height-4:24px;
   --krds-size-height-8:56px;
-  --ds-color-action-primary-bg:#154cc5;
-  --ds-color-bg-canvas:#f7f7f8;
-  --ds-color-bg-surface:#ffffff;
-  --ds-color-border-default:#bec3cb;
-  --ds-color-text-primary:#181b20;
+  --krds-background-gray-subtler:#f4f5f6;
   --krds-border-disabled:#b1b8be;
+  --krds-border-focus:#256ef4;
   --krds-border-gray-dark:#58616a;
+  --krds-border-gray-light:#cdd1d5;
   --krds-button-disabled-fill:#cdd1d5;
   --krds-button-primary-fill:#256ef4;
   --krds-button-primary-fill-hover:#0b50d0;
   --krds-button-primary-fill-pressed:#083891;
+  --krds-divider-gray-light:#cdd1d5;
   --krds-element-disabled-dark:#8a949e;
   --krds-element-disabled-light:#cdd1d5;
   --krds-element-gray-dark:#58616a;
@@ -151,6 +147,7 @@
   --krds-input-border-error:#de3412;
   --krds-input-surface:#ffffff;
   --krds-input-surface-disabled:#cdd1d5;
+  --krds-surface-white:#ffffff;
   --krds-surface-white-subtler:#ffffff;
   --krds-text-basic:#1e2124;
   --krds-text-bolder:#131416;
@@ -163,17 +160,16 @@
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme=&quot;light&quot;]){
-    --ds-color-action-primary-bg:#5784e6;
-    --ds-color-bg-canvas:#181b20;
-    --ds-color-bg-surface:#2b323a;
-    --ds-color-border-default:#3e4855;
-    --ds-color-text-primary:#f7f7f8;
+    --krds-background-gray-subtler:#131416;
     --krds-border-disabled:#464c53;
+    --krds-border-focus:#256ef4;
     --krds-border-gray-dark:#8a949e;
+    --krds-border-gray-light:#33363d;
     --krds-button-disabled-fill:#33363d;
     --krds-button-primary-fill:#256ef4;
     --krds-button-primary-fill-hover:#0b50d0;
     --krds-button-primary-fill-pressed:#083891;
+    --krds-divider-gray-light:#33363d;
     --krds-element-disabled-dark:#58616a;
     --krds-element-disabled-light:#33363d;
     --krds-element-gray-dark:#8a949e;
@@ -187,6 +183,7 @@
     --krds-input-border-error:#de3412;
     --krds-input-surface:#1e2124;
     --krds-input-surface-disabled:#131416;
+    --krds-surface-white:#000000;
     --krds-surface-white-subtler:#1e2124;
     --krds-text-basic:#f4f5f6;
     --krds-text-bolder:#e6e8ea;
@@ -199,17 +196,16 @@
   }
 }
 [data-theme=&quot;dark&quot;]{
-  --ds-color-action-primary-bg:#5784e6;
-  --ds-color-bg-canvas:#181b20;
-  --ds-color-bg-surface:#2b323a;
-  --ds-color-border-default:#3e4855;
-  --ds-color-text-primary:#f7f7f8;
+  --krds-background-gray-subtler:#131416;
   --krds-border-disabled:#464c53;
+  --krds-border-focus:#256ef4;
   --krds-border-gray-dark:#8a949e;
+  --krds-border-gray-light:#33363d;
   --krds-button-disabled-fill:#33363d;
   --krds-button-primary-fill:#256ef4;
   --krds-button-primary-fill-hover:#0b50d0;
   --krds-button-primary-fill-pressed:#083891;
+  --krds-divider-gray-light:#33363d;
   --krds-element-disabled-dark:#58616a;
   --krds-element-disabled-light:#33363d;
   --krds-element-gray-dark:#8a949e;
@@ -223,6 +219,7 @@
   --krds-input-border-error:#de3412;
   --krds-input-surface:#1e2124;
   --krds-input-surface-disabled:#131416;
+  --krds-surface-white:#000000;
   --krds-surface-white-subtler:#1e2124;
   --krds-text-basic:#f4f5f6;
   --krds-text-bolder:#e6e8ea;
@@ -236,10 +233,10 @@
 
 /* 2. 공통 컴포넌트 */
 *,*::before,*::after{box-sizing:border-box}
-.ds-root{font-family:var(--ds-font-sans);font-size:var(--ds-font-size-base);line-height:var(--ds-line-body);color:var(--ds-color-text-primary);background:var(--ds-color-bg-canvas);-webkit-font-smoothing:antialiased}
+.ds-root{font-family:var(--krds-font-family);font-size:var(--krds-font-size-label-md);line-height:var(--krds-line-height-body);color:var(--krds-text-basic);background:var(--krds-background-gray-subtler);-webkit-font-smoothing:antialiased}
 .ds-root h1,.ds-root h2,.ds-root h3,.ds-root p{margin:0}
-.ds-card{background:var(--ds-color-bg-surface);border:1px solid var(--ds-color-border-default);border-radius:var(--ds-radius-lg);padding:var(--ds-space-card-padding)}
-.ds-divider{border:0;border-top:1px solid var(--ds-color-border-default);margin:0}
+.ds-card{background:var(--krds-surface-white);border:var(--krds-border-width-regular) solid var(--krds-border-gray-light);border-radius:var(--krds-radius-medium4);padding:var(--krds-padding-8)}
+.ds-divider{border:0;border-top:var(--krds-border-width-regular) solid var(--krds-divider-gray-light);margin:0}
 .ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--krds-gap-2);height:var(--krds-size-height-8);min-width:var(--krds-button-min-width-lg);padding:0 var(--krds-padding-7);border:var(--krds-border-width-regular) solid transparent;border-radius:var(--krds-radius-medium3);font-family:var(--krds-font-family);font-size:var(--krds-font-size-label-lg);font-weight:var(--krds-font-weight-regular);line-height:var(--krds-line-height-body);cursor:pointer;text-decoration:none;white-space:nowrap}
 .ds-btn--lg{height:var(--krds-size-height-8)}
 .ds-btn--block{display:flex;width:100%}
@@ -247,7 +244,7 @@
 .ds-btn--primary:hover{background:var(--krds-button-primary-fill-hover)}
 .ds-btn--primary:active{background:var(--krds-button-primary-fill-pressed)}
 .ds-btn:disabled{background:var(--krds-button-disabled-fill);border-color:transparent;color:var(--krds-text-disabled-on);cursor:not-allowed}
-.ds-btn:focus-visible,.ds-input:focus-visible,.ds-chip:focus-visible{outline:2px solid var(--ds-color-action-primary-bg);outline-offset:var(--krds-focus-ring-offset)}
+.ds-btn:focus-visible,.ds-input:focus-visible,.ds-chip:focus-visible{outline:2px solid var(--krds-border-focus);outline-offset:var(--krds-focus-ring-offset)}
 .ds-btn:disabled{--icon-color:var(--krds-icon-disabled-on)}
 .ds-field{display:flex;flex-direction:column;gap:var(--krds-gap-3);min-width:0;font-family:var(--krds-font-family)}
 .ds-label{font-size:var(--krds-font-size-label-sm);font-weight:var(--krds-font-weight-regular);line-height:var(--krds-line-height-body);color:var(--krds-text-basic)}
@@ -294,7 +291,7 @@ textarea.ds-input:focus{padding:calc(var(--krds-padding-5) - 1px) calc(var(--krd
 .ds-choice--radio&gt;input:disabled:checked+.ds-choice__box::after{background:var(--krds-element-disabled-dark)}
 .ds-choice&gt;input[type=&quot;checkbox&quot;]:disabled:indeterminate+.ds-choice__box::after{background:var(--krds-element-disabled-dark)}
 .ds-choice:has(&gt;input:disabled) .ds-choice__text,.ds-choice:has(&gt;input:disabled) .ds-choice__hint{color:var(--krds-text-disabled)}
-.ds-choice&gt;input:focus-visible+.ds-choice__box{outline:2px solid var(--ds-color-action-primary-bg);outline-offset:var(--krds-focus-ring-offset)}
+.ds-choice&gt;input:focus-visible+.ds-choice__box{outline:2px solid var(--krds-border-focus);outline-offset:var(--krds-focus-ring-offset)}
 .ds-choice .more{margin-left:auto;color:var(--krds-text-subtle)}
 
 /* 3. Form 템플릿 */
@@ -381,7 +378,7 @@ textarea.ds-input:focus{padding:calc(var(--krds-padding-5) - 1px) calc(var(--krd
 
       <h2>사용된 토큰</h2>
       <p class="ds-help">값은 라이트 / 다크 순서입니다. 직접 값(hex, px)을 쓰지 말고 변수로 씁니다.</p>
-      <div class="tablewrap"><table class="spec-table"><thead><tr><th>Token</th><th>Value</th><th>사용처</th></tr></thead><tbody><tr><th scope="row"><code>--ds-color-action-primary-bg</code></th><td>#154cc5 / #5784e6</td><td>Semantic/action.primary.bg — 주 버튼 배경</td></tr><tr><th scope="row"><code>--ds-color-bg-canvas</code></th><td>#f7f7f8 / #181b20</td><td>Semantic/bg.canvas — 화면 배경</td></tr><tr><th scope="row"><code>--ds-color-bg-surface</code></th><td>#ffffff / #2b323a</td><td>Semantic/bg.surface — 카드·패널</td></tr><tr><th scope="row"><code>--ds-color-border-default</code></th><td>#bec3cb / #3e4855</td><td>Semantic/border.default — 기본 구분선</td></tr><tr><th scope="row"><code>--ds-color-text-primary</code></th><td>#181b20 / #f7f7f8</td><td>Semantic/text.primary — 본문</td></tr><tr><th scope="row"><code>--ds-font-sans</code></th><td>Pretendard …</td><td>Font/Family/Sans</td></tr><tr><th scope="row"><code>--ds-font-size-base</code></th><td>16px</td><td>Font/Size/base</td></tr><tr><th scope="row"><code>--ds-font-size-xl</code></th><td>23px</td><td>Font/Size/xl</td></tr><tr><th scope="row"><code>--ds-font-weight-bold</code></th><td>700</td><td>Font/Weight/bold</td></tr><tr><th scope="row"><code>--ds-line-body</code></th><td>1.5</td><td>Font/Line height/Body</td></tr><tr><th scope="row"><code>--ds-line-heading</code></th><td>1.25</td><td>Font/Line height/Heading</td></tr><tr><th scope="row"><code>--ds-radius-lg</code></th><td>8px</td><td>Radius/lg</td></tr><tr><th scope="row"><code>--ds-space-card-padding</code></th><td>24px</td><td>Layout/Card Padding — 카드 안쪽 여백</td></tr><tr><th scope="row"><code>--ds-space-component-gap-md</code></th><td>16px</td><td>Layout/Gap/Component Gap-md — 컴포넌트 사이, 좌우 여백</td></tr><tr><th scope="row"><code>--ds-space-section-gap</code></th><td>40px</td><td>Layout/Gap/Section Gap — 페이지 단위 구역 사이</td></tr><tr><th scope="row"><code>--ds-space-stack-group-gap</code></th><td>24px</td><td>Layout/Gap/Stack Group Gap — 그룹(카드·섹션) 사이</td></tr><tr><th scope="row"><code>--krds-border-disabled</code></th><td>#b1b8be / #464c53</td><td>체크박스 비활성 테두리</td></tr><tr><th scope="row"><code>--krds-border-gray-dark</code></th><td>#58616a / #8a949e</td><td>체크박스 기본 테두리</td></tr><tr><th scope="row"><code>--krds-border-width-medium</code></th><td>2px</td><td>테두리 2 (포커스·오류)</td></tr><tr><th scope="row"><code>--krds-border-width-regular</code></th><td>1px</td><td>테두리 1</td></tr><tr><th scope="row"><code>--krds-button-disabled-fill</code></th><td>#cdd1d5 / #33363d</td><td>채워진 버튼 비활성 배경</td></tr><tr><th scope="row"><code>--krds-button-min-width-lg</code></th><td>90px</td><td>버튼 최소 폭 Large</td></tr><tr><th scope="row"><code>--krds-button-primary-fill</code></th><td>#256ef4</td><td>Primary 버튼 배경</td></tr><tr><th scope="row"><code>--krds-button-primary-fill-hover</code></th><td>#0b50d0</td><td>Primary 버튼 호버</td></tr><tr><th scope="row"><code>--krds-button-primary-fill-pressed</code></th><td>#083891</td><td>Primary 버튼 눌림</td></tr><tr><th scope="row"><code>--krds-check-size-lg</code></th><td>16px</td><td>체크 표시 크기 Large</td></tr><tr><th scope="row"><code>--krds-check-size-md</code></th><td>12px</td><td>체크 표시 크기 Medium</td></tr><tr><th scope="row"><code>--krds-choice-item-offset</code></th><td>3px</td><td>체크박스·라디오 위아래 여백</td></tr><tr><th scope="row"><code>--krds-dash-height-lg</code></th><td>2px</td><td>중간 상태 막대 높이 Large</td></tr><tr><th scope="row"><code>--krds-dash-height-md</code></th><td>1.6px</td><td>중간 상태 막대 높이 Medium</td></tr><tr><th scope="row"><code>--krds-dash-width-lg</code></th><td>14px</td><td>중간 상태 막대 폭 Large</td></tr><tr><th scope="row"><code>--krds-dash-width-md</code></th><td>11.6px</td><td>중간 상태 막대 폭 Medium</td></tr><tr><th scope="row"><code>--krds-element-disabled-dark</code></th><td>#8a949e / #58616a</td><td>비활성 표시(점·체크·테두리)</td></tr><tr><th scope="row"><code>--krds-element-disabled-light</code></th><td>#cdd1d5 / #33363d</td><td>비활성 배경</td></tr><tr><th scope="row"><code>--krds-element-gray-dark</code></th><td>#58616a / #8a949e</td><td>라디오 기본 테두리</td></tr><tr><th scope="row"><code>--krds-element-inverse</code></th><td>#ffffff / #131416</td><td>체크박스·라디오 기본 배경</td></tr><tr><th scope="row"><code>--krds-element-primary</code></th><td>#256ef4</td><td>선택된 체크박스·라디오</td></tr><tr><th scope="row"><code>--krds-focus-ring-offset</code></th><td>2px</td><td>포커스 링 간격 (KRDS 파일에 정의 없음, 접근성용 임시값)</td></tr><tr><th scope="row"><code>--krds-font-family</code></th><td>Pretendard …</td><td>글꼴 (Pretendard GOV)</td></tr><tr><th scope="row"><code>--krds-font-size-label-lg</code></th><td>19px</td><td>라벨 Large</td></tr><tr><th scope="row"><code>--krds-font-size-label-md</code></th><td>17px</td><td>라벨 Medium</td></tr><tr><th scope="row"><code>--krds-font-size-label-sm</code></th><td>15px</td><td>라벨 Small</td></tr><tr><th scope="row"><code>--krds-font-size-label-xs</code></th><td>13px</td><td>힌트·메시지</td></tr><tr><th scope="row"><code>--krds-font-weight-regular</code></th><td>400</td><td>글자 굵기</td></tr><tr><th scope="row"><code>--krds-gap-2</code></th><td>4px</td><td>간격 4</td></tr><tr><th scope="row"><code>--krds-gap-3</code></th><td>8px</td><td>간격 8 (필드 안 라벨·박스·메시지)</td></tr><tr><th scope="row"><code>--krds-gap-7</code></th><td>24px</td><td>간격 24 (Large 목록)</td></tr><tr><th scope="row"><code>--krds-icon-arrow-down</code></th><td>SVG 아이콘</td><td>아이콘 assets/icons/arrow-down.svg</td></tr><tr><th scope="row"><code>--krds-icon-check-lg</code></th><td>SVG 아이콘</td><td>아이콘 assets/icons/check-lg.svg</td></tr><tr><th scope="row"><code>--krds-icon-check-md</code></th><td>SVG 아이콘</td><td>아이콘 assets/icons/check-md.svg</td></tr><tr><th scope="row"><code>--krds-icon-disabled-on</code></th><td>#6d7882</td><td>비활성 채워진 버튼 아이콘 (회색 면 위)</td></tr><tr><th scope="row"><code>--krds-icon-gray</code></th><td>#33363d / #f4f5f6</td><td>아이콘 (셀렉트 화살표, Tertiary·Text 버튼 아이콘)</td></tr><tr><th scope="row"><code>--krds-icon-size-lg</code></th><td>24px</td><td>아이콘 크기 Large (버튼 XL·L, 셀렉트 L)</td></tr><tr><th scope="row"><code>--krds-input-border</code></th><td>#58616a / #8a949e</td><td>입력·셀렉트 박스 테두리</td></tr><tr><th scope="row"><code>--krds-input-border-active</code></th><td>#256ef4</td><td>포커스 테두리</td></tr><tr><th scope="row"><code>--krds-input-border-disabled</code></th><td>#b1b8be / #464c53</td><td>비활성 테두리</td></tr><tr><th scope="row"><code>--krds-input-border-error</code></th><td>#de3412</td><td>오류 테두리</td></tr><tr><th scope="row"><code>--krds-input-surface</code></th><td>#ffffff / #1e2124</td><td>입력·셀렉트 박스 배경</td></tr><tr><th scope="row"><code>--krds-input-surface-disabled</code></th><td>#cdd1d5 / #131416</td><td>비활성 배경</td></tr><tr><th scope="row"><code>--krds-line-height-body</code></th><td>1.5</td><td>줄 높이</td></tr><tr><th scope="row"><code>--krds-padding-1</code></th><td>2px</td><td>안쪽 여백 2</td></tr><tr><th scope="row"><code>--krds-padding-5</code></th><td>12px</td><td>안쪽 여백 12</td></tr><tr><th scope="row"><code>--krds-padding-6</code></th><td>16px</td><td>안쪽 여백 16</td></tr><tr><th scope="row"><code>--krds-padding-7</code></th><td>20px</td><td>안쪽 여백 20</td></tr><tr><th scope="row"><code>--krds-radio-dot-lg</code></th><td>12px</td><td>라디오 선택 점 Large</td></tr><tr><th scope="row"><code>--krds-radio-dot-md</code></th><td>10px</td><td>라디오 선택 점 Medium</td></tr><tr><th scope="row"><code>--krds-radio-ring-lg</code></th><td>1.6px</td><td>선택된 라디오 테두리 Large</td></tr><tr><th scope="row"><code>--krds-radio-ring-md</code></th><td>1.4px</td><td>선택된 라디오 테두리 Medium</td></tr><tr><th scope="row"><code>--krds-radius-max</code></th><td>1000px</td><td>완전한 원</td></tr><tr><th scope="row"><code>--krds-radius-medium3</code></th><td>8px</td><td>모서리 8</td></tr><tr><th scope="row"><code>--krds-radius-small1</code></th><td>4px</td><td>모서리 4</td></tr><tr><th scope="row"><code>--krds-radius-small2</code></th><td>4px</td><td>모서리 4</td></tr><tr><th scope="row"><code>--krds-size-height-3</code></th><td>20px</td><td>높이 20</td></tr><tr><th scope="row"><code>--krds-size-height-4</code></th><td>24px</td><td>높이 24</td></tr><tr><th scope="row"><code>--krds-size-height-8</code></th><td>56px</td><td>높이 56</td></tr><tr><th scope="row"><code>--krds-surface-white-subtler</code></th><td>#ffffff / #1e2124</td><td>옵션 목록 배경</td></tr><tr><th scope="row"><code>--krds-text-basic</code></th><td>#1e2124 / #f4f5f6</td><td>기본 글자</td></tr><tr><th scope="row"><code>--krds-text-bolder</code></th><td>#131416 / #e6e8ea</td><td>라디오·체크박스 라벨</td></tr><tr><th scope="row"><code>--krds-text-danger</code></th><td>#bd2c0f / #f7afa1</td><td>오류 메시지 글자</td></tr><tr><th scope="row"><code>--krds-text-disabled</code></th><td>#8a949e / #58616a</td><td>비활성 글자, 플레이스홀더</td></tr><tr><th scope="row"><code>--krds-text-disabled-on</code></th><td>#6d7882</td><td>비활성 면 위의 글자</td></tr><tr><th scope="row"><code>--krds-text-inverse-static</code></th><td>#ffffff</td><td>채워진 버튼 위 글자, 체크 표시. KRDS 에서는 모드와 무관한 흰색. 다크에서는 밝아진 면 위의 대비를 위해 어두운 글자로 파생</td></tr><tr><th scope="row"><code>--krds-text-subtle</code></th><td>#464c53 / #cdd1d5</td><td>보조 글자, 힌트</td></tr></tbody></table></div>
+      <div class="tablewrap"><table class="spec-table"><thead><tr><th>Token</th><th>Value</th><th>사용처</th></tr></thead><tbody><tr><th scope="row"><code>--ds-font-size-xl</code></th><td>23px</td><td>Font/Size/xl</td></tr><tr><th scope="row"><code>--ds-font-weight-bold</code></th><td>700</td><td>Font/Weight/bold</td></tr><tr><th scope="row"><code>--ds-line-heading</code></th><td>1.25</td><td>Font/Line height/Heading</td></tr><tr><th scope="row"><code>--ds-space-component-gap-md</code></th><td>16px</td><td>Layout/Gap/Component Gap-md — 컴포넌트 사이, 좌우 여백</td></tr><tr><th scope="row"><code>--ds-space-section-gap</code></th><td>40px</td><td>Layout/Gap/Section Gap — 페이지 단위 구역 사이</td></tr><tr><th scope="row"><code>--ds-space-stack-group-gap</code></th><td>24px</td><td>Layout/Gap/Stack Group Gap — 그룹(카드·섹션) 사이</td></tr><tr><th scope="row"><code>--krds-background-gray-subtler</code></th><td>#f4f5f6 / #131416</td><td>화면 배경 (연한 회색)</td></tr><tr><th scope="row"><code>--krds-border-disabled</code></th><td>#b1b8be / #464c53</td><td>체크박스 비활성 테두리</td></tr><tr><th scope="row"><code>--krds-border-focus</code></th><td>#256ef4</td><td>키보드 포커스 링 색. KRDS 파일에 포커스 링 정의가 없어 element/primary(파랑)를 씀</td></tr><tr><th scope="row"><code>--krds-border-gray-dark</code></th><td>#58616a / #8a949e</td><td>체크박스 기본 테두리</td></tr><tr><th scope="row"><code>--krds-border-gray-light</code></th><td>#cdd1d5 / #33363d</td><td>옵션 목록 테두리</td></tr><tr><th scope="row"><code>--krds-border-width-medium</code></th><td>2px</td><td>테두리 2 (포커스·오류)</td></tr><tr><th scope="row"><code>--krds-border-width-regular</code></th><td>1px</td><td>테두리 1</td></tr><tr><th scope="row"><code>--krds-button-disabled-fill</code></th><td>#cdd1d5 / #33363d</td><td>채워진 버튼 비활성 배경</td></tr><tr><th scope="row"><code>--krds-button-min-width-lg</code></th><td>90px</td><td>버튼 최소 폭 Large</td></tr><tr><th scope="row"><code>--krds-button-primary-fill</code></th><td>#256ef4</td><td>Primary 버튼 배경</td></tr><tr><th scope="row"><code>--krds-button-primary-fill-hover</code></th><td>#0b50d0</td><td>Primary 버튼 호버</td></tr><tr><th scope="row"><code>--krds-button-primary-fill-pressed</code></th><td>#083891</td><td>Primary 버튼 눌림</td></tr><tr><th scope="row"><code>--krds-check-size-lg</code></th><td>16px</td><td>체크 표시 크기 Large</td></tr><tr><th scope="row"><code>--krds-check-size-md</code></th><td>12px</td><td>체크 표시 크기 Medium</td></tr><tr><th scope="row"><code>--krds-choice-item-offset</code></th><td>3px</td><td>체크박스·라디오 위아래 여백</td></tr><tr><th scope="row"><code>--krds-dash-height-lg</code></th><td>2px</td><td>중간 상태 막대 높이 Large</td></tr><tr><th scope="row"><code>--krds-dash-height-md</code></th><td>1.6px</td><td>중간 상태 막대 높이 Medium</td></tr><tr><th scope="row"><code>--krds-dash-width-lg</code></th><td>14px</td><td>중간 상태 막대 폭 Large</td></tr><tr><th scope="row"><code>--krds-dash-width-md</code></th><td>11.6px</td><td>중간 상태 막대 폭 Medium</td></tr><tr><th scope="row"><code>--krds-divider-gray-light</code></th><td>#cdd1d5 / #33363d</td><td>연한 구분선</td></tr><tr><th scope="row"><code>--krds-element-disabled-dark</code></th><td>#8a949e / #58616a</td><td>비활성 표시(점·체크·테두리)</td></tr><tr><th scope="row"><code>--krds-element-disabled-light</code></th><td>#cdd1d5 / #33363d</td><td>비활성 배경</td></tr><tr><th scope="row"><code>--krds-element-gray-dark</code></th><td>#58616a / #8a949e</td><td>라디오 기본 테두리</td></tr><tr><th scope="row"><code>--krds-element-inverse</code></th><td>#ffffff / #131416</td><td>체크박스·라디오 기본 배경</td></tr><tr><th scope="row"><code>--krds-element-primary</code></th><td>#256ef4</td><td>선택된 체크박스·라디오</td></tr><tr><th scope="row"><code>--krds-focus-ring-offset</code></th><td>2px</td><td>포커스 링 간격 (KRDS 파일에 정의 없음, 접근성용 임시값)</td></tr><tr><th scope="row"><code>--krds-font-family</code></th><td>Pretendard …</td><td>글꼴 (Pretendard GOV)</td></tr><tr><th scope="row"><code>--krds-font-size-label-lg</code></th><td>19px</td><td>라벨 Large</td></tr><tr><th scope="row"><code>--krds-font-size-label-md</code></th><td>17px</td><td>라벨 Medium</td></tr><tr><th scope="row"><code>--krds-font-size-label-sm</code></th><td>15px</td><td>라벨 Small</td></tr><tr><th scope="row"><code>--krds-font-size-label-xs</code></th><td>13px</td><td>힌트·메시지</td></tr><tr><th scope="row"><code>--krds-font-weight-regular</code></th><td>400</td><td>글자 굵기</td></tr><tr><th scope="row"><code>--krds-gap-2</code></th><td>4px</td><td>간격 4</td></tr><tr><th scope="row"><code>--krds-gap-3</code></th><td>8px</td><td>간격 8 (필드 안 라벨·박스·메시지)</td></tr><tr><th scope="row"><code>--krds-gap-7</code></th><td>24px</td><td>간격 24 (Large 목록)</td></tr><tr><th scope="row"><code>--krds-icon-arrow-down</code></th><td>SVG 아이콘</td><td>아이콘 assets/icons/arrow-down.svg</td></tr><tr><th scope="row"><code>--krds-icon-check-lg</code></th><td>SVG 아이콘</td><td>아이콘 assets/icons/check-lg.svg</td></tr><tr><th scope="row"><code>--krds-icon-check-md</code></th><td>SVG 아이콘</td><td>아이콘 assets/icons/check-md.svg</td></tr><tr><th scope="row"><code>--krds-icon-disabled-on</code></th><td>#6d7882</td><td>비활성 채워진 버튼 아이콘 (회색 면 위)</td></tr><tr><th scope="row"><code>--krds-icon-gray</code></th><td>#33363d / #f4f5f6</td><td>아이콘 (셀렉트 화살표, Tertiary·Text 버튼 아이콘)</td></tr><tr><th scope="row"><code>--krds-icon-size-lg</code></th><td>24px</td><td>아이콘 크기 Large (버튼 XL·L, 셀렉트 L)</td></tr><tr><th scope="row"><code>--krds-input-border</code></th><td>#58616a / #8a949e</td><td>입력·셀렉트 박스 테두리</td></tr><tr><th scope="row"><code>--krds-input-border-active</code></th><td>#256ef4</td><td>포커스 테두리</td></tr><tr><th scope="row"><code>--krds-input-border-disabled</code></th><td>#b1b8be / #464c53</td><td>비활성 테두리</td></tr><tr><th scope="row"><code>--krds-input-border-error</code></th><td>#de3412</td><td>오류 테두리</td></tr><tr><th scope="row"><code>--krds-input-surface</code></th><td>#ffffff / #1e2124</td><td>입력·셀렉트 박스 배경</td></tr><tr><th scope="row"><code>--krds-input-surface-disabled</code></th><td>#cdd1d5 / #131416</td><td>비활성 배경</td></tr><tr><th scope="row"><code>--krds-line-height-body</code></th><td>1.5</td><td>줄 높이</td></tr><tr><th scope="row"><code>--krds-padding-1</code></th><td>2px</td><td>안쪽 여백 2</td></tr><tr><th scope="row"><code>--krds-padding-5</code></th><td>12px</td><td>안쪽 여백 12</td></tr><tr><th scope="row"><code>--krds-padding-6</code></th><td>16px</td><td>안쪽 여백 16</td></tr><tr><th scope="row"><code>--krds-padding-7</code></th><td>20px</td><td>안쪽 여백 20</td></tr><tr><th scope="row"><code>--krds-padding-8</code></th><td>24px</td><td>안쪽 여백 24</td></tr><tr><th scope="row"><code>--krds-radio-dot-lg</code></th><td>12px</td><td>라디오 선택 점 Large</td></tr><tr><th scope="row"><code>--krds-radio-dot-md</code></th><td>10px</td><td>라디오 선택 점 Medium</td></tr><tr><th scope="row"><code>--krds-radio-ring-lg</code></th><td>1.6px</td><td>선택된 라디오 테두리 Large</td></tr><tr><th scope="row"><code>--krds-radio-ring-md</code></th><td>1.4px</td><td>선택된 라디오 테두리 Medium</td></tr><tr><th scope="row"><code>--krds-radius-max</code></th><td>1000px</td><td>완전한 원</td></tr><tr><th scope="row"><code>--krds-radius-medium3</code></th><td>8px</td><td>모서리 8</td></tr><tr><th scope="row"><code>--krds-radius-medium4</code></th><td>8px</td><td>모서리 8</td></tr><tr><th scope="row"><code>--krds-radius-small1</code></th><td>4px</td><td>모서리 4</td></tr><tr><th scope="row"><code>--krds-radius-small2</code></th><td>4px</td><td>모서리 4</td></tr><tr><th scope="row"><code>--krds-size-height-3</code></th><td>20px</td><td>높이 20</td></tr><tr><th scope="row"><code>--krds-size-height-4</code></th><td>24px</td><td>높이 24</td></tr><tr><th scope="row"><code>--krds-size-height-8</code></th><td>56px</td><td>높이 56</td></tr><tr><th scope="row"><code>--krds-surface-white</code></th><td>#ffffff / #000000</td><td>카드 면</td></tr><tr><th scope="row"><code>--krds-surface-white-subtler</code></th><td>#ffffff / #1e2124</td><td>옵션 목록 배경</td></tr><tr><th scope="row"><code>--krds-text-basic</code></th><td>#1e2124 / #f4f5f6</td><td>기본 글자</td></tr><tr><th scope="row"><code>--krds-text-bolder</code></th><td>#131416 / #e6e8ea</td><td>라디오·체크박스 라벨</td></tr><tr><th scope="row"><code>--krds-text-danger</code></th><td>#bd2c0f / #f7afa1</td><td>오류 메시지 글자</td></tr><tr><th scope="row"><code>--krds-text-disabled</code></th><td>#8a949e / #58616a</td><td>비활성 글자, 플레이스홀더</td></tr><tr><th scope="row"><code>--krds-text-disabled-on</code></th><td>#6d7882</td><td>비활성 면 위의 글자</td></tr><tr><th scope="row"><code>--krds-text-inverse-static</code></th><td>#ffffff</td><td>채워진 버튼 위 글자, 체크 표시. KRDS 에서는 모드와 무관한 흰색. 다크에서는 밝아진 면 위의 대비를 위해 어두운 글자로 파생</td></tr><tr><th scope="row"><code>--krds-text-subtle</code></th><td>#464c53 / #cdd1d5</td><td>보조 글자, 힌트</td></tr></tbody></table></div>
 
       <h2>상태</h2>
       <ul class="plain"><li>기본 — 비어 있는 입력</li><li>포커스 — 입력창 테두리 강조</li><li>오류 — 필수값이 비었을 때 입력창과 도움말이 위험색</li><li>비활성 — 약관에 동의하기 전에는 CTA 사용 불가 (스크립트 예시 포함)</li></ul>

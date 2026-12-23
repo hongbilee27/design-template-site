@@ -51,24 +51,17 @@
 
 | Token | Value | 사용처 |
 | --- | --- | --- |
-| `--ds-color-action-primary-bg` | #154cc5 / #5784e6 | Semantic/action.primary.bg — 주 버튼 배경 |
-| `--ds-color-bg-canvas` | #f7f7f8 / #181b20 | Semantic/bg.canvas — 화면 배경 |
-| `--ds-color-bg-surface` | #ffffff / #2b323a | Semantic/bg.surface — 카드·패널 |
-| `--ds-color-border-default` | #bec3cb / #3e4855 | Semantic/border.default — 기본 구분선 |
-| `--ds-color-text-primary` | #181b20 / #f7f7f8 | Semantic/text.primary — 본문 |
-| `--ds-font-sans` | Pretendard … | Font/Family/Sans |
-| `--ds-font-size-base` | 16px | Font/Size/base |
 | `--ds-font-size-xl` | 23px | Font/Size/xl |
 | `--ds-font-weight-bold` | 700 | Font/Weight/bold |
-| `--ds-line-body` | 1.5 | Font/Line height/Body |
 | `--ds-line-heading` | 1.25 | Font/Line height/Heading |
-| `--ds-radius-lg` | 8px | Radius/lg |
-| `--ds-space-card-padding` | 24px | Layout/Card Padding — 카드 안쪽 여백 |
 | `--ds-space-component-gap-md` | 16px | Layout/Gap/Component Gap-md — 컴포넌트 사이, 좌우 여백 |
 | `--ds-space-section-gap` | 40px | Layout/Gap/Section Gap — 페이지 단위 구역 사이 |
 | `--ds-space-stack-group-gap` | 24px | Layout/Gap/Stack Group Gap — 그룹(카드·섹션) 사이 |
+| `--krds-background-gray-subtler` | #f4f5f6 / #131416 | 화면 배경 (연한 회색) |
 | `--krds-border-disabled` | #b1b8be / #464c53 | 체크박스 비활성 테두리 |
+| `--krds-border-focus` | #256ef4 | 키보드 포커스 링 색. KRDS 파일에 포커스 링 정의가 없어 element/primary(파랑)를 씀 |
 | `--krds-border-gray-dark` | #58616a / #8a949e | 체크박스 기본 테두리 |
+| `--krds-border-gray-light` | #cdd1d5 / #33363d | 옵션 목록 테두리 |
 | `--krds-border-width-medium` | 2px | 테두리 2 (포커스·오류) |
 | `--krds-border-width-regular` | 1px | 테두리 1 |
 | `--krds-button-disabled-fill` | #cdd1d5 / #33363d | 채워진 버튼 비활성 배경 |
@@ -83,6 +76,7 @@
 | `--krds-dash-height-md` | 1.6px | 중간 상태 막대 높이 Medium |
 | `--krds-dash-width-lg` | 14px | 중간 상태 막대 폭 Large |
 | `--krds-dash-width-md` | 11.6px | 중간 상태 막대 폭 Medium |
+| `--krds-divider-gray-light` | #cdd1d5 / #33363d | 연한 구분선 |
 | `--krds-element-disabled-dark` | #8a949e / #58616a | 비활성 표시(점·체크·테두리) |
 | `--krds-element-disabled-light` | #cdd1d5 / #33363d | 비활성 배경 |
 | `--krds-element-gray-dark` | #58616a / #8a949e | 라디오 기본 테두리 |
@@ -115,17 +109,20 @@
 | `--krds-padding-5` | 12px | 안쪽 여백 12 |
 | `--krds-padding-6` | 16px | 안쪽 여백 16 |
 | `--krds-padding-7` | 20px | 안쪽 여백 20 |
+| `--krds-padding-8` | 24px | 안쪽 여백 24 |
 | `--krds-radio-dot-lg` | 12px | 라디오 선택 점 Large |
 | `--krds-radio-dot-md` | 10px | 라디오 선택 점 Medium |
 | `--krds-radio-ring-lg` | 1.6px | 선택된 라디오 테두리 Large |
 | `--krds-radio-ring-md` | 1.4px | 선택된 라디오 테두리 Medium |
 | `--krds-radius-max` | 1000px | 완전한 원 |
 | `--krds-radius-medium3` | 8px | 모서리 8 |
+| `--krds-radius-medium4` | 8px | 모서리 8 |
 | `--krds-radius-small1` | 4px | 모서리 4 |
 | `--krds-radius-small2` | 4px | 모서리 4 |
 | `--krds-size-height-3` | 20px | 높이 20 |
 | `--krds-size-height-4` | 24px | 높이 24 |
 | `--krds-size-height-8` | 56px | 높이 56 |
+| `--krds-surface-white` | #ffffff / #000000 | 카드 면 |
 | `--krds-surface-white-subtler` | #ffffff / #1e2124 | 옵션 목록 배경 |
 | `--krds-text-basic` | #1e2124 / #f4f5f6 | 기본 글자 |
 | `--krds-text-bolder` | #131416 / #e6e8ea | 라디오·체크박스 라벨 |
@@ -174,14 +171,9 @@ Figma MCP 의 use_figma 로 새 프레임을 만든다. 만들기 전에 /figma-
 <style>
 /* 1. 토큰 — ds.json 에서 가져온 값 */
 :root{
-  --ds-font-sans:Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif;
-  --ds-font-size-base:16px;
   --ds-font-size-xl:23px;
   --ds-font-weight-bold:700;
-  --ds-line-body:1.5;
   --ds-line-heading:1.25;
-  --ds-radius-lg:8px;
-  --ds-space-card-padding:24px;
   --ds-space-component-gap-md:16px;
   --ds-space-section-gap:40px;
   --ds-space-stack-group-gap:24px;
@@ -214,28 +206,29 @@ Figma MCP 의 use_figma 로 새 프레임을 만든다. 만들기 전에 /figma-
   --krds-padding-5:12px;
   --krds-padding-6:16px;
   --krds-padding-7:20px;
+  --krds-padding-8:24px;
   --krds-radio-dot-lg:12px;
   --krds-radio-dot-md:10px;
   --krds-radio-ring-lg:1.6px;
   --krds-radio-ring-md:1.4px;
   --krds-radius-max:1000px;
   --krds-radius-medium3:8px;
+  --krds-radius-medium4:8px;
   --krds-radius-small1:4px;
   --krds-radius-small2:4px;
   --krds-size-height-3:20px;
   --krds-size-height-4:24px;
   --krds-size-height-8:56px;
-  --ds-color-action-primary-bg:#154cc5;
-  --ds-color-bg-canvas:#f7f7f8;
-  --ds-color-bg-surface:#ffffff;
-  --ds-color-border-default:#bec3cb;
-  --ds-color-text-primary:#181b20;
+  --krds-background-gray-subtler:#f4f5f6;
   --krds-border-disabled:#b1b8be;
+  --krds-border-focus:#256ef4;
   --krds-border-gray-dark:#58616a;
+  --krds-border-gray-light:#cdd1d5;
   --krds-button-disabled-fill:#cdd1d5;
   --krds-button-primary-fill:#256ef4;
   --krds-button-primary-fill-hover:#0b50d0;
   --krds-button-primary-fill-pressed:#083891;
+  --krds-divider-gray-light:#cdd1d5;
   --krds-element-disabled-dark:#8a949e;
   --krds-element-disabled-light:#cdd1d5;
   --krds-element-gray-dark:#58616a;
@@ -249,6 +242,7 @@ Figma MCP 의 use_figma 로 새 프레임을 만든다. 만들기 전에 /figma-
   --krds-input-border-error:#de3412;
   --krds-input-surface:#ffffff;
   --krds-input-surface-disabled:#cdd1d5;
+  --krds-surface-white:#ffffff;
   --krds-surface-white-subtler:#ffffff;
   --krds-text-basic:#1e2124;
   --krds-text-bolder:#131416;
@@ -261,17 +255,16 @@ Figma MCP 의 use_figma 로 새 프레임을 만든다. 만들기 전에 /figma-
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --ds-color-action-primary-bg:#5784e6;
-    --ds-color-bg-canvas:#181b20;
-    --ds-color-bg-surface:#2b323a;
-    --ds-color-border-default:#3e4855;
-    --ds-color-text-primary:#f7f7f8;
+    --krds-background-gray-subtler:#131416;
     --krds-border-disabled:#464c53;
+    --krds-border-focus:#256ef4;
     --krds-border-gray-dark:#8a949e;
+    --krds-border-gray-light:#33363d;
     --krds-button-disabled-fill:#33363d;
     --krds-button-primary-fill:#256ef4;
     --krds-button-primary-fill-hover:#0b50d0;
     --krds-button-primary-fill-pressed:#083891;
+    --krds-divider-gray-light:#33363d;
     --krds-element-disabled-dark:#58616a;
     --krds-element-disabled-light:#33363d;
     --krds-element-gray-dark:#8a949e;
@@ -285,6 +278,7 @@ Figma MCP 의 use_figma 로 새 프레임을 만든다. 만들기 전에 /figma-
     --krds-input-border-error:#de3412;
     --krds-input-surface:#1e2124;
     --krds-input-surface-disabled:#131416;
+    --krds-surface-white:#000000;
     --krds-surface-white-subtler:#1e2124;
     --krds-text-basic:#f4f5f6;
     --krds-text-bolder:#e6e8ea;
@@ -297,17 +291,16 @@ Figma MCP 의 use_figma 로 새 프레임을 만든다. 만들기 전에 /figma-
   }
 }
 [data-theme="dark"]{
-  --ds-color-action-primary-bg:#5784e6;
-  --ds-color-bg-canvas:#181b20;
-  --ds-color-bg-surface:#2b323a;
-  --ds-color-border-default:#3e4855;
-  --ds-color-text-primary:#f7f7f8;
+  --krds-background-gray-subtler:#131416;
   --krds-border-disabled:#464c53;
+  --krds-border-focus:#256ef4;
   --krds-border-gray-dark:#8a949e;
+  --krds-border-gray-light:#33363d;
   --krds-button-disabled-fill:#33363d;
   --krds-button-primary-fill:#256ef4;
   --krds-button-primary-fill-hover:#0b50d0;
   --krds-button-primary-fill-pressed:#083891;
+  --krds-divider-gray-light:#33363d;
   --krds-element-disabled-dark:#58616a;
   --krds-element-disabled-light:#33363d;
   --krds-element-gray-dark:#8a949e;
@@ -321,6 +314,7 @@ Figma MCP 의 use_figma 로 새 프레임을 만든다. 만들기 전에 /figma-
   --krds-input-border-error:#de3412;
   --krds-input-surface:#1e2124;
   --krds-input-surface-disabled:#131416;
+  --krds-surface-white:#000000;
   --krds-surface-white-subtler:#1e2124;
   --krds-text-basic:#f4f5f6;
   --krds-text-bolder:#e6e8ea;
@@ -334,10 +328,10 @@ Figma MCP 의 use_figma 로 새 프레임을 만든다. 만들기 전에 /figma-
 
 /* 2. 공통 컴포넌트 */
 *,*::before,*::after{box-sizing:border-box}
-.ds-root{font-family:var(--ds-font-sans);font-size:var(--ds-font-size-base);line-height:var(--ds-line-body);color:var(--ds-color-text-primary);background:var(--ds-color-bg-canvas);-webkit-font-smoothing:antialiased}
+.ds-root{font-family:var(--krds-font-family);font-size:var(--krds-font-size-label-md);line-height:var(--krds-line-height-body);color:var(--krds-text-basic);background:var(--krds-background-gray-subtler);-webkit-font-smoothing:antialiased}
 .ds-root h1,.ds-root h2,.ds-root h3,.ds-root p{margin:0}
-.ds-card{background:var(--ds-color-bg-surface);border:1px solid var(--ds-color-border-default);border-radius:var(--ds-radius-lg);padding:var(--ds-space-card-padding)}
-.ds-divider{border:0;border-top:1px solid var(--ds-color-border-default);margin:0}
+.ds-card{background:var(--krds-surface-white);border:var(--krds-border-width-regular) solid var(--krds-border-gray-light);border-radius:var(--krds-radius-medium4);padding:var(--krds-padding-8)}
+.ds-divider{border:0;border-top:var(--krds-border-width-regular) solid var(--krds-divider-gray-light);margin:0}
 .ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--krds-gap-2);height:var(--krds-size-height-8);min-width:var(--krds-button-min-width-lg);padding:0 var(--krds-padding-7);border:var(--krds-border-width-regular) solid transparent;border-radius:var(--krds-radius-medium3);font-family:var(--krds-font-family);font-size:var(--krds-font-size-label-lg);font-weight:var(--krds-font-weight-regular);line-height:var(--krds-line-height-body);cursor:pointer;text-decoration:none;white-space:nowrap}
 .ds-btn--lg{height:var(--krds-size-height-8)}
 .ds-btn--block{display:flex;width:100%}
@@ -345,7 +339,7 @@ Figma MCP 의 use_figma 로 새 프레임을 만든다. 만들기 전에 /figma-
 .ds-btn--primary:hover{background:var(--krds-button-primary-fill-hover)}
 .ds-btn--primary:active{background:var(--krds-button-primary-fill-pressed)}
 .ds-btn:disabled{background:var(--krds-button-disabled-fill);border-color:transparent;color:var(--krds-text-disabled-on);cursor:not-allowed}
-.ds-btn:focus-visible,.ds-input:focus-visible,.ds-chip:focus-visible{outline:2px solid var(--ds-color-action-primary-bg);outline-offset:var(--krds-focus-ring-offset)}
+.ds-btn:focus-visible,.ds-input:focus-visible,.ds-chip:focus-visible{outline:2px solid var(--krds-border-focus);outline-offset:var(--krds-focus-ring-offset)}
 .ds-btn:disabled{--icon-color:var(--krds-icon-disabled-on)}
 .ds-field{display:flex;flex-direction:column;gap:var(--krds-gap-3);min-width:0;font-family:var(--krds-font-family)}
 .ds-label{font-size:var(--krds-font-size-label-sm);font-weight:var(--krds-font-weight-regular);line-height:var(--krds-line-height-body);color:var(--krds-text-basic)}
@@ -392,7 +386,7 @@ textarea.ds-input:focus{padding:calc(var(--krds-padding-5) - 1px) calc(var(--krd
 .ds-choice--radio>input:disabled:checked+.ds-choice__box::after{background:var(--krds-element-disabled-dark)}
 .ds-choice>input[type="checkbox"]:disabled:indeterminate+.ds-choice__box::after{background:var(--krds-element-disabled-dark)}
 .ds-choice:has(>input:disabled) .ds-choice__text,.ds-choice:has(>input:disabled) .ds-choice__hint{color:var(--krds-text-disabled)}
-.ds-choice>input:focus-visible+.ds-choice__box{outline:2px solid var(--ds-color-action-primary-bg);outline-offset:var(--krds-focus-ring-offset)}
+.ds-choice>input:focus-visible+.ds-choice__box{outline:2px solid var(--krds-border-focus);outline-offset:var(--krds-focus-ring-offset)}
 .ds-choice .more{margin-left:auto;color:var(--krds-text-subtle)}
 
 /* 3. Form 템플릿 */

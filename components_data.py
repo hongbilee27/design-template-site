@@ -197,58 +197,79 @@ COMPONENTS = [
     dict(
         id='chip',
         name='Chip',
-        desc='필터나 카테고리를 고르는 알약 모양 버튼. 선택 상태는 `aria-pressed` 로 나타냅니다.',
+        desc='KRDS 칩. 하나만 고르는 싱글 칩과 여러 개를 고르는 멀티 칩이 있습니다. 크기 3종(Large 56 · Medium 48 · Small 40), 상태 3종(기본 · 선택 · 비활성). 선택 상태는 `aria-pressed` 로 나타냅니다.',
         classes=['ds-chip'],
+        krds=[('Chip 컴포넌트', '5117:25700'), ('Chip 가이드', '5117:25728')],
         demos=[
-            dict(label='선택됨 · 선택 안 됨 (눌러 보세요)', markup='''<button class="ds-chip" type="button" aria-pressed="true">전체</button>
-<button class="ds-chip" type="button" aria-pressed="false">디자인</button>
-<button class="ds-chip" type="button" aria-pressed="false">개발</button>
-<button class="ds-chip" type="button" aria-pressed="false">기획</button>'''),
+            dict(label='싱글 칩 — 기본 · 선택(체크 표시가 앞에 나타남) · 비활성. 눌러서 바꿔 보세요', markup='''<button class="ds-chip" type="button" aria-pressed="false">싱글칩</button>
+<button class="ds-chip" type="button" aria-pressed="true">싱글칩</button>
+<button class="ds-chip" type="button" disabled>싱글칩</button>'''),
+            dict(label='멀티 칩 — 체크 표시가 항상 앞에 있고, 선택되면 파란색', markup='''<button class="ds-chip ds-chip--multi" type="button" aria-pressed="false">멀티칩</button>
+<button class="ds-chip ds-chip--multi" type="button" aria-pressed="true">멀티칩</button>
+<button class="ds-chip ds-chip--multi" type="button" disabled>멀티칩</button>'''),
+            dict(label='크기 — Large 56 · Medium 48 · Small 40', markup='''<button class="ds-chip" type="button" aria-pressed="false">Large</button>
+<button class="ds-chip ds-chip--md" type="button" aria-pressed="false">Medium</button>
+<button class="ds-chip ds-chip--sm" type="button" aria-pressed="false">Small</button>'''),
+            dict(label='필터 칩 줄 (List 템플릿에서 쓰는 형태)', markup='''<button class="ds-chip ds-chip--md" type="button" aria-pressed="true">전체</button>
+<button class="ds-chip ds-chip--md" type="button" aria-pressed="false">디자인</button>
+<button class="ds-chip ds-chip--md" type="button" aria-pressed="false">개발</button>
+<button class="ds-chip ds-chip--md" type="button" aria-pressed="false">기획</button>'''),
         ],
         notes=[
             '선택 상태는 `aria-pressed="true"` / `"false"` 로만 바꾼다. 선택용 클래스를 따로 만들지 않는다.',
-            '높이는 `--ds-control-sm`, 모서리는 완전한 둥근 모양이다.',
+            '싱글 칩은 한 번에 하나만 고르는 필터에, 멀티 칩은 여러 개를 고르는 조건에 쓴다. 멀티 칩은 `ds-chip--multi` 를 더한다.',
+            '크기는 기본 Large(56), `--md`(48), `--sm`(40). 높이를 직접 지정하지 않는다.',
+            '비활성은 `disabled` 속성으로만 만든다.',
             '칩 줄이 길어지면 가로 스크롤을 허용하고 칩은 줄어들지 않게 둔다 (List 템플릿 참고).',
         ],
     ),
     dict(
         id='badge',
         name='Badge',
-        desc='상태나 분류를 짧게 알리는 작은 표시. 기본(정보)과 성공·주의·위험이 있습니다.',
+        desc='KRDS 배지. 유형 3종(윤곽 · 채움 · 연한 채움) × 색 8종(primary · secondary · tertiary · point · danger · warning · success · info) × 크기 2종(Large 32 · Medium 24). info 색에는 비활성이 있습니다.',
         classes=['ds-badge'],
+        krds=[('Badge 컴포넌트', '361:47998'), ('Badge 가이드', '5153:116416')],
         demos=[
-            dict(label='변형', markup='''<span class="ds-badge">정보</span>
-<span class="ds-badge ds-badge--success">정상</span>
-<span class="ds-badge ds-badge--warning">주의</span>
-<span class="ds-badge ds-badge--danger">위험</span>'''),
+            dict(label='유형 × 색 — 윤곽(outline) · 채움(solid) · 연한 채움(pastel)', layout='col', markup='''<div class="demo-badges">
+<span class="ds-badge ds-badge--outline">Primary</span><span class="ds-badge ds-badge--outline ds-badge--secondary">Secondary</span><span class="ds-badge ds-badge--outline ds-badge--tertiary">Tertiary</span><span class="ds-badge ds-badge--outline ds-badge--point">Point</span><span class="ds-badge ds-badge--outline ds-badge--danger">Danger</span><span class="ds-badge ds-badge--outline ds-badge--warning">Warning</span><span class="ds-badge ds-badge--outline ds-badge--success">Success</span><span class="ds-badge ds-badge--outline ds-badge--info">Info</span>
+<span class="ds-badge ds-badge--solid">Primary</span><span class="ds-badge ds-badge--solid ds-badge--secondary">Secondary</span><span class="ds-badge ds-badge--solid ds-badge--tertiary">Tertiary</span><span class="ds-badge ds-badge--solid ds-badge--point">Point</span><span class="ds-badge ds-badge--solid ds-badge--danger">Danger</span><span class="ds-badge ds-badge--solid ds-badge--warning">Warning</span><span class="ds-badge ds-badge--solid ds-badge--success">Success</span><span class="ds-badge ds-badge--solid ds-badge--info">Info</span>
+<span class="ds-badge ds-badge--pastel">Primary</span><span class="ds-badge ds-badge--pastel ds-badge--secondary">Secondary</span><span class="ds-badge ds-badge--pastel ds-badge--tertiary">Tertiary</span><span class="ds-badge ds-badge--pastel ds-badge--point">Point</span><span class="ds-badge ds-badge--pastel ds-badge--danger">Danger</span><span class="ds-badge ds-badge--pastel ds-badge--warning">Warning</span><span class="ds-badge ds-badge--pastel ds-badge--success">Success</span><span class="ds-badge ds-badge--pastel ds-badge--info">Info</span>
+</div>'''),
+            dict(label='크기 — Large 32 · Medium 24', markup='''<span class="ds-badge ds-badge--solid">Large</span>
+<span class="ds-badge ds-badge--solid ds-badge--md">Medium</span>'''),
+            dict(label='비활성 (info 색에만 있음)', markup='''<span class="ds-badge ds-badge--solid ds-badge--disabled">Disabled</span>
+<span class="ds-badge ds-badge--solid ds-badge--md ds-badge--disabled">Disabled</span>'''),
         ],
         notes=[
-            '의미가 같은 상태에는 항상 같은 변형을 쓴다. 색만으로 뜻을 전하지 말고 글자도 함께 적는다.',
+            '유형은 `ds-badge--outline`, `ds-badge--solid`, `ds-badge--pastel` 중 하나를 반드시 붙인다. 색은 기본(primary)이거나 `--secondary|tertiary|point|danger|warning|success|info`.',
+            '의미가 같은 상태에는 항상 같은 색을 쓴다. 색만으로 뜻을 전하지 말고 글자도 함께 적는다.',
+            '노란색(warning) 채움 배지는 밝은 면이라 글자가 어두운 고정색(`text/static`)이다. 다른 채움 배지는 흰 글자이다.',
             '클릭되지 않는 표시용이다. 눌러야 하면 Chip 이나 Button 을 쓴다.',
-            '글자는 한 단어 안팎으로 짧게 쓴다.',
+            '숫자 배지(Badge__number)와 점 배지(Badge__dot)는 아직 만들지 않았다.',
         ],
     ),
     dict(
         id='card',
         name='Card',
-        desc='내용을 묶는 면. 배경은 surface, 1px 테두리, 안쪽 여백은 Card Padding 입니다.',
+        desc='내용을 묶는 면. KRDS 에 Card 컴포넌트가 없어 Color System 의 면·테두리 색과 간격·모서리 숫자로 구성했습니다.',
         classes=['ds-card'],
         demos=[
             dict(label='기본', layout='col', markup='''<div class="ds-card">
   <p><strong>카드 제목</strong></p>
-  <p class="ds-help">카드 안쪽 여백은 card-padding 토큰이 정합니다.</p>
+  <p class="ds-help">카드 안쪽 여백은 24px(padding/8), 모서리는 8px 입니다.</p>
 </div>'''),
         ],
         notes=[
-            '카드 안의 간격(그룹 사이 Stack Group Gap, 요소 사이 Component Gap)은 카드를 쓰는 레이아웃이 정한다.',
+            '카드 안의 간격은 카드를 쓰는 레이아웃이 정한다.',
             '카드 안에 카드를 겹치지 않는다. 나눌 때는 Divider 나 간격을 쓴다.',
             '카드 전체가 링크라면 `<a class="ds-card">` 처럼 쓰고 포커스 링을 지우지 않는다 (List 템플릿 참고).',
+            '이 컴포넌트는 KRDS Figma 에서 읽은 값이 아니다. KRDS 에 Card 가 없어서 직접 정한 구성이다.',
         ],
     ),
     dict(
         id='divider',
         name='Divider',
-        desc='내용을 나누는 얇은 선. 가로(기본)와 세로가 있습니다.',
+        desc='내용을 나누는 얇은 선. 가로(기본)와 세로가 있습니다. 색은 Color System 의 divider/gray-light 입니다.',
         classes=['ds-divider'],
         demos=[
             dict(label='가로', layout='col', markup='''<p>위 내용</p>
@@ -265,9 +286,10 @@ COMPONENTS = [
 </div>'''),
         ],
         notes=[
-            '색은 `--ds-color-border-default`. 선만으로 구분이 필요 없다면 간격으로 나눈다.',
+            '선만으로 구분이 필요 없다면 간격으로 나눈다.',
             '세로 구분선은 부모가 Flex 일 때만 높이가 맞는다 (`align-self: stretch`).',
             '`<hr>` 요소를 쓴다. 의미 없는 장식이면 `aria-hidden="true"` 를 붙여도 된다.',
+            '이 컴포넌트는 KRDS Figma 에서 읽은 값이 아니다. 색은 Color System, 두께는 KRDS 의 border-width 이다.',
         ],
     ),
 ]

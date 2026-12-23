@@ -40,7 +40,7 @@
 | --- | --- | --- |
 | Button | `.ds-btn`, `.ds-btn--md`, `.ds-btn--tertiary` | `components.md` 의 "Button" 절 (`components.html#button`) |
 | Field | `.ds-help` | `components.md` 의 "Field" 절 (`components.html#field`) |
-| Chip | `.ds-chip` | `components.md` 의 "Chip" 절 (`components.html#chip`) |
+| Chip | `.ds-chip`, `.ds-chip--md` | `components.md` 의 "Chip" 절 (`components.html#chip`) |
 | Card | `.ds-card` | `components.md` 의 "Card" 절 (`components.html#card`) |
 
 ## 사용된 토큰
@@ -50,30 +50,26 @@
 | Token | Value | 사용처 |
 | --- | --- | --- |
 | `--ds-color-action-primary-bg` | #154cc5 / #5784e6 | Semantic/action.primary.bg — 주 버튼 배경 |
-| `--ds-color-action-primary-text` | #ffffff / #181b20 | Semantic/action.primary.text — 주 버튼 글자 |
-| `--ds-color-bg-canvas` | #f7f7f8 / #181b20 | Semantic/bg.canvas — 화면 배경 |
 | `--ds-color-bg-subtle` | #dbdde1 / #3e4855 | Semantic/bg.subtle — 약한 구분 면 |
-| `--ds-color-bg-surface` | #ffffff / #2b323a | Semantic/bg.surface — 카드·패널 |
-| `--ds-color-border-default` | #bec3cb / #3e4855 | Semantic/border.default — 기본 구분선 |
-| `--ds-color-text-primary` | #181b20 / #f7f7f8 | Semantic/text.primary — 본문 |
 | `--ds-color-text-secondary` | #515e70 / #bec3cb | Semantic/text.secondary — 보조 글자 |
-| `--ds-control-sm` | 32px | Control/sm — 컨트롤 높이 |
-| `--ds-font-sans` | Pretendard … | Font/Family/Sans |
-| `--ds-font-size-base` | 16px | Font/Size/base |
-| `--ds-font-size-sm` | 14px | Font/Size/sm |
 | `--ds-font-size-xl` | 23px | Font/Size/xl |
 | `--ds-font-weight-bold` | 700 | Font/Weight/bold |
 | `--ds-font-weight-medium` | 500 | Font/Weight/medium |
-| `--ds-line-body` | 1.5 | Font/Line height/Body |
 | `--ds-line-heading` | 1.25 | Font/Line height/Heading |
-| `--ds-radius-lg` | 8px | Radius/lg |
 | `--ds-radius-md` | 4px | Radius/md |
-| `--ds-space-card-padding` | 24px | Layout/Card Padding — 카드 안쪽 여백 |
 | `--ds-space-component-gap-md` | 16px | Layout/Gap/Component Gap-md — 컴포넌트 사이, 좌우 여백 |
-| `--ds-space-component-gap-sm` | 12px | Layout/Gap/Component Gap-sm — 필드와 필드 사이 |
 | `--ds-space-component-gap-xs` | 8px | Layout/Gap/Component Gap-xs — 아주 가까운 요소 사이 |
 | `--ds-space-section-gap` | 40px | Layout/Gap/Section Gap — 페이지 단위 구역 사이 |
 | `--ds-space-stack-group-gap` | 24px | Layout/Gap/Stack Group Gap — 그룹(카드·섹션) 사이 |
+| `--krds-action-disabled` | #cdd1d5 / #33363d | 비활성 칩 배경 |
+| `--krds-action-primary-selected` | #ecf2fe / #020f27 | 선택된 칩 배경 |
+| `--krds-action-white` | #ffffff / #000000 | 칩 기본 배경 |
+| `--krds-background-gray-subtler` | #f4f5f6 / #131416 | 화면 배경 (연한 회색) |
+| `--krds-border-disabled` | #b1b8be / #464c53 | 체크박스 비활성 테두리 |
+| `--krds-border-focus` | #256ef4 | 키보드 포커스 링 색. KRDS 파일에 포커스 링 정의가 없어 element/primary(파랑)를 씀 |
+| `--krds-border-gray` | #b1b8be / #464c53 | 칩 기본 테두리 |
+| `--krds-border-gray-light` | #cdd1d5 / #33363d | 옵션 목록 테두리 |
+| `--krds-border-primary` | #256ef4 | 선택된 칩 테두리 |
 | `--krds-border-width-regular` | 1px | 테두리 1 |
 | `--krds-button-disabled-fill` | #cdd1d5 / #33363d | 채워진 버튼 비활성 배경 |
 | `--krds-button-min-width-lg` | 90px | 버튼 최소 폭 Large |
@@ -82,6 +78,8 @@
 | `--krds-button-tertiary-fill` | #ffffff00 / #00000000 | Tertiary 버튼 배경 (투명) |
 | `--krds-button-tertiary-fill-hover` | #f4f5f6 / #131416 | Tertiary 버튼 호버 |
 | `--krds-button-tertiary-fill-pressed` | #e6e8ea / #33363d | Tertiary 버튼 눌림 |
+| `--krds-chip-check-size` | 20px | 칩 체크 표시 크기 |
+| `--krds-element-primary` | #256ef4 | 선택된 체크박스·라디오 |
 | `--krds-focus-ring-offset` | 2px | 포커스 링 간격 (KRDS 파일에 정의 없음, 접근성용 임시값) |
 | `--krds-font-family` | Pretendard … | 글꼴 (Pretendard GOV) |
 | `--krds-font-size-label-lg` | 19px | 라벨 Large |
@@ -89,18 +87,24 @@
 | `--krds-font-size-label-xs` | 13px | 힌트·메시지 |
 | `--krds-font-weight-regular` | 400 | 글자 굵기 |
 | `--krds-gap-2` | 4px | 간격 4 |
+| `--krds-icon-chip-check` | SVG 아이콘 | 아이콘 assets/icons/chip-check.svg |
 | `--krds-icon-disabled-on` | #6d7882 | 비활성 채워진 버튼 아이콘 (회색 면 위) |
 | `--krds-icon-gray` | #33363d / #f4f5f6 | 아이콘 (셀렉트 화살표, Tertiary·Text 버튼 아이콘) |
 | `--krds-icon-size-md` | 20px | 아이콘 크기 Medium (버튼 M, 셀렉트 M) |
 | `--krds-line-height-body` | 1.5 | 줄 높이 |
+| `--krds-padding-5` | 12px | 안쪽 여백 12 |
 | `--krds-padding-6` | 16px | 안쪽 여백 16 |
 | `--krds-padding-7` | 20px | 안쪽 여백 20 |
+| `--krds-padding-8` | 24px | 안쪽 여백 24 |
 | `--krds-radius-medium2` | 6px | 모서리 6 |
 | `--krds-radius-medium3` | 8px | 모서리 8 |
+| `--krds-radius-medium4` | 8px | 모서리 8 |
 | `--krds-size-height-7` | 48px | 높이 48 |
 | `--krds-size-height-8` | 56px | 높이 56 |
+| `--krds-surface-white` | #ffffff / #000000 | 카드 면 |
 | `--krds-text-basic` | #1e2124 / #f4f5f6 | 기본 글자 |
 | `--krds-text-disabled-on` | #6d7882 | 비활성 면 위의 글자 |
+| `--krds-text-primary` | #0b50d0 / #b1cefb | 보조 버튼 글자 |
 | `--krds-text-subtle` | #464c53 / #cdd1d5 | 보조 글자, 힌트 |
 
 ## 상태
@@ -142,26 +146,19 @@ Figma MCP 의 use_figma 로 새 프레임을 만든다. 만들기 전에 /figma-
 <style>
 /* 1. 토큰 — ds.json 에서 가져온 값 */
 :root{
-  --ds-control-sm:32px;
-  --ds-font-sans:Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif;
-  --ds-font-size-base:16px;
-  --ds-font-size-sm:14px;
   --ds-font-size-xl:23px;
   --ds-font-weight-bold:700;
   --ds-font-weight-medium:500;
-  --ds-line-body:1.5;
   --ds-line-heading:1.25;
-  --ds-radius-lg:8px;
   --ds-radius-md:4px;
-  --ds-space-card-padding:24px;
   --ds-space-component-gap-md:16px;
-  --ds-space-component-gap-sm:12px;
   --ds-space-component-gap-xs:8px;
   --ds-space-section-gap:40px;
   --ds-space-stack-group-gap:24px;
   --krds-border-width-regular:1px;
   --krds-button-min-width-lg:90px;
   --krds-button-min-width-md:78px;
+  --krds-chip-check-size:20px;
   --krds-focus-ring-offset:2px;
   --krds-font-family:'Pretendard GOV', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif;
   --krds-font-size-label-lg:19px;
@@ -169,98 +166,126 @@ Figma MCP 의 use_figma 로 새 프레임을 만든다. 만들기 전에 /figma-
   --krds-font-size-label-xs:13px;
   --krds-font-weight-regular:400;
   --krds-gap-2:4px;
+  --krds-icon-chip-check:url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdCb3g9IjAgMCAyMCAyMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9ImVsZW1lbnQiPgo8cGF0aCBpZD0iVmVjdG9yIDEiIGQ9Ik0zLjMzNTk0IDkuOTk5NjdMOS4zODg1NyAxNS44MzNMMTcuNTAyNiAzLjMzMzAxIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IiMyNTZFRjQiLz4KPC9nPgo8L3N2Zz4K");
   --krds-icon-size-md:20px;
   --krds-line-height-body:1.5;
+  --krds-padding-5:12px;
   --krds-padding-6:16px;
   --krds-padding-7:20px;
+  --krds-padding-8:24px;
   --krds-radius-medium2:6px;
   --krds-radius-medium3:8px;
+  --krds-radius-medium4:8px;
   --krds-size-height-7:48px;
   --krds-size-height-8:56px;
   --ds-color-action-primary-bg:#154cc5;
-  --ds-color-action-primary-text:#ffffff;
-  --ds-color-bg-canvas:#f7f7f8;
   --ds-color-bg-subtle:#dbdde1;
-  --ds-color-bg-surface:#ffffff;
-  --ds-color-border-default:#bec3cb;
-  --ds-color-text-primary:#181b20;
   --ds-color-text-secondary:#515e70;
+  --krds-action-disabled:#cdd1d5;
+  --krds-action-primary-selected:#ecf2fe;
+  --krds-action-white:#ffffff;
+  --krds-background-gray-subtler:#f4f5f6;
+  --krds-border-disabled:#b1b8be;
+  --krds-border-focus:#256ef4;
+  --krds-border-gray:#b1b8be;
+  --krds-border-gray-light:#cdd1d5;
+  --krds-border-primary:#256ef4;
   --krds-button-disabled-fill:#cdd1d5;
   --krds-button-tertiary-border:#58616a;
   --krds-button-tertiary-fill:#ffffff00;
   --krds-button-tertiary-fill-hover:#f4f5f6;
   --krds-button-tertiary-fill-pressed:#e6e8ea;
+  --krds-element-primary:#256ef4;
   --krds-icon-disabled-on:#6d7882;
   --krds-icon-gray:#33363d;
+  --krds-surface-white:#ffffff;
   --krds-text-basic:#1e2124;
   --krds-text-disabled-on:#6d7882;
+  --krds-text-primary:#0b50d0;
   --krds-text-subtle:#464c53;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     --ds-color-action-primary-bg:#5784e6;
-    --ds-color-action-primary-text:#181b20;
-    --ds-color-bg-canvas:#181b20;
     --ds-color-bg-subtle:#3e4855;
-    --ds-color-bg-surface:#2b323a;
-    --ds-color-border-default:#3e4855;
-    --ds-color-text-primary:#f7f7f8;
     --ds-color-text-secondary:#bec3cb;
+    --krds-action-disabled:#33363d;
+    --krds-action-primary-selected:#020f27;
+    --krds-action-white:#000000;
+    --krds-background-gray-subtler:#131416;
+    --krds-border-disabled:#464c53;
+    --krds-border-focus:#256ef4;
+    --krds-border-gray:#464c53;
+    --krds-border-gray-light:#33363d;
+    --krds-border-primary:#256ef4;
     --krds-button-disabled-fill:#33363d;
     --krds-button-tertiary-border:#8a949e;
     --krds-button-tertiary-fill:#00000000;
     --krds-button-tertiary-fill-hover:#131416;
     --krds-button-tertiary-fill-pressed:#33363d;
+    --krds-element-primary:#256ef4;
     --krds-icon-disabled-on:#6d7882;
     --krds-icon-gray:#f4f5f6;
+    --krds-surface-white:#000000;
     --krds-text-basic:#f4f5f6;
     --krds-text-disabled-on:#6d7882;
+    --krds-text-primary:#b1cefb;
     --krds-text-subtle:#cdd1d5;
     color-scheme:dark;
   }
 }
 [data-theme="dark"]{
   --ds-color-action-primary-bg:#5784e6;
-  --ds-color-action-primary-text:#181b20;
-  --ds-color-bg-canvas:#181b20;
   --ds-color-bg-subtle:#3e4855;
-  --ds-color-bg-surface:#2b323a;
-  --ds-color-border-default:#3e4855;
-  --ds-color-text-primary:#f7f7f8;
   --ds-color-text-secondary:#bec3cb;
+  --krds-action-disabled:#33363d;
+  --krds-action-primary-selected:#020f27;
+  --krds-action-white:#000000;
+  --krds-background-gray-subtler:#131416;
+  --krds-border-disabled:#464c53;
+  --krds-border-focus:#256ef4;
+  --krds-border-gray:#464c53;
+  --krds-border-gray-light:#33363d;
+  --krds-border-primary:#256ef4;
   --krds-button-disabled-fill:#33363d;
   --krds-button-tertiary-border:#8a949e;
   --krds-button-tertiary-fill:#00000000;
   --krds-button-tertiary-fill-hover:#131416;
   --krds-button-tertiary-fill-pressed:#33363d;
+  --krds-element-primary:#256ef4;
   --krds-icon-disabled-on:#6d7882;
   --krds-icon-gray:#f4f5f6;
+  --krds-surface-white:#000000;
   --krds-text-basic:#f4f5f6;
   --krds-text-disabled-on:#6d7882;
+  --krds-text-primary:#b1cefb;
   --krds-text-subtle:#cdd1d5;
   color-scheme:dark;
 }
 
 /* 2. 공통 컴포넌트 */
 *,*::before,*::after{box-sizing:border-box}
-.ds-root{font-family:var(--ds-font-sans);font-size:var(--ds-font-size-base);line-height:var(--ds-line-body);color:var(--ds-color-text-primary);background:var(--ds-color-bg-canvas);-webkit-font-smoothing:antialiased}
+.ds-root{font-family:var(--krds-font-family);font-size:var(--krds-font-size-label-md);line-height:var(--krds-line-height-body);color:var(--krds-text-basic);background:var(--krds-background-gray-subtler);-webkit-font-smoothing:antialiased}
 .ds-root h1,.ds-root h2,.ds-root h3,.ds-root p{margin:0}
-.ds-card{background:var(--ds-color-bg-surface);border:1px solid var(--ds-color-border-default);border-radius:var(--ds-radius-lg);padding:var(--ds-space-card-padding)}
+.ds-card{background:var(--krds-surface-white);border:var(--krds-border-width-regular) solid var(--krds-border-gray-light);border-radius:var(--krds-radius-medium4);padding:var(--krds-padding-8)}
 .ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--krds-gap-2);height:var(--krds-size-height-8);min-width:var(--krds-button-min-width-lg);padding:0 var(--krds-padding-7);border:var(--krds-border-width-regular) solid transparent;border-radius:var(--krds-radius-medium3);font-family:var(--krds-font-family);font-size:var(--krds-font-size-label-lg);font-weight:var(--krds-font-weight-regular);line-height:var(--krds-line-height-body);cursor:pointer;text-decoration:none;white-space:nowrap}
 .ds-btn--md{height:var(--krds-size-height-7);min-width:var(--krds-button-min-width-md);padding:0 var(--krds-padding-6);border-radius:var(--krds-radius-medium2);font-size:var(--krds-font-size-label-md)}
 .ds-btn--tertiary{background:var(--krds-button-tertiary-fill);border-color:var(--krds-button-tertiary-border);color:var(--krds-text-basic)}
 .ds-btn--tertiary:hover{background:var(--krds-button-tertiary-fill-hover)}
 .ds-btn--tertiary:active{background:var(--krds-button-tertiary-fill-pressed)}
 .ds-btn:disabled{background:var(--krds-button-disabled-fill);border-color:transparent;color:var(--krds-text-disabled-on);cursor:not-allowed}
-.ds-btn:focus-visible,.ds-input:focus-visible,.ds-chip:focus-visible{outline:2px solid var(--ds-color-action-primary-bg);outline-offset:var(--krds-focus-ring-offset)}
+.ds-btn:focus-visible,.ds-input:focus-visible,.ds-chip:focus-visible{outline:2px solid var(--krds-border-focus);outline-offset:var(--krds-focus-ring-offset)}
 .ds-btn--md .ds-btn__icon{width:var(--krds-icon-size-md);height:var(--krds-icon-size-md)}
 .ds-btn--tertiary{--icon-color:var(--krds-icon-gray)}
 .ds-btn:disabled{--icon-color:var(--krds-icon-disabled-on)}
 .ds-help{font-size:var(--krds-font-size-label-xs);line-height:var(--krds-line-height-body);color:var(--krds-text-subtle)}
-.ds-chip{display:inline-flex;align-items:center;height:var(--ds-control-sm);padding:0 var(--ds-space-component-gap-sm);border:1px solid transparent;border-radius:999px;background:var(--ds-color-bg-subtle);color:var(--ds-color-text-secondary);font:inherit;font-size:var(--ds-font-size-sm);cursor:pointer}
-.ds-chip:hover{color:var(--ds-color-text-primary)}
-.ds-chip[aria-pressed="true"]{background:var(--ds-color-action-primary-bg);color:var(--ds-color-action-primary-text)}
+.ds-chip{display:inline-flex;align-items:center;justify-content:center;gap:var(--krds-gap-2);height:var(--krds-size-height-8);padding:0 var(--krds-padding-6);border:var(--krds-border-width-regular) solid var(--krds-border-gray);border-radius:var(--krds-radius-medium3);background:var(--krds-action-white);color:var(--krds-text-basic);font-family:var(--krds-font-family);font-size:var(--krds-font-size-label-lg);font-weight:var(--krds-font-weight-regular);line-height:var(--krds-line-height-body);cursor:pointer;white-space:nowrap;overflow:clip}
+.ds-chip--md{height:var(--krds-size-height-7);padding:0 var(--krds-padding-5);border-radius:var(--krds-radius-medium2);font-size:var(--krds-font-size-label-md)}
+.ds-chip[aria-pressed="true"]{background:var(--krds-action-primary-selected);border-color:var(--krds-border-primary);color:var(--krds-text-primary)}
+.ds-chip:disabled{background:var(--krds-action-disabled);border-color:var(--krds-border-disabled);color:var(--krds-text-disabled-on);cursor:not-allowed}
+.ds-chip:not(.ds-chip--multi)[aria-pressed="true"]::before{content:"";flex:none;width:var(--krds-chip-check-size);height:var(--krds-chip-check-size);background-color:var(--krds-element-primary);-webkit-mask:var(--krds-icon-chip-check) center/100% 100% no-repeat;mask:var(--krds-icon-chip-check) center/100% 100% no-repeat}
+.ds-chip:focus-visible{outline:2px solid var(--krds-border-focus);outline-offset:var(--krds-focus-ring-offset)}
 
 /* 3. List 템플릿 */
 .l-page{max-width:1040px;margin:0 auto;padding:var(--ds-space-section-gap) var(--ds-space-component-gap-md);display:flex;flex-direction:column;gap:var(--ds-space-stack-group-gap)}
@@ -281,11 +306,11 @@ Figma MCP 의 use_figma 로 새 프레임을 만든다. 만들기 전에 /figma-
 <main class="l-page">
   <h1 class="l-title">콘텐츠 탐색</h1>
   <div class="l-chips" role="group" aria-label="카테고리 필터">
-    <button class="ds-chip" type="button" data-cat="all" aria-pressed="true">전체</button>
-    <button class="ds-chip" type="button" data-cat="a" aria-pressed="false">디자인</button>
-    <button class="ds-chip" type="button" data-cat="b" aria-pressed="false">개발</button>
-    <button class="ds-chip" type="button" data-cat="c" aria-pressed="false">기획</button>
-    <button class="ds-chip" type="button" data-cat="d" aria-pressed="false">마케팅</button>
+    <button class="ds-chip ds-chip--md" type="button" data-cat="all" aria-pressed="true">전체</button>
+    <button class="ds-chip ds-chip--md" type="button" data-cat="a" aria-pressed="false">디자인</button>
+    <button class="ds-chip ds-chip--md" type="button" data-cat="b" aria-pressed="false">개발</button>
+    <button class="ds-chip ds-chip--md" type="button" data-cat="c" aria-pressed="false">기획</button>
+    <button class="ds-chip ds-chip--md" type="button" data-cat="d" aria-pressed="false">마케팅</button>
   </div>
   <div class="l-grid" id="l-grid">
     <a class="l-item ds-card" href="#" data-cat="a"><div class="l-thumb" aria-hidden="true"></div><p class="l-name">콘텐츠 제목 1</p><p class="ds-help">디자인 · 3분</p></a>

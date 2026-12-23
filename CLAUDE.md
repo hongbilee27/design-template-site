@@ -23,8 +23,8 @@ URL로 AI에게 전달하는 디자인 템플릿 사이트. 정적 파일만 있
 
 ## 아직 안 된 것
 
-- KRDS 값으로 바꾼 컴포넌트는 Button, Field, Select·Input, Checkbox·Radio 4종뿐이다. Chip, Badge, Card, Divider 는 아직 이전 `--ds-*` 토큰을 쓴다. Table, Tabs, Modal, Toast 등은 없다.
-- 모드는 라이트와 다크 두 가지다. Color System 의 `light` 가 라이트, `high-contrast`(배경이 검정)가 다크이다. KRDS 컴포넌트(`--krds-*`)와 `--cs-*` 는 이 값을 쓰고, 그 밖의 부분(Chip·Badge·Card·Divider, 사이트 화면)은 아직 ds.json 의 `--ds-*` 다크 값을 쓴다. 포커스 링 두께·간격은 KRDS 에 정의가 없어 임시값이다.
+- Chip, Badge 는 KRDS Figma 값. **Card, Divider 는 KRDS 에 없어서** Color System 의 면·테두리 색과 숫자로 직접 구성했다. 숫자 배지(Badge__number)·점 배지(Badge__dot)·태그(Tag)는 아직 없다. Table, Tabs, Modal, Toast 등도 없다.
+- 모드는 라이트와 다크 두 가지다. Color System 의 `light` 가 라이트, `high-contrast`(배경이 검정)가 다크이다. **컴포넌트 8종은 모두 `--krds-*`(= Color System 값)만 쓴다.** `kit.css` 에 `--ds-*` 는 없다. 템플릿 안의 레이아웃 CSS(간격, 제목 크기)와 사이트 화면(`site.css`)은 아직 ds.json 의 `--ds-*` 를 쓴다. 포커스 링 두께·간격은 KRDS 에 정의가 없어 임시값이다.
 - 컴포넌트 CSS 는 `--krds-*` 를 쓰고 `--cs-*` 로 직접 옮기지 않았다. 나중에 매핑할 때 `--krds-*` 이름을 `--cs-color-*` 로 바꾸면 된다.
 - 셀렉트 열림 목록은 모양만 있고 열고 닫는 동작은 없다. 날짜·검색 등 다른 입력 컴포넌트는 없다.
 - 템플릿 3종(Form, Form Grid, List)만 있다. 갤러리의 "준비 중" 카드(Dashboard, Wizard, Chat)는 `COMING_SOON`.

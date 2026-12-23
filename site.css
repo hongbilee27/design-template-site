@@ -131,3 +131,6 @@ code{font-family:var(--ds-font-mono);font-size:.92em;background:var(--ds-color-b
 .chipbox-n{font-size:10px;color:var(--ds-color-text-secondary)}
 .muted{color:var(--ds-color-text-secondary);font-size:var(--ds-font-size-xs)}
 .sw{display:inline-block;width:12px;height:12px;border-radius:var(--ds-radius-sm);border:1px solid var(--ds-color-border-default);margin-right:var(--ds-space-component-gap-xs);vertical-align:-1px}
+
+.demo-badges{display:grid;grid-template-columns:repeat(8,max-content);gap:var(--ds-space-component-gap-sm);align-items:center}
+@media (max-width:980px){.demo-badges{grid-template-columns:repeat(4,max-content)}}

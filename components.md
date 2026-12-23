@@ -18,10 +18,10 @@
 - [Field](#field): 라벨 → 입력 박스 → 메시지를 한 묶음으로 만드는 틀. KRDS 규칙에 따라 묶음 안 간격은 8px 입니다. 메시지는 안내·성공·오류 3종입니다.
 - [Select · Input](#input): KRDS 셀렉트 박스. 크기 3종(Large 56 · Medium 48 · Small 40), 상태 6종(기본·포커스·완료·오류·비활성·보기). 한 줄 입력과 여러 줄 입력(textarea)도 같은 박스 스타일을 씁니다.
 - [Checkbox · Radio](#choice): KRDS 체크박스와 라디오 버튼. 크기 2종(Large 24 · Medium 20), 선택 상태(체크박스는 중간 상태 포함), 비활성, 도움말 글, 목록, 정렬형이 있습니다.
-- [Chip](#chip): 필터나 카테고리를 고르는 알약 모양 버튼. 선택 상태는 `aria-pressed` 로 나타냅니다.
-- [Badge](#badge): 상태나 분류를 짧게 알리는 작은 표시. 기본(정보)과 성공·주의·위험이 있습니다.
-- [Card](#card): 내용을 묶는 면. 배경은 surface, 1px 테두리, 안쪽 여백은 Card Padding 입니다.
-- [Divider](#divider): 내용을 나누는 얇은 선. 가로(기본)와 세로가 있습니다.
+- [Chip](#chip): KRDS 칩. 하나만 고르는 싱글 칩과 여러 개를 고르는 멀티 칩이 있습니다. 크기 3종(Large 56 · Medium 48 · Small 40), 상태 3종(기본 · 선택 · 비활성). 선택 상태는 `aria-pressed` 로 나타냅니다.
+- [Badge](#badge): KRDS 배지. 유형 3종(윤곽 · 채움 · 연한 채움) × 색 8종(primary · secondary · tertiary · point · danger · warning · success · info) × 크기 2종(Large 32 · Medium 24). info 색에는 비활성이 있습니다.
+- [Card](#card): 내용을 묶는 면. KRDS 에 Card 컴포넌트가 없어 Color System 의 면·테두리 색과 간격·모서리 숫자로 구성했습니다.
+- [Divider](#divider): 내용을 나누는 얇은 선. 가로(기본)와 세로가 있습니다. 색은 Color System 의 divider/gray-light 입니다.
 
 ## Button
 
@@ -134,7 +134,7 @@ KRDS Figma 원본: [Button 변형 60종](https://www.figma.com/design/Qb3UO8uvuJ
 | `.ds-btn--tertiary:active` | `background` | `--krds-button-tertiary-fill-pressed` | #e6e8ea / #33363d | `color/button/tertiary-fill-pressed` |
 | `.ds-btn:disabled` | `background` | `--krds-button-disabled-fill` | #cdd1d5 / #33363d | `color/button/disabled-fill` |
 | `.ds-btn:disabled` | `color` | `--krds-text-disabled-on` | #6d7882 | `color/text/disabled-on` |
-| `.ds-btn:focus-visible` | `outline` | `--ds-color-action-primary-bg` | #154cc5 / #5784e6 | — |
+| `.ds-btn:focus-visible` | `outline` | `--krds-border-focus` | #256ef4 | `color/element/primary` |
 | `.ds-btn:focus-visible` | `outline-offset` | `--krds-focus-ring-offset` | 2px | — |
 | `.ds-btn--md .ds-btn__icon` | `width` | `--krds-icon-size-md` | 20px | — |
 | `.ds-btn--md .ds-btn__icon` | `height` | `--krds-icon-size-md` | 20px | — |
@@ -168,7 +168,7 @@ KRDS Figma 원본: [Button 변형 60종](https://www.figma.com/design/Qb3UO8uvuJ
 | `.ds-btn-text:active` | `background` | `--krds-button-text-fill-pressed` | #d6e0eb / #0e3139 | `color/button/text-fill-pressed` |
 | `.ds-btn-text:disabled` | `background` | `--krds-button-text-fill` | #ffffff00 / #00000000 | `color/button/text-fill` |
 | `.ds-btn-text:disabled` | `color` | `--krds-text-disabled` | #8a949e / #58616a | `color/text/disabled` |
-| `.ds-btn-text:focus-visible` | `outline` | `--ds-color-action-primary-bg` | #154cc5 / #5784e6 | — |
+| `.ds-btn-text:focus-visible` | `outline` | `--krds-border-focus` | #256ef4 | `color/element/primary` |
 | `.ds-btn-text:focus-visible` | `outline-offset` | `--krds-focus-ring-offset` | 2px | — |
 
 ### CSS
@@ -266,7 +266,7 @@ KRDS Figma 원본: [Button 변형 60종](https://www.figma.com/design/Qb3UO8uvuJ
   cursor:not-allowed;
 }
 .ds-btn:focus-visible,.ds-input:focus-visible,.ds-chip:focus-visible {
-  outline:2px solid var(--ds-color-action-primary-bg);
+  outline:2px solid var(--krds-border-focus);
   outline-offset:var(--krds-focus-ring-offset);
 }
 .ds-btn--md .ds-btn__icon {
@@ -334,7 +334,7 @@ KRDS Figma 원본: [Button 변형 60종](https://www.figma.com/design/Qb3UO8uvuJ
   cursor:not-allowed;
 }
 .ds-btn-text:focus-visible {
-  outline:2px solid var(--ds-color-action-primary-bg);
+  outline:2px solid var(--krds-border-focus);
   outline-offset:var(--krds-focus-ring-offset);
 }
 ```
@@ -536,7 +536,7 @@ KRDS Figma 원본: [Select 컴포넌트](https://www.figma.com/design/Qb3UO8uvuJ
 
 | 적용 대상 | 속성 | 토큰 | 값 (라이트 / 다크) | KRDS Figma 변수 |
 | --- | --- | --- | --- | --- |
-| `.ds-input:focus-visible` | `outline` | `--ds-color-action-primary-bg` | #154cc5 / #5784e6 | — |
+| `.ds-input:focus-visible` | `outline` | `--krds-border-focus` | #256ef4 | `color/element/primary` |
 | `.ds-input:focus-visible` | `outline-offset` | `--krds-focus-ring-offset` | 2px | — |
 | `.ds-input` | `height` | `--krds-size-height-8` | 56px | `size-height/8` |
 | `.ds-input` | `padding` | `--krds-padding-6` | 16px | `padding/6` |
@@ -652,7 +652,7 @@ KRDS Figma 원본: [Select 컴포넌트](https://www.figma.com/design/Qb3UO8uvuJ
 
 ```css
 .ds-btn:focus-visible,.ds-input:focus-visible,.ds-chip:focus-visible {
-  outline:2px solid var(--ds-color-action-primary-bg);
+  outline:2px solid var(--krds-border-focus);
   outline-offset:var(--krds-focus-ring-offset);
 }
 .ds-input {
@@ -970,7 +970,7 @@ KRDS Figma 원본: [Checkbox 가이드](https://www.figma.com/design/Qb3UO8uvuJI
 | `.ds-choice--radio>input:disabled:checked+.ds-choice__box::after` | `background` | `--krds-element-disabled-dark` | #8a949e / #58616a | `color/element/disabled-dark` |
 | `.ds-choice>input[type="checkbox"]:disabled:indeterminate+.ds-choice__box::after` | `background` | `--krds-element-disabled-dark` | #8a949e / #58616a | `color/element/disabled-dark` |
 | `.ds-choice:has(>input:disabled) .ds-choice__text, .ds-choice:has(>input:disabled) .ds-choice__hint` | `color` | `--krds-text-disabled` | #8a949e / #58616a | `color/text/disabled` |
-| `.ds-choice>input:focus-visible+.ds-choice__box` | `outline` | `--ds-color-action-primary-bg` | #154cc5 / #5784e6 | — |
+| `.ds-choice>input:focus-visible+.ds-choice__box` | `outline` | `--krds-border-focus` | #256ef4 | `color/element/primary` |
 | `.ds-choice>input:focus-visible+.ds-choice__box` | `outline-offset` | `--krds-focus-ring-offset` | 2px | — |
 | `.ds-choice .more` | `color` | `--krds-text-subtle` | #464c53 / #cdd1d5 | `color/text/subtle` |
 | `.ds-sorting` | `padding` | `--krds-padding-2` | 4px | `padding/2` |
@@ -988,7 +988,7 @@ KRDS Figma 원본: [Checkbox 가이드](https://www.figma.com/design/Qb3UO8uvuJI
 | `.ds-sorting:has(>input:checked)` | `background` | `--krds-action-secondary-selected` | #eef2f7 / #091f25 | `color/action/secondary-selected` |
 | `.ds-sorting--sm` | `padding` | `--krds-padding-1` | 2px | `padding/1` |
 | `.ds-sorting--sm` | `font-size` | `--krds-font-size-label-sm` | 15px | `font-size/label/small` |
-| `.ds-sorting:has(>input:focus-visible)` | `outline` | `--ds-color-action-primary-bg` | #154cc5 / #5784e6 | — |
+| `.ds-sorting:has(>input:focus-visible)` | `outline` | `--krds-border-focus` | #256ef4 | `color/element/primary` |
 | `.ds-sorting:has(>input:focus-visible)` | `outline-offset` | `--krds-focus-ring-offset` | 2px | — |
 
 ### CSS
@@ -1114,7 +1114,7 @@ KRDS Figma 원본: [Checkbox 가이드](https://www.figma.com/design/Qb3UO8uvuJI
   color:var(--krds-text-disabled);
 }
 .ds-choice>input:focus-visible+.ds-choice__box {
-  outline:2px solid var(--ds-color-action-primary-bg);
+  outline:2px solid var(--krds-border-focus);
   outline-offset:var(--krds-focus-ring-offset);
 }
 .ds-choice .more {
@@ -1158,117 +1158,258 @@ KRDS Figma 원본: [Checkbox 가이드](https://www.figma.com/design/Qb3UO8uvuJI
   font-size:var(--krds-font-size-label-sm);
 }
 .ds-sorting:has(>input:focus-visible) {
-  outline:2px solid var(--ds-color-action-primary-bg);
+  outline:2px solid var(--krds-border-focus);
   outline-offset:var(--krds-focus-ring-offset);
 }
 ```
 
 ## Chip
 
-필터나 카테고리를 고르는 알약 모양 버튼. 선택 상태는 `aria-pressed` 로 나타냅니다.
+KRDS 칩. 하나만 고르는 싱글 칩과 여러 개를 고르는 멀티 칩이 있습니다. 크기 3종(Large 56 · Medium 48 · Small 40), 상태 3종(기본 · 선택 · 비활성). 선택 상태는 `aria-pressed` 로 나타냅니다.
 
 클래스: `.ds-chip`
 
 이 컴포넌트를 쓰는 템플릿: [List](templates/list.md)
 
+KRDS Figma 원본: [Chip 컴포넌트](https://www.figma.com/design/Qb3UO8uvuJI4KYBYYfdBZE/?node-id=5117-25700), [Chip 가이드](https://www.figma.com/design/Qb3UO8uvuJI4KYBYYfdBZE/?node-id=5117-25728)
+
 ### 사용 규칙
 
 - 선택 상태는 `aria-pressed="true"` / `"false"` 로만 바꾼다. 선택용 클래스를 따로 만들지 않는다.
-- 높이는 `--ds-control-sm`, 모서리는 완전한 둥근 모양이다.
+- 싱글 칩은 한 번에 하나만 고르는 필터에, 멀티 칩은 여러 개를 고르는 조건에 쓴다. 멀티 칩은 `ds-chip--multi` 를 더한다.
+- 크기는 기본 Large(56), `--md`(48), `--sm`(40). 높이를 직접 지정하지 않는다.
+- 비활성은 `disabled` 속성으로만 만든다.
 - 칩 줄이 길어지면 가로 스크롤을 허용하고 칩은 줄어들지 않게 둔다 (List 템플릿 참고).
 
 ### 마크업 예시
 
 ```html
-<button class="ds-chip" type="button" aria-pressed="true">전체</button>
-<button class="ds-chip" type="button" aria-pressed="false">디자인</button>
-<button class="ds-chip" type="button" aria-pressed="false">개발</button>
-<button class="ds-chip" type="button" aria-pressed="false">기획</button>
+<button class="ds-chip" type="button" aria-pressed="false">싱글칩</button>
+<button class="ds-chip" type="button" aria-pressed="true">싱글칩</button>
+<button class="ds-chip" type="button" disabled>싱글칩</button>
+
+<button class="ds-chip ds-chip--multi" type="button" aria-pressed="false">멀티칩</button>
+<button class="ds-chip ds-chip--multi" type="button" aria-pressed="true">멀티칩</button>
+<button class="ds-chip ds-chip--multi" type="button" disabled>멀티칩</button>
+
+<button class="ds-chip" type="button" aria-pressed="false">Large</button>
+<button class="ds-chip ds-chip--md" type="button" aria-pressed="false">Medium</button>
+<button class="ds-chip ds-chip--sm" type="button" aria-pressed="false">Small</button>
+
+<button class="ds-chip ds-chip--md" type="button" aria-pressed="true">전체</button>
+<button class="ds-chip ds-chip--md" type="button" aria-pressed="false">디자인</button>
+<button class="ds-chip ds-chip--md" type="button" aria-pressed="false">개발</button>
+<button class="ds-chip ds-chip--md" type="button" aria-pressed="false">기획</button>
 ```
 
 ### 디자인 토큰
 
 | 적용 대상 | 속성 | 토큰 | 값 (라이트 / 다크) | KRDS Figma 변수 |
 | --- | --- | --- | --- | --- |
-| `.ds-chip:focus-visible` | `outline` | `--ds-color-action-primary-bg` | #154cc5 / #5784e6 | — |
+| `.ds-chip:focus-visible` | `outline` | `--krds-border-focus` | #256ef4 | `color/element/primary` |
 | `.ds-chip:focus-visible` | `outline-offset` | `--krds-focus-ring-offset` | 2px | — |
-| `.ds-chip` | `height` | `--ds-control-sm` | 32px | — |
-| `.ds-chip` | `padding` | `--ds-space-component-gap-sm` | 12px | — |
-| `.ds-chip` | `background` | `--ds-color-bg-subtle` | #dbdde1 / #3e4855 | — |
-| `.ds-chip` | `color` | `--ds-color-text-secondary` | #515e70 / #bec3cb | — |
-| `.ds-chip` | `font-size` | `--ds-font-size-sm` | 14px | — |
-| `.ds-chip:hover` | `color` | `--ds-color-text-primary` | #181b20 / #f7f7f8 | — |
-| `.ds-chip[aria-pressed="true"]` | `background` | `--ds-color-action-primary-bg` | #154cc5 / #5784e6 | — |
-| `.ds-chip[aria-pressed="true"]` | `color` | `--ds-color-action-primary-text` | #ffffff / #181b20 | — |
+| `.ds-chip` | `gap` | `--krds-gap-2` | 4px | `gap/2` |
+| `.ds-chip` | `height` | `--krds-size-height-8` | 56px | `size-height/8` |
+| `.ds-chip` | `padding` | `--krds-padding-6` | 16px | `padding/6` |
+| `.ds-chip` | `border` | `--krds-border-width-regular` | 1px | `border-width/static-regular` |
+| `.ds-chip` | `border` | `--krds-border-gray` | #b1b8be / #464c53 | `color/border/gray` |
+| `.ds-chip` | `border-radius` | `--krds-radius-medium3` | 8px | `radius/medium3` |
+| `.ds-chip` | `background` | `--krds-action-white` | #ffffff / #000000 | `color/action/white` |
+| `.ds-chip` | `color` | `--krds-text-basic` | #1e2124 / #f4f5f6 | `color/text/basic` |
+| `.ds-chip` | `font-family` | `--krds-font-family` | Pretendard … | `typo/font/type` |
+| `.ds-chip` | `font-size` | `--krds-font-size-label-lg` | 19px | `font-size/label/large` |
+| `.ds-chip` | `font-weight` | `--krds-font-weight-regular` | 400 | `typo/font-weight/regular` |
+| `.ds-chip` | `line-height` | `--krds-line-height-body` | 1.5 | `label/* lineHeight` |
+| `.ds-chip--md` | `height` | `--krds-size-height-7` | 48px | `size-height/7` |
+| `.ds-chip--md` | `padding` | `--krds-padding-5` | 12px | `padding/5` |
+| `.ds-chip--md` | `border-radius` | `--krds-radius-medium2` | 6px | `radius/medium2` |
+| `.ds-chip--md` | `font-size` | `--krds-font-size-label-md` | 17px | `font-size/label/medium` |
+| `.ds-chip--sm` | `height` | `--krds-size-height-6` | 40px | `size-height/6` |
+| `.ds-chip--sm` | `padding` | `--krds-padding-4` | 10px | `padding/4` |
+| `.ds-chip--sm` | `border-radius` | `--krds-radius-medium1` | 6px | `radius/medium1` |
+| `.ds-chip--sm` | `font-size` | `--krds-font-size-label-sm` | 15px | `font-size/label/small` |
+| `.ds-chip[aria-pressed="true"]` | `background` | `--krds-action-primary-selected` | #ecf2fe / #020f27 | `color/action/primary-selected` |
+| `.ds-chip[aria-pressed="true"]` | `border-color` | `--krds-border-primary` | #256ef4 | `color/border/primary` |
+| `.ds-chip[aria-pressed="true"]` | `color` | `--krds-text-primary` | #0b50d0 / #b1cefb | `color/text/primary` |
+| `.ds-chip:disabled` | `background` | `--krds-action-disabled` | #cdd1d5 / #33363d | `color/action/disabled` |
+| `.ds-chip:disabled` | `border-color` | `--krds-border-disabled` | #b1b8be / #464c53 | `color/border/disabled` |
+| `.ds-chip:disabled` | `color` | `--krds-text-disabled-on` | #6d7882 | `color/text/disabled-on` |
+| `.ds-chip--multi::before` | `width` | `--krds-chip-check-size` | 20px | — |
+| `.ds-chip--multi::before` | `height` | `--krds-chip-check-size` | 20px | — |
+| `.ds-chip--multi::before` | `background-color` | `--krds-element-disabled-dark` | #8a949e / #58616a | `color/element/disabled-dark` |
+| `.ds-chip--multi::before` | `-webkit-mask` | `--krds-icon-chip-check` | SVG 아이콘 | — |
+| `.ds-chip--multi::before` | `mask` | `--krds-icon-chip-check` | SVG 아이콘 | — |
+| `.ds-chip--multi[aria-pressed="true"]::before` | `background-color` | `--krds-element-primary` | #256ef4 | `color/element/primary` |
+| `.ds-chip--multi:disabled::before` | `background-color` | `--krds-text-disabled-on` | #6d7882 | `color/text/disabled-on` |
+| `.ds-chip:not(.ds-chip--multi)[aria-pressed="true"]::before` | `width` | `--krds-chip-check-size` | 20px | — |
+| `.ds-chip:not(.ds-chip--multi)[aria-pressed="true"]::before` | `height` | `--krds-chip-check-size` | 20px | — |
+| `.ds-chip:not(.ds-chip--multi)[aria-pressed="true"]::before` | `background-color` | `--krds-element-primary` | #256ef4 | `color/element/primary` |
+| `.ds-chip:not(.ds-chip--multi)[aria-pressed="true"]::before` | `-webkit-mask` | `--krds-icon-chip-check` | SVG 아이콘 | — |
+| `.ds-chip:not(.ds-chip--multi)[aria-pressed="true"]::before` | `mask` | `--krds-icon-chip-check` | SVG 아이콘 | — |
 
 ### CSS
 
 ```css
 .ds-btn:focus-visible,.ds-input:focus-visible,.ds-chip:focus-visible {
-  outline:2px solid var(--ds-color-action-primary-bg);
+  outline:2px solid var(--krds-border-focus);
   outline-offset:var(--krds-focus-ring-offset);
 }
 .ds-chip {
   display:inline-flex;
   align-items:center;
-  height:var(--ds-control-sm);
-  padding:0 var(--ds-space-component-gap-sm);
-  border:1px solid transparent;
-  border-radius:999px;
-  background:var(--ds-color-bg-subtle);
-  color:var(--ds-color-text-secondary);
-  font:inherit;
-  font-size:var(--ds-font-size-sm);
+  justify-content:center;
+  gap:var(--krds-gap-2);
+  height:var(--krds-size-height-8);
+  padding:0 var(--krds-padding-6);
+  border:var(--krds-border-width-regular) solid var(--krds-border-gray);
+  border-radius:var(--krds-radius-medium3);
+  background:var(--krds-action-white);
+  color:var(--krds-text-basic);
+  font-family:var(--krds-font-family);
+  font-size:var(--krds-font-size-label-lg);
+  font-weight:var(--krds-font-weight-regular);
+  line-height:var(--krds-line-height-body);
   cursor:pointer;
+  white-space:nowrap;
+  overflow:clip;
 }
-.ds-chip:hover {
-  color:var(--ds-color-text-primary);
+.ds-chip--md {
+  height:var(--krds-size-height-7);
+  padding:0 var(--krds-padding-5);
+  border-radius:var(--krds-radius-medium2);
+  font-size:var(--krds-font-size-label-md);
+}
+.ds-chip--sm {
+  height:var(--krds-size-height-6);
+  padding:0 var(--krds-padding-4);
+  border-radius:var(--krds-radius-medium1);
+  font-size:var(--krds-font-size-label-sm);
 }
 .ds-chip[aria-pressed="true"] {
-  background:var(--ds-color-action-primary-bg);
-  color:var(--ds-color-action-primary-text);
+  background:var(--krds-action-primary-selected);
+  border-color:var(--krds-border-primary);
+  color:var(--krds-text-primary);
+}
+.ds-chip:disabled {
+  background:var(--krds-action-disabled);
+  border-color:var(--krds-border-disabled);
+  color:var(--krds-text-disabled-on);
+  cursor:not-allowed;
+}
+.ds-chip--multi::before {
+  content:"";
+  flex:none;
+  width:var(--krds-chip-check-size);
+  height:var(--krds-chip-check-size);
+  background-color:var(--krds-element-disabled-dark);
+  -webkit-mask:var(--krds-icon-chip-check) center/100% 100% no-repeat;
+  mask:var(--krds-icon-chip-check) center/100% 100% no-repeat;
+}
+.ds-chip--multi[aria-pressed="true"]::before {
+  background-color:var(--krds-element-primary);
+}
+.ds-chip--multi:disabled::before {
+  background-color:var(--krds-text-disabled-on);
+}
+.ds-chip:not(.ds-chip--multi)[aria-pressed="true"]::before {
+  content:"";
+  flex:none;
+  width:var(--krds-chip-check-size);
+  height:var(--krds-chip-check-size);
+  background-color:var(--krds-element-primary);
+  -webkit-mask:var(--krds-icon-chip-check) center/100% 100% no-repeat;
+  mask:var(--krds-icon-chip-check) center/100% 100% no-repeat;
+}
+.ds-chip:focus-visible {
+  outline:2px solid var(--krds-border-focus);
+  outline-offset:var(--krds-focus-ring-offset);
 }
 ```
 
 ## Badge
 
-상태나 분류를 짧게 알리는 작은 표시. 기본(정보)과 성공·주의·위험이 있습니다.
+KRDS 배지. 유형 3종(윤곽 · 채움 · 연한 채움) × 색 8종(primary · secondary · tertiary · point · danger · warning · success · info) × 크기 2종(Large 32 · Medium 24). info 색에는 비활성이 있습니다.
 
 클래스: `.ds-badge`
 
 이 컴포넌트를 쓰는 템플릿: 아직 없음
 
+KRDS Figma 원본: [Badge 컴포넌트](https://www.figma.com/design/Qb3UO8uvuJI4KYBYYfdBZE/?node-id=361-47998), [Badge 가이드](https://www.figma.com/design/Qb3UO8uvuJI4KYBYYfdBZE/?node-id=5153-116416)
+
 ### 사용 규칙
 
-- 의미가 같은 상태에는 항상 같은 변형을 쓴다. 색만으로 뜻을 전하지 말고 글자도 함께 적는다.
+- 유형은 `ds-badge--outline`, `ds-badge--solid`, `ds-badge--pastel` 중 하나를 반드시 붙인다. 색은 기본(primary)이거나 `--secondary|tertiary|point|danger|warning|success|info`.
+- 의미가 같은 상태에는 항상 같은 색을 쓴다. 색만으로 뜻을 전하지 말고 글자도 함께 적는다.
+- 노란색(warning) 채움 배지는 밝은 면이라 글자가 어두운 고정색(`text/static`)이다. 다른 채움 배지는 흰 글자이다.
 - 클릭되지 않는 표시용이다. 눌러야 하면 Chip 이나 Button 을 쓴다.
-- 글자는 한 단어 안팎으로 짧게 쓴다.
+- 숫자 배지(Badge__number)와 점 배지(Badge__dot)는 아직 만들지 않았다.
 
 ### 마크업 예시
 
 ```html
-<span class="ds-badge">정보</span>
-<span class="ds-badge ds-badge--success">정상</span>
-<span class="ds-badge ds-badge--warning">주의</span>
-<span class="ds-badge ds-badge--danger">위험</span>
+<div class="demo-badges">
+<span class="ds-badge ds-badge--outline">Primary</span><span class="ds-badge ds-badge--outline ds-badge--secondary">Secondary</span><span class="ds-badge ds-badge--outline ds-badge--tertiary">Tertiary</span><span class="ds-badge ds-badge--outline ds-badge--point">Point</span><span class="ds-badge ds-badge--outline ds-badge--danger">Danger</span><span class="ds-badge ds-badge--outline ds-badge--warning">Warning</span><span class="ds-badge ds-badge--outline ds-badge--success">Success</span><span class="ds-badge ds-badge--outline ds-badge--info">Info</span>
+<span class="ds-badge ds-badge--solid">Primary</span><span class="ds-badge ds-badge--solid ds-badge--secondary">Secondary</span><span class="ds-badge ds-badge--solid ds-badge--tertiary">Tertiary</span><span class="ds-badge ds-badge--solid ds-badge--point">Point</span><span class="ds-badge ds-badge--solid ds-badge--danger">Danger</span><span class="ds-badge ds-badge--solid ds-badge--warning">Warning</span><span class="ds-badge ds-badge--solid ds-badge--success">Success</span><span class="ds-badge ds-badge--solid ds-badge--info">Info</span>
+<span class="ds-badge ds-badge--pastel">Primary</span><span class="ds-badge ds-badge--pastel ds-badge--secondary">Secondary</span><span class="ds-badge ds-badge--pastel ds-badge--tertiary">Tertiary</span><span class="ds-badge ds-badge--pastel ds-badge--point">Point</span><span class="ds-badge ds-badge--pastel ds-badge--danger">Danger</span><span class="ds-badge ds-badge--pastel ds-badge--warning">Warning</span><span class="ds-badge ds-badge--pastel ds-badge--success">Success</span><span class="ds-badge ds-badge--pastel ds-badge--info">Info</span>
+</div>
+
+<span class="ds-badge ds-badge--solid">Large</span>
+<span class="ds-badge ds-badge--solid ds-badge--md">Medium</span>
+
+<span class="ds-badge ds-badge--solid ds-badge--disabled">Disabled</span>
+<span class="ds-badge ds-badge--solid ds-badge--md ds-badge--disabled">Disabled</span>
 ```
 
 ### 디자인 토큰
 
 | 적용 대상 | 속성 | 토큰 | 값 (라이트 / 다크) | KRDS Figma 변수 |
 | --- | --- | --- | --- | --- |
-| `.ds-badge` | `padding` | `--ds-space-component-gap-xs` | 8px | — |
-| `.ds-badge` | `border-radius` | `--ds-radius-sm` | 2px | — |
-| `.ds-badge` | `font-size` | `--ds-font-size-xs` | 12px | — |
-| `.ds-badge` | `font-weight` | `--ds-font-weight-medium` | 500 | — |
-| `.ds-badge` | `background` | `--ds-color-status-info-bg` | #f4f9fa / #052a33 | — |
-| `.ds-badge` | `color` | `--ds-color-status-info-fg` | #095c71 / #53c6e2 | — |
-| `.ds-badge--success` | `background` | `--ds-color-status-success-bg` | #f5faf7 / #092f17 | — |
-| `.ds-badge--success` | `color` | `--ds-color-status-success-fg` | #116731 / #5fd68b | — |
-| `.ds-badge--warning` | `background` | `--ds-color-status-warning-bg` | #fbf8f4 / #331e05 | — |
-| `.ds-badge--warning` | `color` | `--ds-color-status-warning-fg` | #844a08 / #e8ab64 | — |
-| `.ds-badge--danger` | `background` | `--ds-color-status-danger-bg` | #faf5f5 / #2e0a0a | — |
-| `.ds-badge--danger` | `color` | `--ds-color-status-danger-fg` | #841919 / #dd8484 | — |
+| `.ds-badge` | `height` | `--krds-badge-height-lg` | 32px | `size-height/5` |
+| `.ds-badge` | `padding` | `--krds-badge-padding` | 8px | `padding/3` |
+| `.ds-badge` | `border` | `--krds-border-width-regular` | 1px | `border-width/static-regular` |
+| `.ds-badge` | `border-radius` | `--krds-radius-small2` | 4px | `radius/small2` |
+| `.ds-badge` | `font-family` | `--krds-font-family` | Pretendard … | `typo/font/type` |
+| `.ds-badge` | `font-size` | `--krds-font-size-label-md` | 17px | `font-size/label/medium` |
+| `.ds-badge` | `font-weight` | `--krds-font-weight-regular` | 400 | `typo/font-weight/regular` |
+| `.ds-badge` | `line-height` | `--krds-line-height-body` | 1.5 | `label/* lineHeight` |
+| `.ds-badge` | `--b-fill` | `--krds-element-primary` | #256ef4 | `color/element/primary` |
+| `.ds-badge` | `--b-pastel` | `--krds-element-primary-lighter` | #ecf2fe / #020f27 | `color/element/primary-lighter` |
+| `.ds-badge` | `--b-text` | `--krds-text-primary` | #0b50d0 / #b1cefb | `color/text/primary` |
+| `.ds-badge` | `--b-line` | `--krds-border-primary` | #256ef4 | `color/border/primary` |
+| `.ds-badge--md` | `height` | `--krds-badge-height-md` | 24px | `size-height/4` |
+| `.ds-badge--md` | `font-size` | `--krds-font-size-label-sm` | 15px | `font-size/label/small` |
+| `.ds-badge--secondary` | `--b-fill` | `--krds-element-secondary` | #063a74 / #1f687a | `color/element/secondary` |
+| `.ds-badge--secondary` | `--b-pastel` | `--krds-element-secondary-lighter` | #eef2f7 / #091f25 | `color/element/secondary-lighter` |
+| `.ds-badge--secondary` | `--b-text` | `--krds-text-secondary` | #052b57 / #abd8e3 | `color/text/secondary` |
+| `.ds-badge--secondary` | `--b-line` | `--krds-element-secondary` | #063a74 / #1f687a | `color/element/secondary` |
+| `.ds-badge--tertiary` | `--b-fill` | `--krds-element-gray` | #6d7882 | `color/element/gray` |
+| `.ds-badge--tertiary` | `--b-pastel` | `--krds-element-gray-light` | #e6e8ea / #1e2124 | `color/element/gray-light` |
+| `.ds-badge--tertiary` | `--b-text` | `--krds-text-subtle` | #464c53 / #cdd1d5 | `color/text/subtle` |
+| `.ds-badge--tertiary` | `--b-line` | `--krds-element-gray-dark` | #58616a / #8a949e | `color/element/gray-dark` |
+| `.ds-badge--point` | `--b-fill` | `--krds-element-point` | #d63d4a | `color/element/point` |
+| `.ds-badge--point` | `--b-pastel` | `--krds-element-point-lighter` | #fbeff0 / #21080a | `color/element/point-lighter` |
+| `.ds-badge--point` | `--b-text` | `--krds-text-point` | #ab2b36 / #ebadb2 | `color/text/point` |
+| `.ds-badge--point` | `--b-line` | `--krds-element-point` | #d63d4a | `color/element/point` |
+| `.ds-badge--danger` | `--b-fill` | `--krds-element-danger` | #de3412 | `color/element/danger` |
+| `.ds-badge--danger` | `--b-pastel` | `--krds-element-danger-lighter` | #fdefec / #260903 | `color/element/danger-lighter` |
+| `.ds-badge--danger` | `--b-text` | `--krds-text-danger` | #bd2c0f / #f7afa1 | `color/text/danger` |
+| `.ds-badge--danger` | `--b-line` | `--krds-element-danger` | #de3412 | `color/element/danger` |
+| `.ds-badge--warning` | `--b-fill` | `--krds-element-warning` | #ffb114 | `color/element/warning` |
+| `.ds-badge--warning` | `--b-pastel` | `--krds-element-warning-lighter` | #fff3db / #241800 | `color/element/warning-lighter` |
+| `.ds-badge--warning` | `--b-text` | `--krds-text-warning` | #8a5c00 / #ffc95c | `color/text/warning` |
+| `.ds-badge--warning` | `--b-line` | `--krds-border-warning` | #9e6a00 | `color/border/warning` |
+| `.ds-badge--success` | `--b-fill` | `--krds-element-success` | #228738 | `color/element/success` |
+| `.ds-badge--success` | `--b-pastel` | `--krds-element-success-lighter` | #eaf6ec / #0e2012 | `color/element/success-lighter` |
+| `.ds-badge--success` | `--b-text` | `--krds-text-success` | #267337 / #a9dab4 | `color/text/success` |
+| `.ds-badge--success` | `--b-line` | `--krds-element-success` | #228738 | `color/element/success` |
+| `.ds-badge--info` | `--b-fill` | `--krds-element-information` | #0b78cb | `color/element/information` |
+| `.ds-badge--info` | `--b-pastel` | `--krds-element-information-lighter` | #e7f4fe / #021a2c | `color/element/information-lighter` |
+| `.ds-badge--info` | `--b-text` | `--krds-text-information` | #096ab3 / #9ed2fa | `color/text/information` |
+| `.ds-badge--info` | `--b-line` | `--krds-element-information` | #0b78cb | `color/element/information` |
+| `.ds-badge--solid` | `color` | `--krds-text-inverse-static` | #ffffff | `color/text/inverse-static` |
+| `.ds-badge--solid.ds-badge--warning` | `color` | `--krds-text-static` | #1e2124 | `color/text/static` |
+| `.ds-badge--disabled` | `background` | `--krds-element-disabled-light` | #cdd1d5 / #33363d | `color/element/disabled-light` |
+| `.ds-badge--disabled` | `color` | `--krds-text-disabled-on` | #6d7882 | `color/text/disabled-on` |
 
 ### CSS
 
@@ -1276,31 +1417,94 @@ KRDS Figma 원본: [Checkbox 가이드](https://www.figma.com/design/Qb3UO8uvuJI
 .ds-badge {
   display:inline-flex;
   align-items:center;
-  height:20px;
-  padding:0 var(--ds-space-component-gap-xs);
-  border-radius:var(--ds-radius-sm);
-  font-size:var(--ds-font-size-xs);
-  font-weight:var(--ds-font-weight-medium);
-  background:var(--ds-color-status-info-bg);
-  color:var(--ds-color-status-info-fg);
+  justify-content:center;
+  box-sizing:border-box;
+  height:var(--krds-badge-height-lg);
+  padding:0 var(--krds-badge-padding);
+  border:var(--krds-border-width-regular) solid transparent;
+  border-radius:var(--krds-radius-small2);
+  font-family:var(--krds-font-family);
+  font-size:var(--krds-font-size-label-md);
+  font-weight:var(--krds-font-weight-regular);
+  line-height:var(--krds-line-height-body);
+  white-space:nowrap;
+  --b-fill:var(--krds-element-primary);
+  --b-pastel:var(--krds-element-primary-lighter);
+  --b-text:var(--krds-text-primary);
+  --b-line:var(--krds-border-primary);
 }
-.ds-badge--success {
-  background:var(--ds-color-status-success-bg);
-  color:var(--ds-color-status-success-fg);
+.ds-badge--md {
+  height:var(--krds-badge-height-md);
+  font-size:var(--krds-font-size-label-sm);
 }
-.ds-badge--warning {
-  background:var(--ds-color-status-warning-bg);
-  color:var(--ds-color-status-warning-fg);
+.ds-badge--secondary {
+  --b-fill:var(--krds-element-secondary);
+  --b-pastel:var(--krds-element-secondary-lighter);
+  --b-text:var(--krds-text-secondary);
+  --b-line:var(--krds-element-secondary);
+}
+.ds-badge--tertiary {
+  --b-fill:var(--krds-element-gray);
+  --b-pastel:var(--krds-element-gray-light);
+  --b-text:var(--krds-text-subtle);
+  --b-line:var(--krds-element-gray-dark);
+}
+.ds-badge--point {
+  --b-fill:var(--krds-element-point);
+  --b-pastel:var(--krds-element-point-lighter);
+  --b-text:var(--krds-text-point);
+  --b-line:var(--krds-element-point);
 }
 .ds-badge--danger {
-  background:var(--ds-color-status-danger-bg);
-  color:var(--ds-color-status-danger-fg);
+  --b-fill:var(--krds-element-danger);
+  --b-pastel:var(--krds-element-danger-lighter);
+  --b-text:var(--krds-text-danger);
+  --b-line:var(--krds-element-danger);
+}
+.ds-badge--warning {
+  --b-fill:var(--krds-element-warning);
+  --b-pastel:var(--krds-element-warning-lighter);
+  --b-text:var(--krds-text-warning);
+  --b-line:var(--krds-border-warning);
+}
+.ds-badge--success {
+  --b-fill:var(--krds-element-success);
+  --b-pastel:var(--krds-element-success-lighter);
+  --b-text:var(--krds-text-success);
+  --b-line:var(--krds-element-success);
+}
+.ds-badge--info {
+  --b-fill:var(--krds-element-information);
+  --b-pastel:var(--krds-element-information-lighter);
+  --b-text:var(--krds-text-information);
+  --b-line:var(--krds-element-information);
+}
+.ds-badge--outline {
+  background:transparent;
+  color:var(--b-text);
+  border-color:var(--b-line);
+}
+.ds-badge--solid {
+  background:var(--b-fill);
+  color:var(--krds-text-inverse-static);
+}
+.ds-badge--solid.ds-badge--warning {
+  color:var(--krds-text-static);
+}
+.ds-badge--pastel {
+  background:var(--b-pastel);
+  color:var(--b-text);
+}
+.ds-badge--disabled {
+  background:var(--krds-element-disabled-light);
+  color:var(--krds-text-disabled-on);
+  border-color:transparent;
 }
 ```
 
 ## Card
 
-내용을 묶는 면. 배경은 surface, 1px 테두리, 안쪽 여백은 Card Padding 입니다.
+내용을 묶는 면. KRDS 에 Card 컴포넌트가 없어 Color System 의 면·테두리 색과 간격·모서리 숫자로 구성했습니다.
 
 클래스: `.ds-card`
 
@@ -1308,16 +1512,17 @@ KRDS Figma 원본: [Checkbox 가이드](https://www.figma.com/design/Qb3UO8uvuJI
 
 ### 사용 규칙
 
-- 카드 안의 간격(그룹 사이 Stack Group Gap, 요소 사이 Component Gap)은 카드를 쓰는 레이아웃이 정한다.
+- 카드 안의 간격은 카드를 쓰는 레이아웃이 정한다.
 - 카드 안에 카드를 겹치지 않는다. 나눌 때는 Divider 나 간격을 쓴다.
 - 카드 전체가 링크라면 `<a class="ds-card">` 처럼 쓰고 포커스 링을 지우지 않는다 (List 템플릿 참고).
+- 이 컴포넌트는 KRDS Figma 에서 읽은 값이 아니다. KRDS 에 Card 가 없어서 직접 정한 구성이다.
 
 ### 마크업 예시
 
 ```html
 <div class="ds-card">
   <p><strong>카드 제목</strong></p>
-  <p class="ds-help">카드 안쪽 여백은 card-padding 토큰이 정합니다.</p>
+  <p class="ds-help">카드 안쪽 여백은 24px(padding/8), 모서리는 8px 입니다.</p>
 </div>
 ```
 
@@ -1325,25 +1530,26 @@ KRDS Figma 원본: [Checkbox 가이드](https://www.figma.com/design/Qb3UO8uvuJI
 
 | 적용 대상 | 속성 | 토큰 | 값 (라이트 / 다크) | KRDS Figma 변수 |
 | --- | --- | --- | --- | --- |
-| `.ds-card` | `background` | `--ds-color-bg-surface` | #ffffff / #2b323a | — |
-| `.ds-card` | `border` | `--ds-color-border-default` | #bec3cb / #3e4855 | — |
-| `.ds-card` | `border-radius` | `--ds-radius-lg` | 8px | — |
-| `.ds-card` | `padding` | `--ds-space-card-padding` | 24px | — |
+| `.ds-card` | `background` | `--krds-surface-white` | #ffffff / #000000 | `color/surface/white` |
+| `.ds-card` | `border` | `--krds-border-width-regular` | 1px | `border-width/static-regular` |
+| `.ds-card` | `border` | `--krds-border-gray-light` | #cdd1d5 / #33363d | `color/border/gray-light` |
+| `.ds-card` | `border-radius` | `--krds-radius-medium4` | 8px | `radius/medium4` |
+| `.ds-card` | `padding` | `--krds-padding-8` | 24px | `padding/8` |
 
 ### CSS
 
 ```css
 .ds-card {
-  background:var(--ds-color-bg-surface);
-  border:1px solid var(--ds-color-border-default);
-  border-radius:var(--ds-radius-lg);
-  padding:var(--ds-space-card-padding);
+  background:var(--krds-surface-white);
+  border:var(--krds-border-width-regular) solid var(--krds-border-gray-light);
+  border-radius:var(--krds-radius-medium4);
+  padding:var(--krds-padding-8);
 }
 ```
 
 ## Divider
 
-내용을 나누는 얇은 선. 가로(기본)와 세로가 있습니다.
+내용을 나누는 얇은 선. 가로(기본)와 세로가 있습니다. 색은 Color System 의 divider/gray-light 입니다.
 
 클래스: `.ds-divider`
 
@@ -1351,9 +1557,10 @@ KRDS Figma 원본: [Checkbox 가이드](https://www.figma.com/design/Qb3UO8uvuJI
 
 ### 사용 규칙
 
-- 색은 `--ds-color-border-default`. 선만으로 구분이 필요 없다면 간격으로 나눈다.
+- 선만으로 구분이 필요 없다면 간격으로 나눈다.
 - 세로 구분선은 부모가 Flex 일 때만 높이가 맞는다 (`align-self: stretch`).
 - `<hr>` 요소를 쓴다. 의미 없는 장식이면 `aria-hidden="true"` 를 붙여도 된다.
+- 이 컴포넌트는 KRDS Figma 에서 읽은 값이 아니다. 색은 Color System, 두께는 KRDS 의 border-width 이다.
 
 ### 마크업 예시
 
@@ -1373,20 +1580,22 @@ KRDS Figma 원본: [Checkbox 가이드](https://www.figma.com/design/Qb3UO8uvuJI
 
 | 적용 대상 | 속성 | 토큰 | 값 (라이트 / 다크) | KRDS Figma 변수 |
 | --- | --- | --- | --- | --- |
-| `.ds-divider` | `border-top` | `--ds-color-border-default` | #bec3cb / #3e4855 | — |
-| `.ds-divider--v` | `border-left` | `--ds-color-border-default` | #bec3cb / #3e4855 | — |
+| `.ds-divider` | `border-top` | `--krds-border-width-regular` | 1px | `border-width/static-regular` |
+| `.ds-divider` | `border-top` | `--krds-divider-gray-light` | #cdd1d5 / #33363d | `color/divider/gray-light` |
+| `.ds-divider--v` | `border-left` | `--krds-border-width-regular` | 1px | `border-width/static-regular` |
+| `.ds-divider--v` | `border-left` | `--krds-divider-gray-light` | #cdd1d5 / #33363d | `color/divider/gray-light` |
 
 ### CSS
 
 ```css
 .ds-divider {
   border:0;
-  border-top:1px solid var(--ds-color-border-default);
+  border-top:var(--krds-border-width-regular) solid var(--krds-divider-gray-light);
   margin:0;
 }
 .ds-divider--v {
   border:0;
-  border-left:1px solid var(--ds-color-border-default);
+  border-left:var(--krds-border-width-regular) solid var(--krds-divider-gray-light);
   align-self:stretch;
 }
 ```

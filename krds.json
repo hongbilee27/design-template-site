@@ -688,6 +688,216 @@
       "value": "#6d7882",
       "figma": "color/icon/disabled-on",
       "desc": "비활성 채워진 버튼 아이콘 (회색 면 위)"
+    },
+    "action-white": {
+      "kind": "color",
+      "value": "#ffffff",
+      "figma": "color/action/white",
+      "desc": "칩 기본 배경"
+    },
+    "border-gray": {
+      "kind": "color",
+      "value": "#b1b8be",
+      "figma": "color/border/gray",
+      "desc": "칩 기본 테두리"
+    },
+    "action-primary-selected": {
+      "kind": "color",
+      "value": "#ecf2fe",
+      "figma": "color/action/primary-selected",
+      "desc": "선택된 칩 배경"
+    },
+    "border-primary": {
+      "kind": "color",
+      "value": "#256ef4",
+      "figma": "color/border/primary",
+      "desc": "선택된 칩 테두리"
+    },
+    "action-disabled": {
+      "kind": "color",
+      "value": "#cdd1d5",
+      "figma": "color/action/disabled",
+      "desc": "비활성 칩 배경"
+    },
+    "icon-gray-light": {
+      "kind": "color",
+      "value": "#464c53",
+      "figma": "color/icon/gray-light",
+      "desc": "아이콘 (회색, 연한)"
+    },
+    "element-gray": {
+      "kind": "color",
+      "value": "#6d7882",
+      "figma": "color/element/gray",
+      "desc": "Tertiary 배지 면"
+    },
+    "element-gray-light": {
+      "kind": "color",
+      "value": "#e6e8ea",
+      "figma": "color/element/gray-light",
+      "desc": "Tertiary 연한 배지 면"
+    },
+    "element-primary-lighter": {
+      "kind": "color",
+      "value": "#ecf2fe",
+      "figma": "color/element/primary-lighter",
+      "desc": "Primary 연한 배지 면"
+    },
+    "element-secondary": {
+      "kind": "color",
+      "value": "#063a74",
+      "figma": "color/element/secondary",
+      "desc": "Secondary 배지 면"
+    },
+    "element-secondary-lighter": {
+      "kind": "color",
+      "value": "#eef2f7",
+      "figma": "color/element/secondary-lighter",
+      "desc": "Secondary 연한 배지 면"
+    },
+    "element-point": {
+      "kind": "color",
+      "value": "#d63d4a",
+      "figma": "color/element/point",
+      "desc": "Point 배지 면"
+    },
+    "element-point-lighter": {
+      "kind": "color",
+      "value": "#fbeff0",
+      "figma": "color/element/point-lighter",
+      "desc": "Point 연한 배지 면"
+    },
+    "element-danger": {
+      "kind": "color",
+      "value": "#de3412",
+      "figma": "color/element/danger",
+      "desc": "Danger 배지 면"
+    },
+    "element-danger-lighter": {
+      "kind": "color",
+      "value": "#fdefec",
+      "figma": "color/element/danger-lighter",
+      "desc": "Danger 연한 배지 면"
+    },
+    "element-warning": {
+      "kind": "color",
+      "value": "#ffb114",
+      "figma": "color/element/warning",
+      "desc": "Warning 배지 면"
+    },
+    "element-warning-lighter": {
+      "kind": "color",
+      "value": "#fff3db",
+      "figma": "color/element/warning-lighter",
+      "desc": "Warning 연한 배지 면"
+    },
+    "element-success": {
+      "kind": "color",
+      "value": "#228738",
+      "figma": "color/element/success",
+      "desc": "Success 배지 면"
+    },
+    "element-success-lighter": {
+      "kind": "color",
+      "value": "#eaf6ec",
+      "figma": "color/element/success-lighter",
+      "desc": "Success 연한 배지 면"
+    },
+    "element-information": {
+      "kind": "color",
+      "value": "#0b78cb",
+      "figma": "color/element/information",
+      "desc": "Info 배지 면, Info 윤곽"
+    },
+    "element-information-lighter": {
+      "kind": "color",
+      "value": "#e7f4fe",
+      "figma": "color/element/information-lighter",
+      "desc": "Info 연한 배지 면"
+    },
+    "text-point": {
+      "kind": "color",
+      "value": "#ab2b36",
+      "figma": "color/text/point",
+      "desc": "Point 배지 글자"
+    },
+    "text-warning": {
+      "kind": "color",
+      "value": "#8a5c00",
+      "figma": "color/text/warning",
+      "desc": "Warning 배지 글자"
+    },
+    "divider-gray": {
+      "kind": "color",
+      "value": "#8a949e",
+      "figma": "color/divider/gray",
+      "desc": "구분선"
+    },
+    "divider-gray-light": {
+      "kind": "color",
+      "value": "#cdd1d5",
+      "figma": "color/divider/gray-light",
+      "desc": "연한 구분선"
+    },
+    "surface-white": {
+      "kind": "color",
+      "value": "#ffffff",
+      "figma": "color/surface/white",
+      "desc": "카드 면"
+    },
+    "border-warning": {
+      "kind": "color",
+      "value": "#9e6a00",
+      "figma": "color/border/warning",
+      "desc": "Warning 배지 윤곽"
+    },
+    "badge-height-lg": {
+      "kind": "dimension",
+      "value": "32px",
+      "figma": "size-height/5",
+      "desc": "배지 Large 높이"
+    },
+    "badge-height-md": {
+      "kind": "dimension",
+      "value": "24px",
+      "figma": "size-height/4",
+      "desc": "배지 Medium 높이"
+    },
+    "badge-padding": {
+      "kind": "dimension",
+      "value": "8px",
+      "figma": "padding/3",
+      "desc": "배지 좌우 여백"
+    },
+    "chip-check-size": {
+      "kind": "dimension",
+      "value": "20px",
+      "figma": "",
+      "desc": "칩 체크 표시 크기"
+    },
+    "text-static": {
+      "kind": "color",
+      "value": "#1e2124",
+      "figma": "color/text/static",
+      "desc": "노란 배지 글자 (밝은 면 위, 모드와 무관한 어두운 글자)"
+    },
+    "background-gray-subtler": {
+      "kind": "color",
+      "value": "#f4f5f6",
+      "figma": "color/background/gray-subtler",
+      "desc": "화면 배경 (연한 회색)"
+    },
+    "background-white": {
+      "kind": "color",
+      "value": "#ffffff",
+      "figma": "color/background/white",
+      "desc": "화면 배경 (흰색)"
+    },
+    "border-focus": {
+      "kind": "color",
+      "value": "#256ef4",
+      "figma": "color/element/primary",
+      "desc": "키보드 포커스 링 색. KRDS 파일에 포커스 링 정의가 없어 element/primary(파랑)를 씀"
     }
   }
 }
