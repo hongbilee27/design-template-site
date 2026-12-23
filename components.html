@@ -25,7 +25,7 @@
     <nav class="toc" aria-label="컴포넌트 목록"><ul><li><a href="#button">Button</a></li><li><a href="#field">Field</a></li><li><a href="#input">Select · Input</a></li><li><a href="#choice">Checkbox · Radio</a></li><li><a href="#chip">Chip</a></li><li><a href="#badge">Badge</a></li><li><a href="#card">Card</a></li><li><a href="#divider">Divider</a></li></ul></nav>
     <div class="comp-list">
 <section class="comp" id="button">
-  <div class="comp-head"><h2>Button</h2><p>KRDS 표준 버튼. 유형 3종(Primary, Secondary, Tertiary), 크기 5종(XLarge~XSmall), 상태 4종(기본, 호버, 눌림, 비활성), 아이콘 위치 3종입니다.</p><div class="classes"><code>.ds-btn</code><code>.ds-btn-text</code></div><p class="usedby">KRDS Figma 원본: <a href="https://www.figma.com/design/Qb3UO8uvuJI4KYBYYfdBZE/?node-id=300-26057" target="_blank" rel="noopener">Button 컴포넌트</a> · <a href="https://www.figma.com/design/Qb3UO8uvuJI4KYBYYfdBZE/?node-id=4768-29663" target="_blank" rel="noopener">Button 가이드</a></p></div>
+  <div class="comp-head"><h2>Button</h2><p>KRDS 표준 버튼. 유형 3종(Primary, Secondary, Tertiary), 크기 5종(XLarge~XSmall), 상태 4종(기본, 호버, 눌림, 비활성), 아이콘 위치 3종입니다.</p><div class="classes"><code>.ds-btn</code><code>.ds-btn-text</code></div><p class="usedby">KRDS Figma 원본: <a href="https://www.figma.com/design/Qb3UO8uvuJI4KYBYYfdBZE/?node-id=300-26057" target="_blank" rel="noopener">Button 컴포넌트</a> · <a href="https://www.figma.com/design/Qb3UO8uvuJI4KYBYYfdBZE/?node-id=4768-29663" target="_blank" rel="noopener">Button 가이드</a></p><p class="usedby">이 컴포넌트를 쓰는 템플릿: <a href="templates/form.html">Form</a> · <a href="templates/form-grid.html">Form Grid</a> · <a href="templates/list.html">List</a></p></div>
   <div class="demo"><div class="demo-row"><span class="demo-label">유형 (Type) — 사용자 과업의 중요도에 따라 위계를 나눕니다</span><div class="demo-items"><button class="ds-btn ds-btn--primary" type="button">Primary</button>
 <button class="ds-btn ds-btn--secondary" type="button">Secondary</button>
 <button class="ds-btn ds-btn--tertiary" type="button">Tertiary</button></div></div><div class="demo-row"><span class="demo-label">크기 (Size) — xl 64 · lg 56(기본) · md 48 · sm 40 · xs 32</span><div class="demo-items"><button class="ds-btn ds-btn--primary ds-btn--xl" type="button">XLarge</button>
@@ -231,7 +231,7 @@
   </details>
 </section>
 <section class="comp" id="field">
-  <div class="comp-head"><h2>Field</h2><p>라벨 → 입력 박스 → 메시지를 한 묶음으로 만드는 틀. KRDS 규칙에 따라 묶음 안 간격은 8px 입니다. 메시지는 안내·성공·오류 3종입니다.</p><div class="classes"><code>.ds-field</code><code>.ds-label</code><code>.ds-help</code><code>.ds-msg</code></div><p class="usedby">KRDS Figma 원본: <a href="https://www.figma.com/design/Qb3UO8uvuJI4KYBYYfdBZE/?node-id=288-26188" target="_blank" rel="noopener">Select 컴포넌트</a> · <a href="https://www.figma.com/design/Qb3UO8uvuJI4KYBYYfdBZE/?node-id=5173-4612" target="_blank" rel="noopener">Select 가이드</a></p></div>
+  <div class="comp-head"><h2>Field</h2><p>라벨 → 입력 박스 → 메시지를 한 묶음으로 만드는 틀. KRDS 규칙에 따라 묶음 안 간격은 8px 입니다. 메시지는 안내·성공·오류 3종입니다.</p><div class="classes"><code>.ds-field</code><code>.ds-label</code><code>.ds-help</code><code>.ds-msg</code></div><p class="usedby">KRDS Figma 원본: <a href="https://www.figma.com/design/Qb3UO8uvuJI4KYBYYfdBZE/?node-id=288-26188" target="_blank" rel="noopener">Select 컴포넌트</a> · <a href="https://www.figma.com/design/Qb3UO8uvuJI4KYBYYfdBZE/?node-id=5173-4612" target="_blank" rel="noopener">Select 가이드</a></p><p class="usedby">이 컴포넌트를 쓰는 템플릿: <a href="templates/form.html">Form</a> · <a href="templates/form-grid.html">Form Grid</a> · <a href="templates/list.html">List</a></p></div>
   <div class="demo"><div class="demo-row"><span class="demo-label">기본 + 힌트(ds-help)</span><div class="demo-items demo-items--col"><div class="ds-field">
   <label class="ds-label" for="cf-name">이름</label>
   <p class="ds-help">입력 시 필요한 정보를 입력해 주세요.</p>
@@ -344,7 +344,7 @@
   </details>
 </section>
 <section class="comp" id="input">
-  <div class="comp-head"><h2>Select · Input</h2><p>KRDS 셀렉트 박스. 크기 3종(Large 56 · Medium 48 · Small 40), 상태 6종(기본·포커스·완료·오류·비활성·보기). 한 줄 입력과 여러 줄 입력(textarea)도 같은 박스 스타일을 씁니다.</p><div class="classes"><code>.ds-input</code><code>.ds-select</code><code>.ds-options</code><code>.ds-option</code><code>.ds-select-text</code></div><p class="usedby">KRDS Figma 원본: <a href="https://www.figma.com/design/Qb3UO8uvuJI4KYBYYfdBZE/?node-id=288-26188" target="_blank" rel="noopener">Select 컴포넌트</a> · <a href="https://www.figma.com/design/Qb3UO8uvuJI4KYBYYfdBZE/?node-id=5173-4612" target="_blank" rel="noopener">Select 가이드</a></p></div>
+  <div class="comp-head"><h2>Select · Input</h2><p>KRDS 셀렉트 박스. 크기 3종(Large 56 · Medium 48 · Small 40), 상태 6종(기본·포커스·완료·오류·비활성·보기). 한 줄 입력과 여러 줄 입력(textarea)도 같은 박스 스타일을 씁니다.</p><div class="classes"><code>.ds-input</code><code>.ds-select</code><code>.ds-options</code><code>.ds-option</code><code>.ds-select-text</code></div><p class="usedby">KRDS Figma 원본: <a href="https://www.figma.com/design/Qb3UO8uvuJI4KYBYYfdBZE/?node-id=288-26188" target="_blank" rel="noopener">Select 컴포넌트</a> · <a href="https://www.figma.com/design/Qb3UO8uvuJI4KYBYYfdBZE/?node-id=5173-4612" target="_blank" rel="noopener">Select 가이드</a></p><p class="usedby">이 컴포넌트를 쓰는 템플릿: <a href="templates/form.html">Form</a> · <a href="templates/form-grid.html">Form Grid</a></p></div>
   <div class="demo"><div class="demo-row"><span class="demo-label">크기 — Large · Medium · Small</span><div class="demo-items demo-items--col"><div class="ds-select"><select class="ds-input" aria-label="Large" required>
   <option value="" selected disabled>선택해주세요.</option><option>옵션 1</option><option>옵션 2</option>
 </select></div>
@@ -618,7 +618,7 @@ textarea.ds-input:focus {
   </details>
 </section>
 <section class="comp" id="choice">
-  <div class="comp-head"><h2>Checkbox · Radio</h2><p>KRDS 체크박스와 라디오 버튼. 크기 2종(Large 24 · Medium 20), 선택 상태(체크박스는 중간 상태 포함), 비활성, 도움말 글, 목록, 정렬형이 있습니다.</p><div class="classes"><code>.ds-choice</code><code>.ds-choice-group</code><code>.ds-sorting</code></div><p class="usedby">KRDS Figma 원본: <a href="https://www.figma.com/design/Qb3UO8uvuJI4KYBYYfdBZE/?node-id=4853-4682" target="_blank" rel="noopener">Checkbox 가이드</a> · <a href="https://www.figma.com/design/Qb3UO8uvuJI4KYBYYfdBZE/?node-id=313-27157" target="_blank" rel="noopener">Radio button 컴포넌트</a> · <a href="https://www.figma.com/design/Qb3UO8uvuJI4KYBYYfdBZE/?node-id=4864-161729" target="_blank" rel="noopener">Radio button 가이드</a> · <a href="https://www.figma.com/design/Qb3UO8uvuJI4KYBYYfdBZE/?node-id=4864-162333" target="_blank" rel="noopener">Radio button 구성요소</a></p></div>
+  <div class="comp-head"><h2>Checkbox · Radio</h2><p>KRDS 체크박스와 라디오 버튼. 크기 2종(Large 24 · Medium 20), 선택 상태(체크박스는 중간 상태 포함), 비활성, 도움말 글, 목록, 정렬형이 있습니다.</p><div class="classes"><code>.ds-choice</code><code>.ds-choice-group</code><code>.ds-sorting</code></div><p class="usedby">KRDS Figma 원본: <a href="https://www.figma.com/design/Qb3UO8uvuJI4KYBYYfdBZE/?node-id=4853-4682" target="_blank" rel="noopener">Checkbox 가이드</a> · <a href="https://www.figma.com/design/Qb3UO8uvuJI4KYBYYfdBZE/?node-id=313-27157" target="_blank" rel="noopener">Radio button 컴포넌트</a> · <a href="https://www.figma.com/design/Qb3UO8uvuJI4KYBYYfdBZE/?node-id=4864-161729" target="_blank" rel="noopener">Radio button 가이드</a> · <a href="https://www.figma.com/design/Qb3UO8uvuJI4KYBYYfdBZE/?node-id=4864-162333" target="_blank" rel="noopener">Radio button 구성요소</a></p><p class="usedby">이 컴포넌트를 쓰는 템플릿: <a href="templates/form.html">Form</a> · <a href="templates/form-grid.html">Form Grid</a></p></div>
   <div class="demo"><div class="demo-row"><span class="demo-label">체크박스 — 기본 · 선택 · 중간(indeterminate) · 비활성. 마지막 둘은 도움말 글 포함</span><div class="demo-items demo-items--col"><div class="ds-choice-group">
   <label class="ds-choice"><input type="checkbox"><span class="ds-choice__box"></span><span class="ds-choice__label"><span class="ds-choice__text">체크박스</span></span></label>
   <label class="ds-choice"><input type="checkbox" checked><span class="ds-choice__box"></span><span class="ds-choice__label"><span class="ds-choice__text">체크박스 (선택)</span></span></label>
@@ -847,7 +847,7 @@ textarea.ds-input:focus {
   </details>
 </section>
 <section class="comp" id="chip">
-  <div class="comp-head"><h2>Chip</h2><p>필터나 카테고리를 고르는 알약 모양 버튼. 선택 상태는 <code>aria-pressed</code> 로 나타냅니다.</p><div class="classes"><code>.ds-chip</code></div></div>
+  <div class="comp-head"><h2>Chip</h2><p>필터나 카테고리를 고르는 알약 모양 버튼. 선택 상태는 <code>aria-pressed</code> 로 나타냅니다.</p><div class="classes"><code>.ds-chip</code></div><p class="usedby">이 컴포넌트를 쓰는 템플릿: <a href="templates/list.html">List</a></p></div>
   <div class="demo"><div class="demo-row"><span class="demo-label">선택됨 · 선택 안 됨 (눌러 보세요)</span><div class="demo-items"><button class="ds-chip" type="button" aria-pressed="true">전체</button>
 <button class="ds-chip" type="button" aria-pressed="false">디자인</button>
 <button class="ds-chip" type="button" aria-pressed="false">개발</button>
@@ -891,7 +891,7 @@ textarea.ds-input:focus {
   </details>
 </section>
 <section class="comp" id="badge">
-  <div class="comp-head"><h2>Badge</h2><p>상태나 분류를 짧게 알리는 작은 표시. 기본(정보)과 성공·주의·위험이 있습니다.</p><div class="classes"><code>.ds-badge</code></div></div>
+  <div class="comp-head"><h2>Badge</h2><p>상태나 분류를 짧게 알리는 작은 표시. 기본(정보)과 성공·주의·위험이 있습니다.</p><div class="classes"><code>.ds-badge</code></div><p class="usedby">이 컴포넌트를 쓰는 템플릿: 아직 없음</p></div>
   <div class="demo"><div class="demo-row"><span class="demo-label">변형</span><div class="demo-items"><span class="ds-badge">정보</span>
 <span class="ds-badge ds-badge--success">정상</span>
 <span class="ds-badge ds-badge--warning">주의</span>
@@ -934,7 +934,7 @@ textarea.ds-input:focus {
   </details>
 </section>
 <section class="comp" id="card">
-  <div class="comp-head"><h2>Card</h2><p>내용을 묶는 면. 배경은 surface, 1px 테두리, 안쪽 여백은 Card Padding 입니다.</p><div class="classes"><code>.ds-card</code></div></div>
+  <div class="comp-head"><h2>Card</h2><p>내용을 묶는 면. 배경은 surface, 1px 테두리, 안쪽 여백은 Card Padding 입니다.</p><div class="classes"><code>.ds-card</code></div><p class="usedby">이 컴포넌트를 쓰는 템플릿: <a href="templates/form.html">Form</a> · <a href="templates/form-grid.html">Form Grid</a> · <a href="templates/list.html">List</a></p></div>
   <div class="demo"><div class="demo-row"><span class="demo-label">기본</span><div class="demo-items demo-items--col"><div class="ds-card">
   <p><strong>카드 제목</strong></p>
   <p class="ds-help">카드 안쪽 여백은 card-padding 토큰이 정합니다.</p>
@@ -960,7 +960,7 @@ textarea.ds-input:focus {
   </details>
 </section>
 <section class="comp" id="divider">
-  <div class="comp-head"><h2>Divider</h2><p>내용을 나누는 얇은 선. 가로(기본)와 세로가 있습니다.</p><div class="classes"><code>.ds-divider</code></div></div>
+  <div class="comp-head"><h2>Divider</h2><p>내용을 나누는 얇은 선. 가로(기본)와 세로가 있습니다.</p><div class="classes"><code>.ds-divider</code></div><p class="usedby">이 컴포넌트를 쓰는 템플릿: <a href="templates/form.html">Form</a> · <a href="templates/form-grid.html">Form Grid</a></p></div>
   <div class="demo"><div class="demo-row"><span class="demo-label">가로</span><div class="demo-items demo-items--col"><p>위 내용</p>
 <hr class="ds-divider">
 <p>아래 내용</p></div></div><div class="demo-row"><span class="demo-label">세로 (Flex 안에서)</span><div class="demo-items"><div class="demo-vrow">

@@ -158,6 +158,30 @@ def used_kit_rules(markup):
 def vars_in(css):
     return sorted(set(re.findall(r'var\((--(?:ds|krds)-[a-z0-9-]+)\)', css)))
 
+# ---------------------------------------------------------------- 템플릿 ↔ 컴포넌트 연결
+def comp_of_class(cls):
+    """클래스 하나가 어느 컴포넌트 것인지. 'ds-btn--primary' 는 'ds-btn' 의 변형으로 본다."""
+    for c in COMPONENTS:
+        for k in c['classes']:
+            if cls == k or cls.startswith(k + '--') or cls.startswith(k + '__'):
+                return c
+    return None
+
+def comps_used(t):
+    """템플릿 마크업에서 실제로 쓴 컴포넌트와, 그 컴포넌트의 어떤 클래스를 몇 번 썼는지."""
+    found = {}
+    for m in re.finditer(r'class="([^"]+)"', t['markup']):
+        for cls in m.group(1).split():
+            c = comp_of_class(cls)
+            if c:
+                found.setdefault(c['id'], {}).setdefault(cls, 0)
+                found[c['id']][cls] += 1
+    by_id = {c['id']: c for c in COMPONENTS}
+    return [(by_id[i], found[i]) for i in [c['id'] for c in COMPONENTS] if i in found]
+
+def templates_using(c):
+    return [t for t in TEMPLATES if any(x['id'] == c['id'] for x, _ in comps_used(t))]
+
 def template_assets(t):
     kit_rules = used_kit_rules(t['markup'])
     css_all = '\n'.join(kit_rules) + '\n' + t['css']
@@ -248,7 +272,7 @@ def gallery():
     for t in TEMPLATES:
         cards.append(f'''<a class="tcard" href="templates/{t['id']}.html">
   <div class="thumb"><iframe src="templates/{t['id']}.preview.html" loading="lazy" tabindex="-1" aria-hidden="true" title=""></iframe></div>
-  <div class="tmeta"><h2>{esc(t['name'])}</h2><p>{esc(t['desc'])}</p></div>
+  <div class="tmeta"><h2>{esc(t['name'])}</h2><p>{esc(t['desc'])}</p><p class="tcomps">{', '.join(esc(c['name']) for c, _ in comps_used(t))}</p></div>
 </a>''')
     for c in COMING_SOON:
         cards.append(f'''<div class="tcard tcard--soon" aria-disabled="true">
@@ -316,6 +340,10 @@ def detail(t):
     rules = ''.join(f'<li>{esc(r)}</li>' for r in COMMON_RULES)
     check = ''.join(f'<li>{esc(r)}</li>' for r in SELF_CHECK)
     figma = '\n'.join(t['figma'])
+    used_html = ''.join(
+        f'<a class="usedcard" href="../components.html#{c["id"]}"><strong>{esc(c["name"])}</strong>'
+        f'<span>{"".join("<code>." + k + "</code>" for k in sorted(cl))}</span></a>'
+        for c, cl in comps_used(t))
     body = nav(1, 'gallery') + f'''
 <main class="wrap detail">
   <div class="detail-bar">
@@ -380,6 +408,10 @@ def detail(t):
       <p class="ds-help">토큰을 적용하기 전에 먼저 맞춰야 하는 골격 {len(t['structure'])}요소입니다. 시안과 다르면 사용자에게 먼저 확인합니다.</p>
       <div class="tablewrap"><table class="spec-table"><thead><tr><th>Element</th><th>Value</th></tr></thead><tbody>{struct_rows}</tbody></table></div>
 
+      <h2>사용한 컴포넌트</h2>
+      <p class="ds-help">이 템플릿은 아래 공통 컴포넌트를 조합해 만들었습니다. 이름을 누르면 컴포넌트의 모양, 규칙, 토큰으로 이동합니다.</p>
+      <div class="usedlist">{used_html}</div>
+
       <h2>사용된 토큰</h2>
       <p class="ds-help">값은 라이트 / 다크 순서입니다. 직접 값(hex, px)을 쓰지 말고 변수로 씁니다.</p>
       <div class="tablewrap"><table class="spec-table"><thead><tr><th>Token</th><th>Value</th><th>사용처</th></tr></thead><tbody>{tok_rows}</tbody></table></div>
@@ -408,6 +440,8 @@ def build_md(t):
          '## 디자인 의도', '', t['intent'], '',
          '## 화면 구조', '', '토큰을 적용하기 전에 먼저 맞춰야 하는 골격입니다. 시안·요청과 다르면 사용자에게 먼저 확인하세요.', '',
          '| Element | Value |', '| --- | --- |'] + [f'| {md_cell(a)} | {md_cell(b)} |' for a, b in t['structure']] + ['',
+         '## 사용한 컴포넌트', '', '이 템플릿은 공통 컴포넌트를 조합해 만든다. 클래스와 마크업은 사이트 루트의 `components.md` 에서 해당 컴포넌트 절을 그대로 따른다.', '',
+         '| 컴포넌트 | 쓴 클래스 | 규칙 |', '| --- | --- | --- |'] + [f'| {c["name"]} | ' + ', '.join(f'`.{k}`' for k in sorted(cl)) + f' | `components.md` 의 "{c["name"]}" 절 (`components.html#{c["id"]}`) |' for c, cl in comps_used(t)] + ['',
          '## 사용된 토큰', '', '값은 라이트 / 다크 순서입니다.', '',
          '| Token | Value | 사용처 |', '| --- | --- | --- |'] + [f'| `{n}` | {md_cell(v)} | {md_cell(d)} |' for n, v, d in token_rows(t)] + ['',
          '## 상태', ''] + [f'- {s}' for s in t['states']] + ['',
@@ -484,7 +518,7 @@ def components_page():
         notes = ''.join(f'<li>{md_inline_html(n)}</li>' for n in c['notes'])
         markup, css = comp_snippet(c)
         sections.append(f'''<section class="comp" id="{c['id']}">
-  <div class="comp-head"><h2>{esc(c['name'])}</h2><p>{md_inline_html(c['desc'])}</p><div class="classes">{classes}</div>{krds_src_html(c)}</div>
+  <div class="comp-head"><h2>{esc(c['name'])}</h2><p>{md_inline_html(c['desc'])}</p><div class="classes">{classes}</div>{krds_src_html(c)}{used_by_html(c)}</div>
   <div class="demo">{demos}</div>
   <h3>사용 규칙</h3>
   <ul class="plain">{notes}</ul>
@@ -520,6 +554,13 @@ def krds_src_html(c):
     links = ' · '.join(f'<a href="https://www.figma.com/design/{KRDS["source"]["fileKey"]}/?node-id={n.replace(":", "-")}" target="_blank" rel="noopener">{esc(label)}</a>' for label, n in nodes)
     return f'<p class="usedby">KRDS Figma 원본: {links}</p>'
 
+def used_by_html(c):
+    ts = templates_using(c)
+    if not ts:
+        return '<p class="usedby">이 컴포넌트를 쓰는 템플릿: 아직 없음</p>'
+    links = ' · '.join(f'<a href="templates/{t["id"]}.html">{esc(t["name"])}</a>' for t in ts)
+    return f'<p class="usedby">이 컴포넌트를 쓰는 템플릿: {links}</p>'
+
 def md_inline_html(s):
     # 먼저 한 번만 이스케이프하고, 백틱 부분은 이미 이스케이프된 글자를 그대로 <code> 로 감싼다.
     return re.sub(r'`([^`]+)`', lambda m: f'<code>{m.group(1)}</code>', html.escape(s, quote=False))
@@ -533,6 +574,7 @@ def components_md():
     for c in COMPONENTS:
         markup, css = comp_snippet(c)
         L += [f'## {c["name"]}', '', c['desc'], '', '클래스: ' + ', '.join(f'`.{k}`' for k in c['classes']), '',
+              '이 컴포넌트를 쓰는 템플릿: ' + (', '.join(f'[{t["name"]}](templates/{t["id"]}.md)' for t in templates_using(c)) or '아직 없음'), '',
               *(['KRDS Figma 원본: ' + ', '.join(f'[{label}](https://www.figma.com/design/{KRDS["source"]["fileKey"]}/?node-id={n.replace(":", "-")})' for label, n in c['krds']), ''] if c.get('krds') else []),
               '### 사용 규칙', ''] + [f'- {n}' for n in c['notes']] + ['',
               '### 마크업 예시', '', '```html', markup, '```', '',

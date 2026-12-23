@@ -32,6 +32,19 @@
 | 사이드바 | right-sidebar (sticky) — 항목 정보 · 총 금액 · 약관 · CTA가 모두 우측 aside에 있다. 폭 320px 고정. |
 | 컬럼 수 | 2-column — minmax(0,1fr) 320px (좌 fluid / 우 320px 고정). 760px 이하에서는 1컬럼, 요약 카드가 아래로. |
 
+## 사용한 컴포넌트
+
+이 템플릿은 공통 컴포넌트를 조합해 만든다. 클래스와 마크업은 사이트 루트의 `components.md` 에서 해당 컴포넌트 절을 그대로 따른다.
+
+| 컴포넌트 | 쓴 클래스 | 규칙 |
+| --- | --- | --- |
+| Button | `.ds-btn`, `.ds-btn--block`, `.ds-btn--lg`, `.ds-btn--primary`, `.ds-btn--tertiary`, `.ds-btn--xs` | `components.md` 의 "Button" 절 (`components.html#button`) |
+| Field | `.ds-field`, `.ds-help`, `.ds-label` | `components.md` 의 "Field" 절 (`components.html#field`) |
+| Select · Input | `.ds-input`, `.ds-select` | `components.md` 의 "Select · Input" 절 (`components.html#input`) |
+| Checkbox · Radio | `.ds-choice`, `.ds-choice--radio`, `.ds-choice-group`, `.ds-choice__box`, `.ds-choice__label`, `.ds-choice__text` | `components.md` 의 "Checkbox · Radio" 절 (`components.html#choice`) |
+| Card | `.ds-card` | `components.md` 의 "Card" 절 (`components.html#card`) |
+| Divider | `.ds-divider` | `components.md` 의 "Divider" 절 (`components.html#divider`) |
+
 ## 사용된 토큰
 
 값은 라이트 / 다크 순서입니다.

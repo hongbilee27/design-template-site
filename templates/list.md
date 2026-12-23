@@ -32,6 +32,17 @@
 | 섹션 구분 | none — 구분선 없이 간격으로만 나눈다. 필터와 그리드 사이 24px. |
 | 빈 상태 | empty-block — 결과가 없으면 그리드 자리에 안내 문구 1개와 "필터 초기화" 버튼. |
 
+## 사용한 컴포넌트
+
+이 템플릿은 공통 컴포넌트를 조합해 만든다. 클래스와 마크업은 사이트 루트의 `components.md` 에서 해당 컴포넌트 절을 그대로 따른다.
+
+| 컴포넌트 | 쓴 클래스 | 규칙 |
+| --- | --- | --- |
+| Button | `.ds-btn`, `.ds-btn--md`, `.ds-btn--tertiary` | `components.md` 의 "Button" 절 (`components.html#button`) |
+| Field | `.ds-help` | `components.md` 의 "Field" 절 (`components.html#field`) |
+| Chip | `.ds-chip` | `components.md` 의 "Chip" 절 (`components.html#chip`) |
+| Card | `.ds-card` | `components.md` 의 "Card" 절 (`components.html#card`) |
+
 ## 사용된 토큰
 
 값은 라이트 / 다크 순서입니다.

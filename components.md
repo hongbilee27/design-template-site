@@ -29,6 +29,8 @@ KRDS 표준 버튼. 유형 3종(Primary, Secondary, Tertiary), 크기 5종(XLarg
 
 클래스: `.ds-btn`, `.ds-btn-text`
 
+이 컴포넌트를 쓰는 템플릿: [Form](templates/form.md), [Form Grid](templates/form-grid.md), [List](templates/list.md)
+
 KRDS Figma 원본: [Button 컴포넌트](https://www.figma.com/design/Qb3UO8uvuJI4KYBYYfdBZE/?node-id=300-26057), [Button 가이드](https://www.figma.com/design/Qb3UO8uvuJI4KYBYYfdBZE/?node-id=4768-29663)
 
 ### 사용 규칙
@@ -316,6 +318,8 @@ KRDS Figma 원본: [Button 컴포넌트](https://www.figma.com/design/Qb3UO8uvuJ
 
 클래스: `.ds-field`, `.ds-label`, `.ds-help`, `.ds-msg`
 
+이 컴포넌트를 쓰는 템플릿: [Form](templates/form.md), [Form Grid](templates/form-grid.md), [List](templates/list.md)
+
 KRDS Figma 원본: [Select 컴포넌트](https://www.figma.com/design/Qb3UO8uvuJI4KYBYYfdBZE/?node-id=288-26188), [Select 가이드](https://www.figma.com/design/Qb3UO8uvuJI4KYBYYfdBZE/?node-id=5173-4612)
 
 ### 사용 규칙
@@ -451,6 +455,8 @@ KRDS Figma 원본: [Select 컴포넌트](https://www.figma.com/design/Qb3UO8uvuJ
 KRDS 셀렉트 박스. 크기 3종(Large 56 · Medium 48 · Small 40), 상태 6종(기본·포커스·완료·오류·비활성·보기). 한 줄 입력과 여러 줄 입력(textarea)도 같은 박스 스타일을 씁니다.
 
 클래스: `.ds-input`, `.ds-select`, `.ds-options`, `.ds-option`, `.ds-select-text`
+
+이 컴포넌트를 쓰는 템플릿: [Form](templates/form.md), [Form Grid](templates/form-grid.md)
 
 KRDS Figma 원본: [Select 컴포넌트](https://www.figma.com/design/Qb3UO8uvuJI4KYBYYfdBZE/?node-id=288-26188), [Select 가이드](https://www.figma.com/design/Qb3UO8uvuJI4KYBYYfdBZE/?node-id=5173-4612)
 
@@ -836,6 +842,8 @@ KRDS 체크박스와 라디오 버튼. 크기 2종(Large 24 · Medium 20), 선�
 
 클래스: `.ds-choice`, `.ds-choice-group`, `.ds-sorting`
 
+이 컴포넌트를 쓰는 템플릿: [Form](templates/form.md), [Form Grid](templates/form-grid.md)
+
 KRDS Figma 원본: [Checkbox 가이드](https://www.figma.com/design/Qb3UO8uvuJI4KYBYYfdBZE/?node-id=4853-4682), [Radio button 컴포넌트](https://www.figma.com/design/Qb3UO8uvuJI4KYBYYfdBZE/?node-id=313-27157), [Radio button 가이드](https://www.figma.com/design/Qb3UO8uvuJI4KYBYYfdBZE/?node-id=4864-161729), [Radio button 구성요소](https://www.figma.com/design/Qb3UO8uvuJI4KYBYYfdBZE/?node-id=4864-162333)
 
 ### 사용 규칙
@@ -1134,6 +1142,8 @@ KRDS Figma 원본: [Checkbox 가이드](https://www.figma.com/design/Qb3UO8uvuJI
 
 클래스: `.ds-chip`
 
+이 컴포넌트를 쓰는 템플릿: [List](templates/list.md)
+
 ### 사용 규칙
 
 - 선택 상태는 `aria-pressed="true"` / `"false"` 로만 바꾼다. 선택용 클래스를 따로 만들지 않는다.
@@ -1198,6 +1208,8 @@ KRDS Figma 원본: [Checkbox 가이드](https://www.figma.com/design/Qb3UO8uvuJI
 상태나 분류를 짧게 알리는 작은 표시. 기본(정보)과 성공·주의·위험이 있습니다.
 
 클래스: `.ds-badge`
+
+이 컴포넌트를 쓰는 템플릿: 아직 없음
 
 ### 사용 규칙
 
@@ -1265,6 +1277,8 @@ KRDS Figma 원본: [Checkbox 가이드](https://www.figma.com/design/Qb3UO8uvuJI
 
 클래스: `.ds-card`
 
+이 컴포넌트를 쓰는 템플릿: [Form](templates/form.md), [Form Grid](templates/form-grid.md), [List](templates/list.md)
+
 ### 사용 규칙
 
 - 카드 안의 간격(그룹 사이 Stack Group Gap, 요소 사이 Component Gap)은 카드를 쓰는 레이아웃이 정한다.
@@ -1305,6 +1319,8 @@ KRDS Figma 원본: [Checkbox 가이드](https://www.figma.com/design/Qb3UO8uvuJI
 내용을 나누는 얇은 선. 가로(기본)와 세로가 있습니다.
 
 클래스: `.ds-divider`
+
+이 컴포넌트를 쓰는 템플릿: [Form](templates/form.md), [Form Grid](templates/form-grid.md)
 
 ### 사용 규칙
 
