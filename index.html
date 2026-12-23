@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Templates — Industrial DS</title>
+<meta name="description" content="디자인 템플릿 갤러리">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="site.css">
+<script>try{var t=localStorage.getItem("ds-site-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body class="ds-root site" >
+<header class="nav"><a class="brand" href="index.html">Industrial DS Templates</a><a class="link" href="index.html" aria-current="page">템플릿</a><a class="link" href="start.html">시작하기</a><span class="spacer"></span><button class="ds-btn ds-btn--ghost ds-btn--sm" id="themeBtn" type="button">테마 전환</button></header>
+<main class="wrap">
+  <h1 class="page-title">Templates</h1>
+  <p class="lead">화면 유형별 규칙과 토큰을 담은 템플릿입니다. 템플릿을 열어 <strong>URL 복사</strong>를 누르고, Claude Code에 붙여넣어 프로토타입 HTML이나 Figma 프레임을 만드세요.</p>
+  <div class="tgrid">
+<a class="tcard" href="templates/form.html">
+  <div class="thumb"><iframe src="templates/form.preview.html" loading="lazy" tabindex="-1" aria-hidden="true" title=""></iframe></div>
+  <div class="tmeta"><h2>Form</h2><p>단일 컬럼 가입·신청 폼. 필드·약관·CTA의 수직 흐름</p></div>
+</a>
+<a class="tcard" href="templates/form-grid.html">
+  <div class="thumb"><iframe src="templates/form-grid.preview.html" loading="lazy" tabindex="-1" aria-hidden="true" title=""></iframe></div>
+  <div class="tmeta"><h2>Form Grid</h2><p>라벨·입력·도움말이 흐르는 입력 폼 화면. 좌측 폼 카드 + 우측 요약·결제 카드</p></div>
+</a>
+<a class="tcard" href="templates/list.html">
+  <div class="thumb"><iframe src="templates/list.preview.html" loading="lazy" tabindex="-1" aria-hidden="true" title=""></iframe></div>
+  <div class="tmeta"><h2>List</h2><p>필터·정렬 + 카드 그리드의 콘텐츠 탐색 화면</p></div>
+</a>
+<div class="tcard tcard--soon" aria-disabled="true">
+  <div class="thumb thumb--soon"><span class="ds-badge">준비 중</span></div>
+  <div class="tmeta"><h2>Dashboard</h2><p>사이드 메뉴 + 탭 + 테이블의 관리 화면</p></div>
+</div>
+<div class="tcard tcard--soon" aria-disabled="true">
+  <div class="thumb thumb--soon"><span class="ds-badge">준비 중</span></div>
+  <div class="tmeta"><h2>Wizard</h2><p>진행 바와 단계별 질문 화면</p></div>
+</div>
+<div class="tcard tcard--soon" aria-disabled="true">
+  <div class="thumb thumb--soon"><span class="ds-badge">준비 중</span></div>
+  <div class="tmeta"><h2>Chat</h2><p>말풍선과 메시지 입력창</p></div>
+</div>
+  </div>
+  <p class="foot">토큰: Industrial DS v0.1.0 · 템플릿 3개 · <a href="llms.txt">llms.txt</a></p>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="site.js"></script>
+</body>
+</html>

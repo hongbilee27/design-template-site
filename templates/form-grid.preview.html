@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Form Grid — Industrial DS</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<script>(function(){var m=location.search.match(/theme=(light|dark)/);if(m)document.documentElement.setAttribute("data-theme",m[1]);})();</script>
+<style>
+/* 1. 토큰 — ds.json 에서 가져온 값 */
+:root{
+  --ds-control-lg:48px;
+  --ds-control-md:40px;
+  --ds-control-sm:32px;
+  --ds-font-sans:Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif;
+  --ds-font-size-base:16px;
+  --ds-font-size-lg:19px;
+  --ds-font-size-sm:14px;
+  --ds-font-size-xs:12px;
+  --ds-font-weight-bold:700;
+  --ds-font-weight-medium:500;
+  --ds-line-body:1.5;
+  --ds-line-heading:1.25;
+  --ds-radius-lg:8px;
+  --ds-radius-md:4px;
+  --ds-space-card-padding:24px;
+  --ds-space-component-gap-md:16px;
+  --ds-space-component-gap-sm:12px;
+  --ds-space-component-gap-xs:8px;
+  --ds-space-section-gap:40px;
+  --ds-space-stack-group-gap:24px;
+  --ds-space-text-gap:6px;
+  --ds-color-action-primary-bg:#154cc5;
+  --ds-color-action-primary-bg-hover:#123a92;
+  --ds-color-action-primary-text:#ffffff;
+  --ds-color-bg-canvas:#f7f7f8;
+  --ds-color-bg-subtle:#dbdde1;
+  --ds-color-bg-surface:#ffffff;
+  --ds-color-border-default:#bec3cb;
+  --ds-color-border-strong:#64748b;
+  --ds-color-status-danger-fg:#841919;
+  --ds-color-status-danger-solid:#dc2626;
+  --ds-color-status-info-bg:#f4f9fa;
+  --ds-color-text-disabled:#818ea1;
+  --ds-color-text-primary:#181b20;
+  --ds-color-text-secondary:#515e70;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ds-color-action-primary-bg:#5784e6;
+    --ds-color-action-primary-bg-hover:#84a2e5;
+    --ds-color-action-primary-text:#181b20;
+    --ds-color-bg-canvas:#181b20;
+    --ds-color-bg-subtle:#3e4855;
+    --ds-color-bg-surface:#2b323a;
+    --ds-color-border-default:#3e4855;
+    --ds-color-border-strong:#818ea1;
+    --ds-color-status-danger-fg:#dd8484;
+    --ds-color-status-danger-solid:#da5757;
+    --ds-color-status-info-bg:#052a33;
+    --ds-color-text-disabled:#64748b;
+    --ds-color-text-primary:#f7f7f8;
+    --ds-color-text-secondary:#bec3cb;
+    color-scheme:dark;
+  }
+}
+[data-theme="dark"]{
+  --ds-color-action-primary-bg:#5784e6;
+  --ds-color-action-primary-bg-hover:#84a2e5;
+  --ds-color-action-primary-text:#181b20;
+  --ds-color-bg-canvas:#181b20;
+  --ds-color-bg-subtle:#3e4855;
+  --ds-color-bg-surface:#2b323a;
+  --ds-color-border-default:#3e4855;
+  --ds-color-border-strong:#818ea1;
+  --ds-color-status-danger-fg:#dd8484;
+  --ds-color-status-danger-solid:#da5757;
+  --ds-color-status-info-bg:#052a33;
+  --ds-color-text-disabled:#64748b;
+  --ds-color-text-primary:#f7f7f8;
+  --ds-color-text-secondary:#bec3cb;
+  color-scheme:dark;
+}
+
+/* 2. 공통 컴포넌트 */
+*,*::before,*::after{box-sizing:border-box}
+.ds-root{font-family:var(--ds-font-sans);font-size:var(--ds-font-size-base);line-height:var(--ds-line-body);color:var(--ds-color-text-primary);background:var(--ds-color-bg-canvas);-webkit-font-smoothing:antialiased}
+.ds-root h1,.ds-root h2,.ds-root h3,.ds-root p{margin:0}
+.ds-card{background:var(--ds-color-bg-surface);border:1px solid var(--ds-color-border-default);border-radius:var(--ds-radius-lg);padding:var(--ds-space-card-padding)}
+.ds-divider{border:0;border-top:1px solid var(--ds-color-border-default);margin:0}
+.ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--ds-space-component-gap-xs);height:var(--ds-control-md);padding:0 var(--ds-space-component-gap-md);border:1px solid transparent;border-radius:var(--ds-radius-md);font:inherit;font-weight:var(--ds-font-weight-medium);cursor:pointer;text-decoration:none;transition:background-color .12s}
+.ds-btn--lg{height:var(--ds-control-lg)}
+.ds-btn--sm{height:var(--ds-control-sm);font-size:var(--ds-font-size-sm)}
+.ds-btn--block{display:flex;width:100%}
+.ds-btn--primary{background:var(--ds-color-action-primary-bg);color:var(--ds-color-action-primary-text)}
+.ds-btn--primary:hover{background:var(--ds-color-action-primary-bg-hover)}
+.ds-btn--secondary{background:var(--ds-color-bg-surface);color:var(--ds-color-text-primary);border-color:var(--ds-color-border-strong)}
+.ds-btn--secondary:hover{background:var(--ds-color-bg-subtle)}
+.ds-btn:disabled{background:var(--ds-color-bg-subtle);color:var(--ds-color-text-disabled);border-color:transparent;cursor:not-allowed}
+.ds-btn:focus-visible,.ds-input:focus-visible,.ds-chip:focus-visible{outline:2px solid var(--ds-color-action-primary-bg);outline-offset:2px}
+.ds-field{display:flex;flex-direction:column;gap:var(--ds-space-text-gap);min-width:0}
+.ds-label{font-size:var(--ds-font-size-sm);font-weight:var(--ds-font-weight-medium);color:var(--ds-color-text-primary)}
+.ds-label .req{color:var(--ds-color-status-danger-fg);margin-left:2px}
+.ds-input{width:100%;height:var(--ds-control-md);padding:0 var(--ds-space-component-gap-sm);border:1px solid var(--ds-color-border-strong);border-radius:var(--ds-radius-md);background:var(--ds-color-bg-surface);color:var(--ds-color-text-primary);font:inherit}
+textarea.ds-input{height:auto;min-height:96px;padding:var(--ds-space-component-gap-sm);resize:vertical}
+select.ds-input{appearance:none;padding-right:36px;background-image:linear-gradient(45deg,transparent 50%,var(--ds-color-text-secondary) 50%),linear-gradient(135deg,var(--ds-color-text-secondary) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.ds-input::placeholder{color:var(--ds-color-text-disabled)}
+.ds-input:focus{border-color:var(--ds-color-action-primary-bg);outline:none;box-shadow:0 0 0 3px var(--ds-color-status-info-bg)}
+.ds-input:disabled{background:var(--ds-color-bg-subtle);color:var(--ds-color-text-disabled);cursor:not-allowed}
+.ds-help{font-size:var(--ds-font-size-xs);color:var(--ds-color-text-secondary)}
+.ds-field.is-error .ds-input{border-color:var(--ds-color-status-danger-solid)}
+.ds-field.is-error .ds-help{color:var(--ds-color-status-danger-fg)}
+.ds-choice{display:flex;align-items:center;gap:var(--ds-space-component-gap-xs);min-height:var(--ds-control-sm);font-size:var(--ds-font-size-sm);color:var(--ds-color-text-primary);cursor:pointer}
+.ds-choice input{width:18px;height:18px;margin:0;accent-color:var(--ds-color-action-primary-bg)}
+.ds-choice .more{margin-left:auto;color:var(--ds-color-text-secondary)}
+.ds-choice-group{display:flex;flex-direction:column}
+
+/* 3. Form Grid 템플릿 */
+.g-page{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:var(--ds-space-stack-group-gap);max-width:1040px;margin:0 auto;padding:var(--ds-space-section-gap) var(--ds-space-component-gap-md);align-items:start}
+.g-forms{display:flex;flex-direction:column;gap:var(--ds-space-stack-group-gap);min-width:0}
+.g-card{display:flex;flex-direction:column;gap:var(--ds-space-stack-group-gap)}
+.g-card-title{font-size:var(--ds-font-size-lg);line-height:var(--ds-line-heading);font-weight:var(--ds-font-weight-bold)}
+.g-fields{display:flex;flex-direction:column;gap:var(--ds-space-component-gap-sm)}
+.g-fieldset{border:0;margin:0;padding:0}
+.g-fieldset legend{padding:0;margin-bottom:var(--ds-space-text-gap)}
+.g-summary{position:sticky;top:var(--ds-space-component-gap-md);display:flex;flex-direction:column;gap:var(--ds-space-stack-group-gap)}
+.g-item{display:flex;gap:var(--ds-space-component-gap-sm);align-items:center}
+.g-thumb{width:48px;height:48px;border-radius:var(--ds-radius-md);background:var(--ds-color-bg-subtle);flex:none}
+.g-item-title{font-weight:var(--ds-font-weight-bold)}
+.g-options{display:flex;flex-direction:column;gap:var(--ds-space-component-gap-xs)}
+.g-row{display:flex;align-items:center;justify-content:space-between;gap:var(--ds-space-component-gap-sm)}
+.g-qty{display:inline-flex;align-items:center;gap:var(--ds-space-component-gap-xs)}
+.g-qty b{min-width:24px;text-align:center}
+.g-total{font-size:var(--ds-font-size-lg);font-weight:var(--ds-font-weight-bold)}
+@media (max-width:760px){.g-page{grid-template-columns:minmax(0,1fr)}.g-summary{position:static}}
+</style>
+</head>
+<body class="ds-root">
+<main class="g-page">
+  <div class="g-forms">
+    <section class="ds-card g-card">
+      <h2 class="g-card-title">신청자 정보</h2>
+      <div class="g-fields">
+        <div class="ds-field"><label class="ds-label" for="g-name">이름<span class="req" aria-hidden="true">*</span></label><input class="ds-input" id="g-name" type="text" placeholder="이름을 입력해 주세요."><p class="ds-help">실명을 입력해 주세요.</p></div>
+        <div class="ds-field"><label class="ds-label" for="g-email">이메일<span class="req" aria-hidden="true">*</span></label><input class="ds-input" id="g-email" type="email" placeholder="name@example.com"><p class="ds-help">영수증을 보내 드립니다.</p></div>
+        <div class="ds-field"><label class="ds-label" for="g-phone">연락처<span class="req" aria-hidden="true">*</span></label><input class="ds-input" id="g-phone" type="tel" placeholder="010-0000-0000"><p class="ds-help">하이픈(-)을 포함해 입력해 주세요.</p></div>
+        <div class="ds-field"><label class="ds-label" for="g-org">소속<span class="req" aria-hidden="true">*</span></label>
+          <select class="ds-input" id="g-org"><option value="">선택해 주세요.</option><option>개인</option><option>회사</option></select><p class="ds-help">선택 후 변경할 수 있습니다.</p></div>
+      </div>
+    </section>
+    <section class="ds-card g-card">
+      <h2 class="g-card-title">사전 설문</h2>
+      <div class="g-fields">
+        <div class="ds-field"><label class="ds-label" for="g-q1">기대하는 점<span class="req" aria-hidden="true">*</span></label><textarea class="ds-input" id="g-q1" placeholder="내용을 입력해 주세요."></textarea><p class="ds-help">자유롭게 적어 주세요.</p></div>
+        <fieldset class="ds-field g-fieldset"><legend class="ds-label">참여 경로<span class="req" aria-hidden="true">*</span></legend>
+          <div class="ds-choice-group">
+            <label class="ds-choice"><input type="radio" name="g-path"> 검색</label>
+            <label class="ds-choice"><input type="radio" name="g-path"> 지인 추천</label>
+            <label class="ds-choice"><input type="radio" name="g-path"> 소셜 미디어</label>
+            <label class="ds-choice"><input type="radio" name="g-path"> 기타</label>
+          </div>
+        </fieldset>
+      </div>
+    </section>
+  </div>
+  <aside class="ds-card g-summary" aria-label="결제 요약">
+    <div class="g-item"><div class="g-thumb" aria-hidden="true"></div><div><p class="g-item-title">콘텐츠 타이틀</p><p class="ds-help">설명</p></div></div>
+    <hr class="ds-divider">
+    <div class="g-options">
+      <div class="g-row"><span class="ds-help">옵션</span><span></span></div>
+      <div class="g-row"><span>일반 참가권</span><span class="g-qty"><button class="ds-btn ds-btn--secondary ds-btn--sm" type="button" data-d="-1" aria-label="수량 감소">−</button><b id="g-n">1</b><button class="ds-btn ds-btn--secondary ds-btn--sm" type="button" data-d="1" aria-label="수량 증가">+</button></span></div>
+    </div>
+    <hr class="ds-divider">
+    <div class="g-row g-total"><span>총 금액</span><span id="g-total">30,000원</span></div>
+    <hr class="ds-divider">
+    <div class="ds-choice-group">
+      <label class="ds-choice"><input type="checkbox"> 약관 전체 동의</label>
+      <label class="ds-choice"><input type="checkbox"> 이용약관 (필수)<span class="more" aria-hidden="true">›</span></label>
+    </div>
+    <button class="ds-btn ds-btn--primary ds-btn--lg ds-btn--block g-cta" type="button">결제하기</button>
+  </aside>
+</main>
+<script>
+(function(){
+  var n=1,price=30000,out=document.getElementById('g-n'),tot=document.getElementById('g-total');
+  document.querySelectorAll('.g-qty button').forEach(function(b){b.addEventListener('click',function(){
+    n=Math.max(0,n+Number(b.dataset.d));out.textContent=n;tot.textContent=(n*price).toLocaleString('ko-KR')+'원';});});
+})();
+</script>
+</body>
+</html>

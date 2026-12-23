@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>List — Industrial DS</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<script>(function(){var m=location.search.match(/theme=(light|dark)/);if(m)document.documentElement.setAttribute("data-theme",m[1]);})();</script>
+<style>
+/* 1. 토큰 — ds.json 에서 가져온 값 */
+:root{
+  --ds-control-md:40px;
+  --ds-control-sm:32px;
+  --ds-font-sans:Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif;
+  --ds-font-size-base:16px;
+  --ds-font-size-sm:14px;
+  --ds-font-size-xl:23px;
+  --ds-font-size-xs:12px;
+  --ds-font-weight-bold:700;
+  --ds-font-weight-medium:500;
+  --ds-line-body:1.5;
+  --ds-line-heading:1.25;
+  --ds-radius-lg:8px;
+  --ds-radius-md:4px;
+  --ds-space-card-padding:24px;
+  --ds-space-component-gap-md:16px;
+  --ds-space-component-gap-sm:12px;
+  --ds-space-component-gap-xs:8px;
+  --ds-space-section-gap:40px;
+  --ds-space-stack-group-gap:24px;
+  --ds-color-action-primary-bg:#154cc5;
+  --ds-color-action-primary-text:#ffffff;
+  --ds-color-bg-canvas:#f7f7f8;
+  --ds-color-bg-subtle:#dbdde1;
+  --ds-color-bg-surface:#ffffff;
+  --ds-color-border-default:#bec3cb;
+  --ds-color-border-strong:#64748b;
+  --ds-color-status-danger-fg:#841919;
+  --ds-color-text-disabled:#818ea1;
+  --ds-color-text-primary:#181b20;
+  --ds-color-text-secondary:#515e70;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ds-color-action-primary-bg:#5784e6;
+    --ds-color-action-primary-text:#181b20;
+    --ds-color-bg-canvas:#181b20;
+    --ds-color-bg-subtle:#3e4855;
+    --ds-color-bg-surface:#2b323a;
+    --ds-color-border-default:#3e4855;
+    --ds-color-border-strong:#818ea1;
+    --ds-color-status-danger-fg:#dd8484;
+    --ds-color-text-disabled:#64748b;
+    --ds-color-text-primary:#f7f7f8;
+    --ds-color-text-secondary:#bec3cb;
+    color-scheme:dark;
+  }
+}
+[data-theme="dark"]{
+  --ds-color-action-primary-bg:#5784e6;
+  --ds-color-action-primary-text:#181b20;
+  --ds-color-bg-canvas:#181b20;
+  --ds-color-bg-subtle:#3e4855;
+  --ds-color-bg-surface:#2b323a;
+  --ds-color-border-default:#3e4855;
+  --ds-color-border-strong:#818ea1;
+  --ds-color-status-danger-fg:#dd8484;
+  --ds-color-text-disabled:#64748b;
+  --ds-color-text-primary:#f7f7f8;
+  --ds-color-text-secondary:#bec3cb;
+  color-scheme:dark;
+}
+
+/* 2. 공통 컴포넌트 */
+*,*::before,*::after{box-sizing:border-box}
+.ds-root{font-family:var(--ds-font-sans);font-size:var(--ds-font-size-base);line-height:var(--ds-line-body);color:var(--ds-color-text-primary);background:var(--ds-color-bg-canvas);-webkit-font-smoothing:antialiased}
+.ds-root h1,.ds-root h2,.ds-root h3,.ds-root p{margin:0}
+.ds-card{background:var(--ds-color-bg-surface);border:1px solid var(--ds-color-border-default);border-radius:var(--ds-radius-lg);padding:var(--ds-space-card-padding)}
+.ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--ds-space-component-gap-xs);height:var(--ds-control-md);padding:0 var(--ds-space-component-gap-md);border:1px solid transparent;border-radius:var(--ds-radius-md);font:inherit;font-weight:var(--ds-font-weight-medium);cursor:pointer;text-decoration:none;transition:background-color .12s}
+.ds-btn--secondary{background:var(--ds-color-bg-surface);color:var(--ds-color-text-primary);border-color:var(--ds-color-border-strong)}
+.ds-btn--secondary:hover{background:var(--ds-color-bg-subtle)}
+.ds-btn:disabled{background:var(--ds-color-bg-subtle);color:var(--ds-color-text-disabled);border-color:transparent;cursor:not-allowed}
+.ds-btn:focus-visible,.ds-input:focus-visible,.ds-chip:focus-visible{outline:2px solid var(--ds-color-action-primary-bg);outline-offset:2px}
+.ds-help{font-size:var(--ds-font-size-xs);color:var(--ds-color-text-secondary)}
+.ds-field.is-error .ds-help{color:var(--ds-color-status-danger-fg)}
+.ds-chip{display:inline-flex;align-items:center;height:var(--ds-control-sm);padding:0 var(--ds-space-component-gap-sm);border:1px solid transparent;border-radius:999px;background:var(--ds-color-bg-subtle);color:var(--ds-color-text-secondary);font:inherit;font-size:var(--ds-font-size-sm);cursor:pointer}
+.ds-chip:hover{color:var(--ds-color-text-primary)}
+.ds-chip[aria-pressed="true"]{background:var(--ds-color-action-primary-bg);color:var(--ds-color-action-primary-text)}
+
+/* 3. List 템플릿 */
+.l-page{max-width:1040px;margin:0 auto;padding:var(--ds-space-section-gap) var(--ds-space-component-gap-md);display:flex;flex-direction:column;gap:var(--ds-space-stack-group-gap)}
+.l-title{font-size:var(--ds-font-size-xl);line-height:var(--ds-line-heading);font-weight:var(--ds-font-weight-bold)}
+.l-chips{display:flex;gap:var(--ds-space-component-gap-xs);overflow-x:auto;padding-bottom:var(--ds-space-component-gap-xs)}
+.l-chips .ds-chip{flex:none}
+.l-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--ds-space-stack-group-gap)}
+.l-item{display:flex;flex-direction:column;gap:var(--ds-space-component-gap-xs);padding:var(--ds-space-component-gap-md);color:inherit;text-decoration:none}
+.l-item:hover{border-color:var(--ds-color-action-primary-bg)}
+.l-item:focus-visible{outline:2px solid var(--ds-color-action-primary-bg);outline-offset:2px}
+.l-thumb{aspect-ratio:4/3;border-radius:var(--ds-radius-md);background:var(--ds-color-bg-subtle)}
+.l-name{font-weight:var(--ds-font-weight-medium);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.l-empty{display:flex;flex-direction:column;align-items:center;gap:var(--ds-space-component-gap-md);padding:var(--ds-space-section-gap) 0;color:var(--ds-color-text-secondary)}
+@media (max-width:760px){.l-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body class="ds-root">
+<main class="l-page">
+  <h1 class="l-title">콘텐츠 탐색</h1>
+  <div class="l-chips" role="group" aria-label="카테고리 필터">
+    <button class="ds-chip" type="button" data-cat="all" aria-pressed="true">전체</button>
+    <button class="ds-chip" type="button" data-cat="a" aria-pressed="false">디자인</button>
+    <button class="ds-chip" type="button" data-cat="b" aria-pressed="false">개발</button>
+    <button class="ds-chip" type="button" data-cat="c" aria-pressed="false">기획</button>
+    <button class="ds-chip" type="button" data-cat="d" aria-pressed="false">마케팅</button>
+  </div>
+  <div class="l-grid" id="l-grid">
+    <a class="l-item ds-card" href="#" data-cat="a"><div class="l-thumb" aria-hidden="true"></div><p class="l-name">콘텐츠 제목 1</p><p class="ds-help">디자인 · 3분</p></a>
+    <a class="l-item ds-card" href="#" data-cat="b"><div class="l-thumb" aria-hidden="true"></div><p class="l-name">콘텐츠 제목 2</p><p class="ds-help">개발 · 5분</p></a>
+    <a class="l-item ds-card" href="#" data-cat="c"><div class="l-thumb" aria-hidden="true"></div><p class="l-name">콘텐츠 제목 3</p><p class="ds-help">기획 · 4분</p></a>
+    <a class="l-item ds-card" href="#" data-cat="a"><div class="l-thumb" aria-hidden="true"></div><p class="l-name">콘텐츠 제목 4</p><p class="ds-help">디자인 · 2분</p></a>
+    <a class="l-item ds-card" href="#" data-cat="d"><div class="l-thumb" aria-hidden="true"></div><p class="l-name">콘텐츠 제목 5</p><p class="ds-help">마케팅 · 6분</p></a>
+    <a class="l-item ds-card" href="#" data-cat="b"><div class="l-thumb" aria-hidden="true"></div><p class="l-name">콘텐츠 제목 6</p><p class="ds-help">개발 · 7분</p></a>
+  </div>
+  <div class="l-empty" id="l-empty" hidden><p>조건에 맞는 콘텐츠가 없어요.</p><button class="ds-btn ds-btn--secondary" id="l-reset" type="button">필터 초기화</button></div>
+</main>
+<script>
+(function(){
+  var chips=[].slice.call(document.querySelectorAll('.l-chips .ds-chip')),items=[].slice.call(document.querySelectorAll('.l-item')),empty=document.getElementById('l-empty');
+  function apply(cat){chips.forEach(function(c){c.setAttribute('aria-pressed',String(c.dataset.cat===cat));});
+    var n=0;items.forEach(function(i){var show=cat==='all'||i.dataset.cat===cat;i.hidden=!show;if(show)n++;});empty.hidden=n>0;}
+  chips.forEach(function(c){c.addEventListener('click',function(){apply(c.dataset.cat);});});
+  document.getElementById('l-reset').addEventListener('click',function(){apply('all');});
+  items.forEach(function(i){i.addEventListener('click',function(e){e.preventDefault();});});
+})();
+</script>
+</body>
+</html>

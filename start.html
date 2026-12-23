@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>시작하기 — Industrial DS Templates</title>
+<meta name="description" content="스킬 설치와 사용 순서">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="site.css">
+<script>try{var t=localStorage.getItem("ds-site-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body class="ds-root site" >
+<header class="nav"><a class="brand" href="index.html">Industrial DS Templates</a><a class="link" href="index.html">템플릿</a><a class="link" href="start.html" aria-current="page">시작하기</a><span class="spacer"></span><button class="ds-btn ds-btn--ghost ds-btn--sm" id="themeBtn" type="button">테마 전환</button></header>
+<main class="wrap wrap--narrow">
+  <h1 class="page-title">시작하기</h1>
+  <p class="lead">3단계면 됩니다. 스킬은 한 번만 설치하고, 템플릿은 URL로 전달합니다.</p>
+
+  <section class="step">
+    <h2><span class="num">1</span>사이트 열기</h2>
+    <p>이 폴더에서 로컬 서버를 실행합니다. AI가 URL로 읽으려면 서버 주소가 필요합니다.</p>
+    <pre class="cmd"><code>cd DesignSystem/TemplateSite
+python3 -m http.server 8787</code></pre>
+    <p class="ds-help">그다음 <code>http://localhost:8787</code> 을 엽니다. localhost 는 Claude Code 의 WebFetch 가 막혀 있어서, 프롬프트에 자동으로 "curl 로 읽어줘" 안내가 붙습니다. 팀에 공유하려면 정적 호스팅(GitHub Pages 등)에 이 폴더를 올리세요.</p>
+  </section>
+
+  <section class="step">
+    <h2><span class="num">2</span>스킬 설치 (한 번만)</h2>
+    <p>공통 규칙(토큰만 쓰기, 자체 검수 등)이 담긴 <code>ds-template</code> 스킬을 Claude Code 에 설치합니다. 같은 명령을 다시 실행하면 최신본으로 갱신됩니다. 새 세션부터 적용됩니다.</p>
+    <div class="cmdbox"><pre class="cmd" id="installCmd"><code>…</code></pre><button class="ds-btn ds-btn--secondary ds-btn--sm" data-copy="install" type="button">명령 복사</button></div>
+    <p><a class="ds-btn ds-btn--ghost ds-btn--sm" href="SKILL.md" download>SKILL.md 내려받기</a></p>
+  </section>
+
+  <section class="step">
+    <h2><span class="num">3</span>템플릿 URL로 요청</h2>
+    <p>템플릿 상세 페이지에서 <strong>URL 복사</strong>(또는 프롬프트 복사)를 누르고 Claude Code 에 붙여넣습니다.</p>
+    <pre class="cmd"><code>&lt;템플릿 URL&gt; 이 템플릿을 사용해서 이벤트 결제 페이지를 단일 HTML 프로토타입으로 만들어줘.</code></pre>
+    <pre class="cmd"><code>&lt;템플릿 URL&gt; 이 템플릿으로 이벤트 결제 페이지를 Figma 프레임으로 만들어줘. (Figma MCP, 데스크톱+모바일)</code></pre>
+  </section>
+
+  <section class="step">
+    <h2>템플릿 목록</h2>
+    <ul class="plain"><li><a href="templates/form.html">Form</a> — 단일 컬럼 가입·신청 폼. 필드·약관·CTA의 수직 흐름</li><li><a href="templates/form-grid.html">Form Grid</a> — 라벨·입력·도움말이 흐르는 입력 폼 화면. 좌측 폼 카드 + 우측 요약·결제 카드</li><li><a href="templates/list.html">List</a> — 필터·정렬 + 카드 그리드의 콘텐츠 탐색 화면</li></ul>
+  </section>
+
+  <section class="step">
+    <h2>토큰이 바뀌면</h2>
+    <p>Token Studio 에서 <code>ds.json</code> 을 내보내 이 폴더의 <code>ds.json</code> 을 교체하고 <code>python3 build.py</code> 를 실행하세요. 모든 템플릿의 색·간격·반경이 새 값으로 다시 만들어집니다.</p>
+  </section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="site.js"></script>
+</body>
+</html>

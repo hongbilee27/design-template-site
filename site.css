@@ -1,0 +1,84 @@
+/* 사이트 자체 화면(갤러리·상세·시작하기)용 스타일. 값은 tokens.css 변수만 씁니다. */
+.site{min-height:100vh}
+.wrap{max-width:1240px;margin:0 auto;padding:var(--ds-space-section-gap) var(--ds-space-component-gap-md)}
+.wrap--narrow{max-width:760px}
+.page-title{font-size:var(--ds-font-size-2xl);line-height:var(--ds-line-heading);font-weight:var(--ds-font-weight-bold);margin-bottom:var(--ds-space-component-gap-sm)}
+.lead{color:var(--ds-color-text-secondary);max-width:760px;margin-bottom:var(--ds-space-stack-group-gap)}
+.lead strong{color:var(--ds-color-text-primary)}
+.foot{margin-top:var(--ds-space-section-gap);font-size:var(--ds-font-size-sm);color:var(--ds-color-text-secondary)}
+a{color:var(--ds-color-text-link)}
+code{font-family:var(--ds-font-mono);font-size:.92em;background:var(--ds-color-bg-subtle);padding:1px 6px;border-radius:var(--ds-radius-sm)}
+.plain{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:var(--ds-space-component-gap-xs)}
+
+/* 상단 내비 */
+.nav{display:flex;align-items:center;gap:var(--ds-space-component-gap-md);height:56px;padding:0 var(--ds-space-component-gap-md);background:var(--ds-color-bg-surface);border-bottom:1px solid var(--ds-color-border-default);position:sticky;top:0;z-index:5}
+.nav .brand{font-weight:var(--ds-font-weight-bold);color:var(--ds-color-text-primary);text-decoration:none;margin-right:var(--ds-space-component-gap-sm)}
+.nav .link{color:var(--ds-color-text-secondary);text-decoration:none;font-size:var(--ds-font-size-sm)}
+.nav .link:hover,.nav .link[aria-current="page"]{color:var(--ds-color-text-primary)}
+.nav .spacer{flex:1}
+
+/* 갤러리 */
+.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--ds-space-stack-group-gap)}
+.tcard{display:flex;flex-direction:column;gap:var(--ds-space-component-gap-sm);text-decoration:none;color:inherit}
+.tcard .thumb{position:relative;aspect-ratio:3/2;overflow:hidden;border:1px solid var(--ds-color-border-default);border-radius:var(--ds-radius-lg);background:var(--ds-color-bg-canvas)}
+.tcard:hover .thumb{border-color:var(--ds-color-action-primary-bg)}
+.tcard .thumb iframe{position:absolute;left:0;top:0;width:1200px;height:800px;border:0;transform:scale(var(--s,.3));transform-origin:0 0;pointer-events:none}
+.tcard:focus-visible{outline:2px solid var(--ds-color-action-primary-bg);outline-offset:4px;border-radius:var(--ds-radius-lg)}
+.tmeta h2{font-size:var(--ds-font-size-base);font-weight:var(--ds-font-weight-bold)}
+.tmeta p{font-size:var(--ds-font-size-sm);color:var(--ds-color-text-secondary)}
+.tcard--soon{opacity:.6;cursor:default}
+.thumb--soon{display:flex;align-items:center;justify-content:center}
+
+/* 상세 */
+.detail-bar{display:flex;align-items:center;justify-content:space-between;gap:var(--ds-space-component-gap-md);margin-bottom:var(--ds-space-stack-group-gap)}
+.crumbs{display:flex;gap:var(--ds-space-component-gap-xs);font-size:var(--ds-font-size-sm);color:var(--ds-color-text-secondary)}
+.crumbs a{color:var(--ds-color-text-secondary);text-decoration:none}
+.detail-actions{display:flex;gap:var(--ds-space-component-gap-xs)}
+.promptbar{display:flex;align-items:flex-end;flex-wrap:wrap;gap:var(--ds-space-component-gap-md);padding:var(--ds-space-component-gap-md);margin-bottom:var(--ds-space-stack-group-gap);background:var(--ds-color-bg-surface);border:1px solid var(--ds-color-border-default);border-radius:var(--ds-radius-lg)}
+.promptbar-field{flex:1;min-width:220px}
+.promptbar-actions{display:flex;flex-wrap:wrap;gap:var(--ds-space-component-gap-xs)}
+.detail-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--ds-space-stack-group-gap);align-items:start}
+.viewer{border:1px solid var(--ds-color-border-default);border-radius:var(--ds-radius-lg);background:var(--ds-color-bg-surface);overflow:hidden;position:sticky;top:72px}
+.viewer-head{display:flex;align-items:center;justify-content:space-between;gap:var(--ds-space-component-gap-sm);padding:var(--ds-space-component-gap-xs);border-bottom:1px solid var(--ds-color-border-default);flex-wrap:wrap}
+.tabs{display:flex;gap:2px;background:var(--ds-color-bg-subtle);padding:2px;border-radius:var(--ds-radius-md)}
+.tabs button{border:0;background:transparent;padding:0 var(--ds-space-component-gap-md);height:var(--ds-control-sm);border-radius:var(--ds-radius-sm);font:inherit;font-size:var(--ds-font-size-sm);color:var(--ds-color-text-secondary);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ds-color-bg-surface);color:var(--ds-color-text-primary);font-weight:var(--ds-font-weight-medium)}
+.tabs button:focus-visible{outline:2px solid var(--ds-color-action-primary-bg)}
+.viewer-tools{display:flex;gap:var(--ds-space-component-gap-xs)}
+.stage{background:var(--ds-color-bg-canvas);display:flex;justify-content:center;height:640px;overflow:hidden}
+.stage iframe{border:0;width:100%;height:100%;background:transparent}
+.stage.is-mobile iframe{width:390px;border-left:1px solid var(--ds-color-border-default);border-right:1px solid var(--ds-color-border-default)}
+.panel[hidden]{display:none}
+.usage,.codebar{padding:var(--ds-space-component-gap-md)}
+.usage{max-height:640px;overflow:auto;display:flex;flex-direction:column;gap:var(--ds-space-component-gap-sm)}
+.usage h2{font-size:var(--ds-font-size-base);margin-top:var(--ds-space-component-gap-sm)}
+.usage h3{font-size:var(--ds-font-size-sm);color:var(--ds-color-text-secondary)}
+.codebar{display:flex;align-items:center;justify-content:space-between;gap:var(--ds-space-component-gap-sm);border-bottom:1px solid var(--ds-color-border-default)}
+.code,.prompt,.cmd{margin:0;overflow:auto;font-family:var(--ds-font-mono);font-size:var(--ds-font-size-xs);line-height:1.6;background:var(--ds-color-bg-subtle);border-radius:var(--ds-radius-md);padding:var(--ds-space-component-gap-sm)}
+.code{max-height:580px;border-radius:0}
+.prompt,.cmd{white-space:pre-wrap;word-break:break-word}
+
+/* 규칙 영역 */
+.spec{display:flex;flex-direction:column;gap:var(--ds-space-component-gap-sm);min-width:0}
+.spec h2{font-size:var(--ds-font-size-lg);margin-top:var(--ds-space-stack-group-gap)}
+.spec h2:first-child{margin-top:0}
+.tablewrap{border:1px solid var(--ds-color-border-default);border-radius:var(--ds-radius-lg);overflow:auto;background:var(--ds-color-bg-surface)}
+.spec-table{width:100%;border-collapse:collapse;font-size:var(--ds-font-size-sm)}
+.spec-table th,.spec-table td{text-align:left;vertical-align:top;padding:var(--ds-space-component-gap-sm) var(--ds-space-component-gap-md);border-bottom:1px solid var(--ds-color-border-default)}
+.spec-table thead th{background:var(--ds-color-bg-subtle);color:var(--ds-color-text-secondary);font-weight:var(--ds-font-weight-medium)}
+.spec-table tbody tr:last-child th,.spec-table tbody tr:last-child td{border-bottom:0}
+.spec-table tbody th{font-weight:var(--ds-font-weight-regular);white-space:nowrap}
+.chipcell{display:inline-block;padding:2px var(--ds-space-component-gap-sm);border:1px solid var(--ds-color-border-default);border-radius:999px;background:var(--ds-color-bg-surface);font-size:var(--ds-font-size-xs)}
+
+/* 시작하기 */
+.step{display:flex;flex-direction:column;gap:var(--ds-space-component-gap-sm);margin-bottom:var(--ds-space-section-gap)}
+.step h2{font-size:var(--ds-font-size-lg);display:flex;align-items:center;gap:var(--ds-space-component-gap-sm)}
+.num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--ds-color-action-primary-bg);color:var(--ds-color-action-primary-text);font-size:var(--ds-font-size-sm)}
+.cmdbox{display:flex;flex-direction:column;align-items:flex-start;gap:var(--ds-space-component-gap-xs)}
+.cmdbox .cmd{width:100%}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;background:var(--ds-color-text-primary);color:var(--ds-color-bg-surface);padding:var(--ds-space-component-gap-sm) var(--ds-space-component-gap-md);border-radius:var(--ds-radius-md);font-size:var(--ds-font-size-sm);transition:.2s;z-index:20}
+.toast.show{opacity:1;transform:translateX(-50%)}
+
+@media (max-width:980px){.detail-grid{grid-template-columns:minmax(0,1fr)}.viewer{position:static}.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.tgrid{grid-template-columns:minmax(0,1fr)}.stage{height:520px}}

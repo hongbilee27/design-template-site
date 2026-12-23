@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Form — Industrial DS Templates</title>
+<meta name="description" content="단일 컬럼 가입·신청 폼. 필드·약관·CTA의 수직 흐름">
+<link rel="alternate" type="text/markdown" href="form.md">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../kit.css">
+<link rel="stylesheet" href="../site.css">
+<script>try{var t=localStorage.getItem("ds-site-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body class="ds-root site" data-page="detail" data-id="form">
+<header class="nav"><a class="brand" href="../index.html">Industrial DS Templates</a><a class="link" href="../index.html" aria-current="page">템플릿</a><a class="link" href="../start.html">시작하기</a><span class="spacer"></span><button class="ds-btn ds-btn--ghost ds-btn--sm" id="themeBtn" type="button">테마 전환</button></header>
+<main class="wrap detail">
+  <div class="detail-bar">
+    <nav class="crumbs" aria-label="경로"><a href="../index.html">Templates</a><span aria-hidden="true">/</span><span>Form</span></nav>
+    <div class="detail-actions">
+      <a class="ds-btn ds-btn--secondary ds-btn--sm" href="form.preview.html" target="_blank" rel="noopener">전체화면</a>
+      <button class="ds-btn ds-btn--primary ds-btn--sm" data-copy="url" type="button">URL 복사</button>
+    </div>
+  </div>
+
+  <h1 class="page-title">Form</h1>
+  <p class="lead"><strong>이 페이지 URL을 AI 코딩 도구에 붙여넣으세요.</strong> 디자인 의도·화면 구조·토큰·참고 코드가 함께 제공되어 규칙대로 구현됩니다. 같은 내용의 Markdown: <a href="form.md">form.md</a></p>
+
+  <div class="promptbar">
+    <div class="ds-field promptbar-field"><label class="ds-label" for="target">만들 화면</label><input class="ds-input" id="target" type="text" placeholder="예: 이벤트 결제 페이지" autocomplete="off"></div>
+    <div class="promptbar-actions">
+      <button class="ds-btn ds-btn--secondary" data-copy="prompt-html" type="button">HTML 프로토타입 프롬프트 복사</button>
+      <button class="ds-btn ds-btn--secondary" data-copy="prompt-figma" type="button">Figma 프레임 프롬프트 복사</button>
+    </div>
+  </div>
+
+  <div class="detail-grid">
+    <section class="viewer" aria-label="미리보기">
+      <div class="viewer-head">
+        <div class="tabs" role="tablist">
+          <button role="tab" aria-selected="true" data-tab="preview" type="button">Preview</button>
+          <button role="tab" aria-selected="false" data-tab="usage" type="button">Usage</button>
+          <button role="tab" aria-selected="false" data-tab="code" type="button">Code</button>
+        </div>
+        <div class="viewer-tools" data-for="preview">
+          <button class="ds-chip" data-vp="desktop" aria-pressed="true" type="button">데스크톱</button>
+          <button class="ds-chip" data-vp="mobile" aria-pressed="false" type="button">모바일 390</button>
+          <button class="ds-chip" id="pvTheme" aria-pressed="false" type="button">다크</button>
+        </div>
+      </div>
+      <div class="panel" data-panel="preview"><div class="stage" id="stage"><iframe id="pv" src="form.preview.html" title="Form 미리보기"></iframe></div></div>
+      <div class="panel" data-panel="usage" hidden>
+        <div class="usage">
+          <h2>프롬프트</h2>
+          <p class="ds-help">위의 "만들 화면"을 바꾸면 아래 문장이 함께 바뀝니다.</p>
+          <h3>HTML 프로토타입</h3>
+          <pre class="prompt" id="viewHtml"></pre>
+          <h3>Figma 프레임</h3>
+          <pre class="prompt" id="viewFigma"></pre>
+          <h2>AI가 지킬 규칙</h2>
+          <ul class="plain"><li>색·간격·반경·글자 크기는 `var(--ds-…)` 토큰으로만 쓴다. hex 색상값과 px 직접값을 새로 만들지 않는다.</li><li>"사용된 토큰" 표에 없는 토큰이 필요하면 임의로 만들지 말고, 같은 역할의 토큰을 찾아 쓰고 사용자에게 알린다.</li><li>"화면 구조" 표의 골격(카드 개수, 구분 방식, CTA 위치, 컬럼 수)은 요청이 따로 없으면 그대로 지킨다. 바꿔야 하면 먼저 사용자에게 묻는다.</li><li>입력 필드는 항상 라벨 → 입력 → 도움말 순서의 한 묶음으로 만들고, 필수 표시와 오류 상태를 함께 둔다.</li><li>버튼·입력창의 높이는 `--ds-control-*` 을 쓴다. 클릭 영역을 임의로 줄이지 않는다.</li><li>라이트/다크 모두에서 보여야 한다. 색은 시맨틱 토큰만 쓰면 자동으로 따라온다.</li><li>화면에 쓰는 문구는 요청한 화면에 맞게 바꾸되, 구조와 클래스 이름은 유지한다.</li></ul>
+          <h2>끝나기 전 자체 검수</h2>
+          <ul class="plain"><li>코드에 hex 색상값(`#`로 시작하는 값)이 없다.</li><li>코드의 모든 `var(--ds-…)` 가 "사용된 토큰" 표나 tokens.css 에 있다.</li><li>"화면 구조" 표의 항목을 하나씩 대조했고, 다른 부분은 사용자에게 알렸다.</li><li>모든 입력창에 라벨이 있고, 필수 항목에 표시가 있다.</li><li>키보드 포커스가 보이고, 버튼·입력창 높이가 토큰 값이다.</li><li>다크 테마(`data-theme="dark"`)에서도 글자가 읽힌다.</li></ul>
+        </div>
+      </div>
+      <div class="panel" data-panel="code" hidden>
+        <div class="codebar"><span class="ds-help">단독 실행되는 HTML 한 파일입니다. 토큰 값은 ds.json 에서 가져왔습니다.</span><button class="ds-btn ds-btn--secondary ds-btn--sm" data-copy="code" type="button">코드 복사</button></div>
+        <pre class="code"><code id="codeSrc">&lt;!doctype html&gt;
+&lt;html lang=&quot;ko&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;Form — Industrial DS&lt;/title&gt;
+&lt;style&gt;
+/* 1. 토큰 — ds.json 에서 가져온 값 */
+:root{
+  --ds-control-lg:48px;
+  --ds-control-md:40px;
+  --ds-control-sm:32px;
+  --ds-font-sans:Pretendard, &#x27;Apple SD Gothic Neo&#x27;, &#x27;Noto Sans KR&#x27;, system-ui, sans-serif;
+  --ds-font-size-base:16px;
+  --ds-font-size-sm:14px;
+  --ds-font-size-xl:23px;
+  --ds-font-size-xs:12px;
+  --ds-font-weight-bold:700;
+  --ds-font-weight-medium:500;
+  --ds-line-body:1.5;
+  --ds-line-heading:1.25;
+  --ds-radius-lg:8px;
+  --ds-radius-md:4px;
+  --ds-space-card-padding:24px;
+  --ds-space-component-gap-md:16px;
+  --ds-space-component-gap-sm:12px;
+  --ds-space-component-gap-xs:8px;
+  --ds-space-section-gap:40px;
+  --ds-space-stack-group-gap:24px;
+  --ds-space-text-gap:6px;
+  --ds-color-action-primary-bg:#154cc5;
+  --ds-color-action-primary-bg-hover:#123a92;
+  --ds-color-action-primary-text:#ffffff;
+  --ds-color-bg-canvas:#f7f7f8;
+  --ds-color-bg-subtle:#dbdde1;
+  --ds-color-bg-surface:#ffffff;
+  --ds-color-border-default:#bec3cb;
+  --ds-color-border-strong:#64748b;
+  --ds-color-status-danger-fg:#841919;
+  --ds-color-status-danger-solid:#dc2626;
+  --ds-color-status-info-bg:#f4f9fa;
+  --ds-color-text-disabled:#818ea1;
+  --ds-color-text-primary:#181b20;
+  --ds-color-text-secondary:#515e70;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme=&quot;light&quot;]){
+    --ds-color-action-primary-bg:#5784e6;
+    --ds-color-action-primary-bg-hover:#84a2e5;
+    --ds-color-action-primary-text:#181b20;
+    --ds-color-bg-canvas:#181b20;
+    --ds-color-bg-subtle:#3e4855;
+    --ds-color-bg-surface:#2b323a;
+    --ds-color-border-default:#3e4855;
+    --ds-color-border-strong:#818ea1;
+    --ds-color-status-danger-fg:#dd8484;
+    --ds-color-status-danger-solid:#da5757;
+    --ds-color-status-info-bg:#052a33;
+    --ds-color-text-disabled:#64748b;
+    --ds-color-text-primary:#f7f7f8;
+    --ds-color-text-secondary:#bec3cb;
+    color-scheme:dark;
+  }
+}
+[data-theme=&quot;dark&quot;]{
+  --ds-color-action-primary-bg:#5784e6;
+  --ds-color-action-primary-bg-hover:#84a2e5;
+  --ds-color-action-primary-text:#181b20;
+  --ds-color-bg-canvas:#181b20;
+  --ds-color-bg-subtle:#3e4855;
+  --ds-color-bg-surface:#2b323a;
+  --ds-color-border-default:#3e4855;
+  --ds-color-border-strong:#818ea1;
+  --ds-color-status-danger-fg:#dd8484;
+  --ds-color-status-danger-solid:#da5757;
+  --ds-color-status-info-bg:#052a33;
+  --ds-color-text-disabled:#64748b;
+  --ds-color-text-primary:#f7f7f8;
+  --ds-color-text-secondary:#bec3cb;
+  color-scheme:dark;
+}
+
+/* 2. 공통 컴포넌트 */
+*,*::before,*::after{box-sizing:border-box}
+.ds-root{font-family:var(--ds-font-sans);font-size:var(--ds-font-size-base);line-height:var(--ds-line-body);color:var(--ds-color-text-primary);background:var(--ds-color-bg-canvas);-webkit-font-smoothing:antialiased}
+.ds-root h1,.ds-root h2,.ds-root h3,.ds-root p{margin:0}
+.ds-card{background:var(--ds-color-bg-surface);border:1px solid var(--ds-color-border-default);border-radius:var(--ds-radius-lg);padding:var(--ds-space-card-padding)}
+.ds-divider{border:0;border-top:1px solid var(--ds-color-border-default);margin:0}
+.ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--ds-space-component-gap-xs);height:var(--ds-control-md);padding:0 var(--ds-space-component-gap-md);border:1px solid transparent;border-radius:var(--ds-radius-md);font:inherit;font-weight:var(--ds-font-weight-medium);cursor:pointer;text-decoration:none;transition:background-color .12s}
+.ds-btn--lg{height:var(--ds-control-lg)}
+.ds-btn--block{display:flex;width:100%}
+.ds-btn--primary{background:var(--ds-color-action-primary-bg);color:var(--ds-color-action-primary-text)}
+.ds-btn--primary:hover{background:var(--ds-color-action-primary-bg-hover)}
+.ds-btn:disabled{background:var(--ds-color-bg-subtle);color:var(--ds-color-text-disabled);border-color:transparent;cursor:not-allowed}
+.ds-btn:focus-visible,.ds-input:focus-visible,.ds-chip:focus-visible{outline:2px solid var(--ds-color-action-primary-bg);outline-offset:2px}
+.ds-field{display:flex;flex-direction:column;gap:var(--ds-space-text-gap);min-width:0}
+.ds-label{font-size:var(--ds-font-size-sm);font-weight:var(--ds-font-weight-medium);color:var(--ds-color-text-primary)}
+.ds-label .req{color:var(--ds-color-status-danger-fg);margin-left:2px}
+.ds-input{width:100%;height:var(--ds-control-md);padding:0 var(--ds-space-component-gap-sm);border:1px solid var(--ds-color-border-strong);border-radius:var(--ds-radius-md);background:var(--ds-color-bg-surface);color:var(--ds-color-text-primary);font:inherit}
+textarea.ds-input{height:auto;min-height:96px;padding:var(--ds-space-component-gap-sm);resize:vertical}
+select.ds-input{appearance:none;padding-right:36px;background-image:linear-gradient(45deg,transparent 50%,var(--ds-color-text-secondary) 50%),linear-gradient(135deg,var(--ds-color-text-secondary) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.ds-input::placeholder{color:var(--ds-color-text-disabled)}
+.ds-input:focus{border-color:var(--ds-color-action-primary-bg);outline:none;box-shadow:0 0 0 3px var(--ds-color-status-info-bg)}
+.ds-input:disabled{background:var(--ds-color-bg-subtle);color:var(--ds-color-text-disabled);cursor:not-allowed}
+.ds-help{font-size:var(--ds-font-size-xs);color:var(--ds-color-text-secondary)}
+.ds-field.is-error .ds-input{border-color:var(--ds-color-status-danger-solid)}
+.ds-field.is-error .ds-help{color:var(--ds-color-status-danger-fg)}
+.ds-choice{display:flex;align-items:center;gap:var(--ds-space-component-gap-xs);min-height:var(--ds-control-sm);font-size:var(--ds-font-size-sm);color:var(--ds-color-text-primary);cursor:pointer}
+.ds-choice input{width:18px;height:18px;margin:0;accent-color:var(--ds-color-action-primary-bg)}
+.ds-choice .more{margin-left:auto;color:var(--ds-color-text-secondary)}
+.ds-choice-group{display:flex;flex-direction:column}
+
+/* 3. Form 템플릿 */
+.f-page{min-height:100vh;display:flex;justify-content:center;align-items:flex-start;padding:var(--ds-space-section-gap) var(--ds-space-component-gap-md)}
+.f-card{width:100%;max-width:480px;display:flex;flex-direction:column;gap:var(--ds-space-stack-group-gap)}
+.f-title{font-size:var(--ds-font-size-xl);line-height:var(--ds-line-heading);font-weight:var(--ds-font-weight-bold)}
+.f-fields{display:flex;flex-direction:column;gap:var(--ds-space-component-gap-md)}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body class=&quot;ds-root&quot;&gt;
+&lt;main class=&quot;f-page&quot;&gt;
+  &lt;form class=&quot;ds-card f-card&quot; novalidate&gt;
+    &lt;h1 class=&quot;f-title&quot;&gt;회원 가입&lt;/h1&gt;
+    &lt;div class=&quot;f-fields&quot;&gt;
+      &lt;div class=&quot;ds-field&quot;&gt;
+        &lt;label class=&quot;ds-label&quot; for=&quot;f-name&quot;&gt;이름&lt;span class=&quot;req&quot; aria-hidden=&quot;true&quot;&gt;*&lt;/span&gt;&lt;/label&gt;
+        &lt;input class=&quot;ds-input&quot; id=&quot;f-name&quot; name=&quot;name&quot; type=&quot;text&quot; placeholder=&quot;이름을 입력해 주세요.&quot; required&gt;
+        &lt;p class=&quot;ds-help&quot;&gt;실명을 입력해 주세요.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;ds-field&quot;&gt;
+        &lt;label class=&quot;ds-label&quot; for=&quot;f-email&quot;&gt;이메일&lt;span class=&quot;req&quot; aria-hidden=&quot;true&quot;&gt;*&lt;/span&gt;&lt;/label&gt;
+        &lt;input class=&quot;ds-input&quot; id=&quot;f-email&quot; name=&quot;email&quot; type=&quot;email&quot; placeholder=&quot;name@example.com&quot; required&gt;
+        &lt;p class=&quot;ds-help&quot;&gt;로그인에 사용합니다.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;ds-field&quot;&gt;
+        &lt;label class=&quot;ds-label&quot; for=&quot;f-phone&quot;&gt;연락처&lt;span class=&quot;req&quot; aria-hidden=&quot;true&quot;&gt;*&lt;/span&gt;&lt;/label&gt;
+        &lt;input class=&quot;ds-input&quot; id=&quot;f-phone&quot; name=&quot;phone&quot; type=&quot;tel&quot; placeholder=&quot;010-0000-0000&quot; required&gt;
+        &lt;p class=&quot;ds-help&quot;&gt;하이픈(-)을 포함해 입력해 주세요.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;ds-field&quot;&gt;
+        &lt;label class=&quot;ds-label&quot; for=&quot;f-type&quot;&gt;가입 유형&lt;span class=&quot;req&quot; aria-hidden=&quot;true&quot;&gt;*&lt;/span&gt;&lt;/label&gt;
+        &lt;select class=&quot;ds-input&quot; id=&quot;f-type&quot; name=&quot;type&quot; required&gt;
+          &lt;option value=&quot;&quot;&gt;선택해 주세요.&lt;/option&gt;
+          &lt;option&gt;개인&lt;/option&gt;
+          &lt;option&gt;기업&lt;/option&gt;
+        &lt;/select&gt;
+        &lt;p class=&quot;ds-help&quot;&gt;나중에 바꿀 수 있습니다.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;hr class=&quot;ds-divider&quot;&gt;
+    &lt;div class=&quot;ds-choice-group&quot;&gt;
+      &lt;label class=&quot;ds-choice&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;f-all&quot;&gt; 약관 전체 동의&lt;/label&gt;
+      &lt;label class=&quot;ds-choice&quot;&gt;&lt;input type=&quot;checkbox&quot; class=&quot;f-term&quot;&gt; 서비스 이용약관 (필수)&lt;span class=&quot;more&quot; aria-hidden=&quot;true&quot;&gt;›&lt;/span&gt;&lt;/label&gt;
+      &lt;label class=&quot;ds-choice&quot;&gt;&lt;input type=&quot;checkbox&quot; class=&quot;f-term&quot;&gt; 개인정보 수집 및 이용 (필수)&lt;span class=&quot;more&quot; aria-hidden=&quot;true&quot;&gt;›&lt;/span&gt;&lt;/label&gt;
+    &lt;/div&gt;
+    &lt;button class=&quot;ds-btn ds-btn--primary ds-btn--lg ds-btn--block&quot; id=&quot;f-submit&quot; type=&quot;submit&quot; disabled&gt;가입하기&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/main&gt;
+&lt;script&gt;
+(function(){
+  var form=document.querySelector(&#x27;.f-card&#x27;),all=document.getElementById(&#x27;f-all&#x27;),terms=[].slice.call(document.querySelectorAll(&#x27;.f-term&#x27;)),btn=document.getElementById(&#x27;f-submit&#x27;);
+  function sync(){btn.disabled=!terms.every(function(t){return t.checked;});all.checked=terms.every(function(t){return t.checked;});}
+  all.addEventListener(&#x27;change&#x27;,function(){terms.forEach(function(t){t.checked=all.checked;});sync();});
+  terms.forEach(function(t){t.addEventListener(&#x27;change&#x27;,sync);});
+  form.addEventListener(&#x27;submit&#x27;,function(e){
+    e.preventDefault();var ok=true;
+    [].slice.call(form.querySelectorAll(&#x27;[required]&#x27;)).forEach(function(el){
+      var f=el.closest(&#x27;.ds-field&#x27;),bad=!el.value.trim();f.classList.toggle(&#x27;is-error&#x27;,bad);
+      var h=f.querySelector(&#x27;.ds-help&#x27;);if(!h.dataset.o)h.dataset.o=h.textContent;h.textContent=bad?&#x27;필수 항목입니다.&#x27;:h.dataset.o;if(bad)ok=false;});
+  });
+})();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+      </div>
+    </section>
+
+    <section class="spec" aria-label="규칙">
+      <h2>디자인 의도</h2>
+      <p>한 줄로 읽히는 한 컬럼 폼. 각 필드는 "라벨 → 입력 → 도움말"의 짧은 텍스트 묶음이고, 묶음 안은 Text Gap(6px)으로 붙인다. 필드끼리는 Component Gap-sm(12px)으로 좁게, 약관과 CTA 같은 그룹은 Stack Group Gap(24px)으로 떨어뜨린다. 시선이 위에서 아래로만 흐르도록 CTA는 폼의 맨 아래에 하나만 둔다.</p>
+
+      <h2>화면 구조</h2>
+      <p class="ds-help">토큰을 적용하기 전에 먼저 맞춰야 하는 골격 6요소입니다. 시안과 다르면 사용자에게 먼저 확인합니다.</p>
+      <div class="tablewrap"><table class="spec-table"><thead><tr><th>Element</th><th>Value</th></tr></thead><tbody><tr><th scope="row"><span class="chipcell">카드 개수</span></th><td>single-card — 폼 전체를 카드 1개에 담는다. 카드 폭 최대 480px, 가운데 정렬.</td></tr><tr><th scope="row"><span class="chipcell">페이지 제목</span></th><td>card-header — 카드 맨 위에 h1 하나. 카드 밖에 따로 제목을 두지 않는다.</td></tr><tr><th scope="row"><span class="chipcell">필드 묶음</span></th><td>label → input → help 순서. 묶음 안 간격 6px(Text Gap), 필드 사이 16px(Component Gap-md).</td></tr><tr><th scope="row"><span class="chipcell">섹션 구분</span></th><td>그룹(필드 영역 / 약관 영역 / CTA) 사이는 Stack Group Gap 24px. 약관 영역 위에는 가로 구분선 1개.</td></tr><tr><th scope="row"><span class="chipcell">1차 CTA</span></th><td>bottom-block — 카드 맨 아래 폭 100% 버튼 1개(높이 48px). 보조 버튼은 두지 않는다.</td></tr><tr><th scope="row"><span class="chipcell">컬럼 수</span></th><td>1-column — 모바일에서도 같은 구조. 카드 좌우 여백만 줄어든다.</td></tr></tbody></table></div>
+
+      <h2>사용된 토큰</h2>
+      <p class="ds-help">값은 라이트 / 다크 순서입니다. 직접 값(hex, px)을 쓰지 말고 변수로 씁니다.</p>
+      <div class="tablewrap"><table class="spec-table"><thead><tr><th>Token</th><th>Value</th><th>사용처</th></tr></thead><tbody><tr><th scope="row"><code>--ds-color-action-primary-bg</code></th><td>#154cc5 / #5784e6</td><td>Semantic/action.primary.bg — 주 버튼 배경</td></tr><tr><th scope="row"><code>--ds-color-action-primary-bg-hover</code></th><td>#123a92 / #84a2e5</td><td>Semantic/action.primary.bg-hover — 주 버튼 hover</td></tr><tr><th scope="row"><code>--ds-color-action-primary-text</code></th><td>#ffffff / #181b20</td><td>Semantic/action.primary.text — 주 버튼 글자</td></tr><tr><th scope="row"><code>--ds-color-bg-canvas</code></th><td>#f7f7f8 / #181b20</td><td>Semantic/bg.canvas — 화면 배경</td></tr><tr><th scope="row"><code>--ds-color-bg-subtle</code></th><td>#dbdde1 / #3e4855</td><td>Semantic/bg.subtle — 약한 구분 면</td></tr><tr><th scope="row"><code>--ds-color-bg-surface</code></th><td>#ffffff / #2b323a</td><td>Semantic/bg.surface — 카드·패널</td></tr><tr><th scope="row"><code>--ds-color-border-default</code></th><td>#bec3cb / #3e4855</td><td>Semantic/border.default — 기본 구분선</td></tr><tr><th scope="row"><code>--ds-color-border-strong</code></th><td>#64748b / #818ea1</td><td>Semantic/border.strong — 입력창 테두리</td></tr><tr><th scope="row"><code>--ds-color-status-danger-fg</code></th><td>#841919 / #dd8484</td><td>Semantic/status.danger.fg — 글자/아이콘</td></tr><tr><th scope="row"><code>--ds-color-status-danger-solid</code></th><td>#dc2626 / #da5757</td><td>Semantic/status.danger.solid — 점·게이지</td></tr><tr><th scope="row"><code>--ds-color-status-info-bg</code></th><td>#f4f9fa / #052a33</td><td>Semantic/status.info.bg — 배경</td></tr><tr><th scope="row"><code>--ds-color-text-disabled</code></th><td>#818ea1 / #64748b</td><td>Semantic/text.disabled — 비활성</td></tr><tr><th scope="row"><code>--ds-color-text-primary</code></th><td>#181b20 / #f7f7f8</td><td>Semantic/text.primary — 본문</td></tr><tr><th scope="row"><code>--ds-color-text-secondary</code></th><td>#515e70 / #bec3cb</td><td>Semantic/text.secondary — 보조 글자</td></tr><tr><th scope="row"><code>--ds-control-lg</code></th><td>48px</td><td>Control/lg — 컨트롤 높이</td></tr><tr><th scope="row"><code>--ds-control-md</code></th><td>40px</td><td>Control/md — 컨트롤 높이</td></tr><tr><th scope="row"><code>--ds-control-sm</code></th><td>32px</td><td>Control/sm — 컨트롤 높이</td></tr><tr><th scope="row"><code>--ds-font-sans</code></th><td>Pretendard, … (ds.json type.sans)</td><td>Font/Family/Sans</td></tr><tr><th scope="row"><code>--ds-font-size-base</code></th><td>16px</td><td>Font/Size/base</td></tr><tr><th scope="row"><code>--ds-font-size-sm</code></th><td>14px</td><td>Font/Size/sm</td></tr><tr><th scope="row"><code>--ds-font-size-xl</code></th><td>23px</td><td>Font/Size/xl</td></tr><tr><th scope="row"><code>--ds-font-size-xs</code></th><td>12px</td><td>Font/Size/xs</td></tr><tr><th scope="row"><code>--ds-font-weight-bold</code></th><td>700</td><td>Font/Weight/bold</td></tr><tr><th scope="row"><code>--ds-font-weight-medium</code></th><td>500</td><td>Font/Weight/medium</td></tr><tr><th scope="row"><code>--ds-line-body</code></th><td>1.5</td><td>Font/Line height/Body</td></tr><tr><th scope="row"><code>--ds-line-heading</code></th><td>1.25</td><td>Font/Line height/Heading</td></tr><tr><th scope="row"><code>--ds-radius-lg</code></th><td>8px</td><td>Radius/lg</td></tr><tr><th scope="row"><code>--ds-radius-md</code></th><td>4px</td><td>Radius/md</td></tr><tr><th scope="row"><code>--ds-space-card-padding</code></th><td>24px</td><td>Layout/Card Padding — 카드 안쪽 여백</td></tr><tr><th scope="row"><code>--ds-space-component-gap-md</code></th><td>16px</td><td>Layout/Gap/Component Gap-md — 컴포넌트 사이, 좌우 여백</td></tr><tr><th scope="row"><code>--ds-space-component-gap-sm</code></th><td>12px</td><td>Layout/Gap/Component Gap-sm — 필드와 필드 사이</td></tr><tr><th scope="row"><code>--ds-space-component-gap-xs</code></th><td>8px</td><td>Layout/Gap/Component Gap-xs — 아주 가까운 요소 사이</td></tr><tr><th scope="row"><code>--ds-space-section-gap</code></th><td>40px</td><td>Layout/Gap/Section Gap — 페이지 단위 구역 사이</td></tr><tr><th scope="row"><code>--ds-space-stack-group-gap</code></th><td>24px</td><td>Layout/Gap/Stack Group Gap — 그룹(카드·섹션) 사이</td></tr><tr><th scope="row"><code>--ds-space-text-gap</code></th><td>6px</td><td>Layout/Gap/Text Gap — 라벨·입력·도움말 사이</td></tr></tbody></table></div>
+
+      <h2>상태</h2>
+      <ul class="plain"><li>기본 — 비어 있는 입력</li><li>포커스 — 입력창 테두리 강조</li><li>오류 — 필수값이 비었을 때 입력창과 도움말이 위험색</li><li>비활성 — 약관에 동의하기 전에는 CTA 사용 불가 (스크립트 예시 포함)</li></ul>
+
+      <h2>Figma 제작 지침</h2>
+      <pre class="prompt">프레임 이름: &quot;Form / Desktop 1440&quot;, &quot;Form / Mobile 390&quot;. 배경은 bg.canvas, 카드는 bg.surface + 테두리 border.default.
+카드: 최대 폭 480, 안쪽 여백 24px, 모서리 8px, 세로 Auto Layout, 자식 사이 간격 24px. 프레임 가운데 정렬, 위 여백 40px.
+필드 묶음: 세로 Auto Layout, 간격 6px. 라벨(14, Medium) → 입력창(높이 40px, 모서리 4px, 테두리 border.strong) → 도움말(12, text.secondary).
+필드 묶음끼리 간격 16px. 필수 표시(*)는 status.danger.fg.
+구분선 1개(border.default) → 체크박스 3줄(높이 32px) → CTA 버튼(폭 100%, 높이 48px, action.primary.bg, 글자 action.primary.text).
+모바일 프레임은 카드 좌우 여백만 16px로 줄이고 구조는 같게 둔다.</pre>
+    </section>
+  </div>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../site.js"></script>
+</body>
+</html>

@@ -1,0 +1,435 @@
+#!/usr/bin/env python3
+"""
+Template Site 빌드 스크립트.
+
+ds.json (Token Studio 에서 내보낸 파일) + templates_data.py 를 읽어서 아래를 생성합니다.
+  tokens.css                     ds.json 의 모든 토큰을 CSS 변수로
+  index.html / start.html        갤러리 / 시작하기
+  templates/<id>.html            상세 페이지 (정적 HTML, AI 가 읽는 용도)
+  templates/<id>.md              같은 내용의 Markdown (AI 가 읽기 가장 좋은 형식)
+  templates/<id>.preview.html    단독 실행되는 미리보기 (= Code 탭의 코드 + 테마 스크립트)
+  SKILL.md, llms.txt             Claude Code 스킬 / 인덱스
+
+사용:  python3 build.py        (ds.json 을 바꾸면 다시 실행)
+"""
+import html
+import json
+import pathlib
+import re
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT))
+from templates_data import TEMPLATES, COMING_SOON, COMMON_RULES, SELF_CHECK, FIGMA_COMMON  # noqa: E402
+
+ds = json.loads((ROOT / 'ds.json').read_text('utf-8'))
+SITE_NAME = ds['meta']['name']
+PRETENDARD = 'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css'
+
+# ---------------------------------------------------------------- 토큰 계산
+def load_labels():
+    """토큰 한글 설명. 저장소 안의 labels.json 만 읽습니다 (상위 폴더에 의존하지 않음)."""
+    p = ROOT / 'labels.json'
+    return json.loads(p.read_text('utf-8')) if p.exists() else {}
+
+LABELS = load_labels()
+unit = ds['space']['unit']
+base = ds['type']['base']
+ratio = ds['type']['ratio']
+
+def px(n):
+    n = round(n, 2)
+    return f'{int(n)}px' if n == int(n) else f'{n}px'
+
+# name -> dict(light, dark, desc, kind)
+TOK = {}
+
+for key, light in ds['resolved']['light'].items():
+    name = '--ds-color-' + key.replace('.', '-')
+    TOK[name] = dict(light=light, dark=ds['resolved']['dark'][key], kind='color',
+                     desc=f"Semantic/{key} — {LABELS.get(key, '')}".rstrip(' —'))
+
+LAYOUT = [
+    ('text-gap', 1.5, 'Layout/Gap/Text Gap — 라벨·입력·도움말 사이'),
+    ('component-gap-xs', 2, 'Layout/Gap/Component Gap-xs — 아주 가까운 요소 사이'),
+    ('component-gap-sm', 3, 'Layout/Gap/Component Gap-sm — 필드와 필드 사이'),
+    ('component-gap-md', 4, 'Layout/Gap/Component Gap-md — 컴포넌트 사이, 좌우 여백'),
+    ('stack-group-gap', 6, 'Layout/Gap/Stack Group Gap — 그룹(카드·섹션) 사이'),
+    ('card-padding', 6, 'Layout/Card Padding — 카드 안쪽 여백'),
+    ('section-gap', 10, 'Layout/Gap/Section Gap — 페이지 단위 구역 사이'),
+]
+for k, mult, d in LAYOUT:
+    TOK['--ds-space-' + k] = dict(light=px(unit * mult), dark=None, kind='space', desc=d)
+
+TOK['--ds-font-sans'] = dict(light=ds['type']['sans'], dark=None, kind='font', desc='Font/Family/Sans')
+TOK['--ds-font-mono'] = dict(light=ds['type']['mono'], dark=None, kind='font', desc='Font/Family/Mono')
+for k, v in [('xs', round(base * 0.75)), ('sm', round(base * 0.875)), ('base', base),
+             ('lg', round(base * ratio)), ('xl', round(base * ratio ** 2)), ('2xl', round(base * ratio ** 3))]:
+    TOK[f'--ds-font-size-{k}'] = dict(light=px(v), dark=None, kind='font', desc=f'Font/Size/{k}')
+TOK['--ds-line-body'] = dict(light=str(ds['type']['lhBody']), dark=None, kind='font', desc='Font/Line height/Body')
+TOK['--ds-line-heading'] = dict(light=str(ds['type']['lhHeading']), dark=None, kind='font', desc='Font/Line height/Heading')
+for k, key in [('regular', 'wRegular'), ('medium', 'wMedium'), ('bold', 'wBold')]:
+    TOK[f'--ds-font-weight-{k}'] = dict(light=str(ds['type'][key]), dark=None, kind='font', desc=f'Font/Weight/{k}')
+for k, v in ds['radius'].items():
+    TOK[f'--ds-radius-{k}'] = dict(light=px(v), dark=None, kind='radius', desc=f'Radius/{k}')
+for k, v in ds['control'].items():
+    TOK[f'--ds-control-{k}'] = dict(light=px(v), dark=None, kind='control', desc=f'Control/{k} — 컨트롤 높이')
+for k, v in ds['shadow'].items():
+    TOK[f'--ds-shadow-{k}'] = dict(light=f"0 {v['y']}px {v['blur']}px rgba(0,0,0,{v['a']})", dark=None, kind='shadow', desc=f'Shadow/{k}')
+
+def fill(s):
+    """문장 안의 {{space-text-gap}} 같은 자리를 ds.json 의 현재 값(예: 6px)으로 바꿉니다."""
+    def sub(m):
+        key = '--ds-' + m.group(1)
+        if key not in TOK:
+            raise SystemExit(f'템플릿 문장에 알 수 없는 토큰: {{{{{m.group(1)}}}}}')
+        return TOK[key]['light']
+    return re.sub(r'\{\{([a-z0-9-]+)\}\}', sub, s)
+
+for _t in TEMPLATES:
+    _t['intent'] = fill(_t['intent'])
+    _t['structure'] = [(a, fill(b)) for a, b in _t['structure']]
+    _t['figma'] = [fill(x) for x in _t['figma']]
+
+def tokens_css():
+    light = [f'  {n}:{t["light"]};' for n, t in TOK.items() if t['kind'] == 'color']
+    dark = [f'  {n}:{t["dark"]};' for n, t in TOK.items() if t['kind'] == 'color']
+    static = [f'  {n}:{t["light"]};' for n, t in TOK.items() if t['kind'] != 'color']
+    out = [f'/* 자동 생성 — build.py 가 ds.json ({SITE_NAME} v{ds["meta"]["version"]}) 에서 만듭니다. 직접 수정하지 마세요. */',
+           ':root{'] + static + ['}', ':root,[data-theme="light"]{', '  color-scheme:light;'] + light + ['}',
+           '@media (prefers-color-scheme:dark){', '  :root:not([data-theme="light"]){', '    color-scheme:dark;']
+    out += ['  ' + l for l in dark] + ['  }', '}', '[data-theme="dark"]{', '  color-scheme:dark;'] + dark + ['}', '']
+    return '\n'.join(out)
+
+# ---------------------------------------------------------------- kit.css 분석
+KIT = re.sub(r'/\*.*?\*/', '', (ROOT / 'kit.css').read_text('utf-8'), flags=re.S)
+KIT_RULES = [(m.group(1).strip(), m.group(2).strip()) for m in re.finditer(r'([^{}]+)\{([^{}]*)\}', KIT)]
+
+def classes_in(markup):
+    out = set()
+    for m in re.finditer(r'class="([^"]+)"', markup):
+        out.update(m.group(1).split())
+    return out
+
+def used_kit_rules(markup):
+    used = classes_in(markup) | {'ds-root'}  # body 의 기본 스타일은 항상 포함
+    rules = []
+    for sel, body in KIT_RULES:
+        sel_classes = set(re.findall(r'\.([A-Za-z0-9_-]+)', sel))
+        if not sel_classes or sel_classes & used:  # 클래스 없는 규칙(* {box-sizing})도 항상 포함
+            rules.append(f'{sel}{{{body}}}')
+    return rules
+
+def vars_in(css):
+    return sorted(set(re.findall(r'var\((--ds-[a-z0-9-]+)\)', css)))
+
+def template_assets(t):
+    kit_rules = used_kit_rules(t['markup'])
+    css_all = '\n'.join(kit_rules) + '\n' + t['css']
+    used = vars_in(css_all)
+    unknown = [v for v in used if v not in TOK]
+    if unknown:
+        raise SystemExit(f"[{t['id']}] 알 수 없는 토큰: {unknown}")
+    return kit_rules, used
+
+def root_block(used):
+    static = [f'  {n}:{TOK[n]["light"]};' for n in used if TOK[n]['kind'] != 'color']
+    light = [f'  {n}:{TOK[n]["light"]};' for n in used if TOK[n]['kind'] == 'color']
+    dark = [f'  {n}:{TOK[n]["dark"]};' for n in used if TOK[n]['kind'] == 'color']
+    out = [':root{'] + static + light + ['  color-scheme:light;', '}',
+           '@media (prefers-color-scheme:dark){', '  :root:not([data-theme="light"]){'] + ['  ' + d for d in dark] + \
+          ['    color-scheme:dark;', '  }', '}', '[data-theme="dark"]{'] + dark + ['  color-scheme:dark;', '}']
+    return '\n'.join(out)
+
+THEME_SCRIPT = ('<script>(function(){var m=location.search.match(/theme=(light|dark)/);'
+                'if(m)document.documentElement.setAttribute("data-theme",m[1]);})();</script>')
+
+def standalone(t, preview=False):
+    kit_rules, used = template_assets(t)
+    head = ['<!doctype html>', '<html lang="ko">', '<head>', '<meta charset="utf-8">',
+            '<meta name="viewport" content="width=device-width,initial-scale=1">',
+            f'<title>{html.escape(t["name"])} — {html.escape(SITE_NAME)}</title>']
+    if preview:
+        head += [f'<link rel="stylesheet" href="{PRETENDARD}">', THEME_SCRIPT]
+    head += ['<style>', '/* 1. 토큰 — ds.json 에서 가져온 값 */', root_block(used), '',
+             '/* 2. 공통 컴포넌트 */'] + kit_rules + ['', f'/* 3. {t["name"]} 템플릿 */', t['css'].strip(), '</style>', '</head>',
+            '<body class="ds-root">', t['markup'].strip()]
+    if t.get('script'):
+        head += ['<script>', t['script'].strip(), '</script>']
+    head += ['</body>', '</html>', '']
+    return '\n'.join(head)
+
+# ---------------------------------------------------------------- 표 생성
+def token_rows(t):
+    _, used = template_assets(t)
+    rows = []
+    for n in used:
+        tk = TOK[n]
+        val = f'{tk["light"]} / {tk["dark"]}' if tk['dark'] else tk['light']
+        if tk['kind'] == 'font' and n == '--ds-font-sans':
+            val = 'Pretendard, … (ds.json type.sans)'
+        rows.append((n, val, tk['desc']))
+    return rows
+
+def esc(s):
+    return html.escape(s, quote=False)
+
+def md_cell(s):
+    return s.replace('|', '/').replace('\n', ' ')
+
+# ---------------------------------------------------------------- 공통 HTML
+def nav(depth, current):
+    pre = '../' if depth else ''
+    def a(href, label, key):
+        cur = ' aria-current="page"' if key == current else ''
+        return f'<a class="link" href="{pre}{href}"{cur}>{label}</a>'
+    return ('<header class="nav"><a class="brand" href="%sindex.html">%s Templates</a>' % (pre, esc(SITE_NAME)) +
+            a('index.html', '템플릿', 'gallery') + a('start.html', '시작하기', 'start') +
+            '<span class="spacer"></span><button class="ds-btn ds-btn--ghost ds-btn--sm" id="themeBtn" type="button">테마 전환</button></header>')
+
+def page(title, body, depth, desc='', extra_head='', body_attrs=''):
+    pre = '../' if depth else ''
+    return f'''<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{html.escape(desc)}">
+{extra_head}<link rel="stylesheet" href="{PRETENDARD}">
+<link rel="stylesheet" href="{pre}tokens.css">
+<link rel="stylesheet" href="{pre}kit.css">
+<link rel="stylesheet" href="{pre}site.css">
+<script>try{{var t=localStorage.getItem("ds-site-theme");if(t)document.documentElement.setAttribute("data-theme",t)}}catch(e){{}}</script>
+</head>
+<body class="ds-root site" {body_attrs}>
+{body}
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="{pre}site.js"></script>
+</body>
+</html>
+'''
+
+def gallery():
+    cards = []
+    for t in TEMPLATES:
+        cards.append(f'''<a class="tcard" href="templates/{t['id']}.html">
+  <div class="thumb"><iframe src="templates/{t['id']}.preview.html" loading="lazy" tabindex="-1" aria-hidden="true" title=""></iframe></div>
+  <div class="tmeta"><h2>{esc(t['name'])}</h2><p>{esc(t['desc'])}</p></div>
+</a>''')
+    for c in COMING_SOON:
+        cards.append(f'''<div class="tcard tcard--soon" aria-disabled="true">
+  <div class="thumb thumb--soon"><span class="ds-badge">준비 중</span></div>
+  <div class="tmeta"><h2>{esc(c[0])}</h2><p>{esc(c[1])}</p></div>
+</div>''')
+    body = nav(0, 'gallery') + f'''
+<main class="wrap">
+  <h1 class="page-title">Templates</h1>
+  <p class="lead">화면 유형별 규칙과 토큰을 담은 템플릿입니다. 템플릿을 열어 <strong>URL 복사</strong>를 누르고, Claude Code에 붙여넣어 프로토타입 HTML이나 Figma 프레임을 만드세요.</p>
+  <div class="tgrid">
+{chr(10).join(cards)}
+  </div>
+  <p class="foot">토큰: {esc(SITE_NAME)} v{esc(ds['meta']['version'])} · 템플릿 {len(TEMPLATES)}개 · <a href="llms.txt">llms.txt</a></p>
+</main>'''
+    return page(f'Templates — {SITE_NAME}', body, 0, '디자인 템플릿 갤러리')
+
+def start_page():
+    items = ''.join(f'<li><a href="templates/{t["id"]}.html">{esc(t["name"])}</a> — {esc(t["desc"])}</li>' for t in TEMPLATES)
+    body = nav(0, 'start') + f'''
+<main class="wrap wrap--narrow">
+  <h1 class="page-title">시작하기</h1>
+  <p class="lead">3단계면 됩니다. 스킬은 한 번만 설치하고, 템플릿은 URL로 전달합니다.</p>
+
+  <section class="step">
+    <h2><span class="num">1</span>사이트 열기</h2>
+    <p>이 폴더에서 로컬 서버를 실행합니다. AI가 URL로 읽으려면 서버 주소가 필요합니다.</p>
+    <pre class="cmd"><code>cd DesignSystem/TemplateSite
+python3 -m http.server 8787</code></pre>
+    <p class="ds-help">그다음 <code>http://localhost:8787</code> 을 엽니다. localhost 는 Claude Code 의 WebFetch 가 막혀 있어서, 프롬프트에 자동으로 "curl 로 읽어줘" 안내가 붙습니다. 팀에 공유하려면 정적 호스팅(GitHub Pages 등)에 이 폴더를 올리세요.</p>
+  </section>
+
+  <section class="step">
+    <h2><span class="num">2</span>스킬 설치 (한 번만)</h2>
+    <p>공통 규칙(토큰만 쓰기, 자체 검수 등)이 담긴 <code>ds-template</code> 스킬을 Claude Code 에 설치합니다. 같은 명령을 다시 실행하면 최신본으로 갱신됩니다. 새 세션부터 적용됩니다.</p>
+    <div class="cmdbox"><pre class="cmd" id="installCmd"><code>…</code></pre><button class="ds-btn ds-btn--secondary ds-btn--sm" data-copy="install" type="button">명령 복사</button></div>
+    <p><a class="ds-btn ds-btn--ghost ds-btn--sm" href="SKILL.md" download>SKILL.md 내려받기</a></p>
+  </section>
+
+  <section class="step">
+    <h2><span class="num">3</span>템플릿 URL로 요청</h2>
+    <p>템플릿 상세 페이지에서 <strong>URL 복사</strong>(또는 프롬프트 복사)를 누르고 Claude Code 에 붙여넣습니다.</p>
+    <pre class="cmd"><code>&lt;템플릿 URL&gt; 이 템플릿을 사용해서 이벤트 결제 페이지를 단일 HTML 프로토타입으로 만들어줘.</code></pre>
+    <pre class="cmd"><code>&lt;템플릿 URL&gt; 이 템플릿으로 이벤트 결제 페이지를 Figma 프레임으로 만들어줘. (Figma MCP, 데스크톱+모바일)</code></pre>
+  </section>
+
+  <section class="step">
+    <h2>템플릿 목록</h2>
+    <ul class="plain">{items}</ul>
+  </section>
+
+  <section class="step">
+    <h2>토큰이 바뀌면</h2>
+    <p>Token Studio 에서 <code>ds.json</code> 을 내보내 이 폴더의 <code>ds.json</code> 을 교체하고 <code>python3 build.py</code> 를 실행하세요. 모든 템플릿의 색·간격·반경이 새 값으로 다시 만들어집니다.</p>
+  </section>
+</main>'''
+    return page(f'시작하기 — {SITE_NAME} Templates', body, 0, '스킬 설치와 사용 순서')
+
+def detail(t):
+    kit_rules, used = template_assets(t)
+    code = standalone(t)
+    struct_rows = ''.join(f'<tr><th scope="row"><span class="chipcell">{esc(a)}</span></th><td>{esc(b)}</td></tr>' for a, b in t['structure'])
+    tok_rows = ''.join(f'<tr><th scope="row"><code>{esc(n)}</code></th><td>{esc(v)}</td><td>{esc(d)}</td></tr>' for n, v, d in token_rows(t))
+    states = ''.join(f'<li>{esc(s)}</li>' for s in t['states'])
+    rules = ''.join(f'<li>{esc(r)}</li>' for r in COMMON_RULES)
+    check = ''.join(f'<li>{esc(r)}</li>' for r in SELF_CHECK)
+    figma = '\n'.join(t['figma'])
+    body = nav(1, 'gallery') + f'''
+<main class="wrap detail">
+  <div class="detail-bar">
+    <nav class="crumbs" aria-label="경로"><a href="../index.html">Templates</a><span aria-hidden="true">/</span><span>{esc(t['name'])}</span></nav>
+    <div class="detail-actions">
+      <a class="ds-btn ds-btn--secondary ds-btn--sm" href="{t['id']}.preview.html" target="_blank" rel="noopener">전체화면</a>
+      <button class="ds-btn ds-btn--primary ds-btn--sm" data-copy="url" type="button">URL 복사</button>
+    </div>
+  </div>
+
+  <h1 class="page-title">{esc(t['name'])}</h1>
+  <p class="lead"><strong>이 페이지 URL을 AI 코딩 도구에 붙여넣으세요.</strong> 디자인 의도·화면 구조·토큰·참고 코드가 함께 제공되어 규칙대로 구현됩니다. 같은 내용의 Markdown: <a href="{t['id']}.md">{t['id']}.md</a></p>
+
+  <div class="promptbar">
+    <div class="ds-field promptbar-field"><label class="ds-label" for="target">만들 화면</label><input class="ds-input" id="target" type="text" placeholder="예: 이벤트 결제 페이지" autocomplete="off"></div>
+    <div class="promptbar-actions">
+      <button class="ds-btn ds-btn--secondary" data-copy="prompt-html" type="button">HTML 프로토타입 프롬프트 복사</button>
+      <button class="ds-btn ds-btn--secondary" data-copy="prompt-figma" type="button">Figma 프레임 프롬프트 복사</button>
+    </div>
+  </div>
+
+  <div class="detail-grid">
+    <section class="viewer" aria-label="미리보기">
+      <div class="viewer-head">
+        <div class="tabs" role="tablist">
+          <button role="tab" aria-selected="true" data-tab="preview" type="button">Preview</button>
+          <button role="tab" aria-selected="false" data-tab="usage" type="button">Usage</button>
+          <button role="tab" aria-selected="false" data-tab="code" type="button">Code</button>
+        </div>
+        <div class="viewer-tools" data-for="preview">
+          <button class="ds-chip" data-vp="desktop" aria-pressed="true" type="button">데스크톱</button>
+          <button class="ds-chip" data-vp="mobile" aria-pressed="false" type="button">모바일 390</button>
+          <button class="ds-chip" id="pvTheme" aria-pressed="false" type="button">다크</button>
+        </div>
+      </div>
+      <div class="panel" data-panel="preview"><div class="stage" id="stage"><iframe id="pv" src="{t['id']}.preview.html" title="{esc(t['name'])} 미리보기"></iframe></div></div>
+      <div class="panel" data-panel="usage" hidden>
+        <div class="usage">
+          <h2>프롬프트</h2>
+          <p class="ds-help">위의 "만들 화면"을 바꾸면 아래 문장이 함께 바뀝니다.</p>
+          <h3>HTML 프로토타입</h3>
+          <pre class="prompt" id="viewHtml"></pre>
+          <h3>Figma 프레임</h3>
+          <pre class="prompt" id="viewFigma"></pre>
+          <h2>AI가 지킬 규칙</h2>
+          <ul class="plain">{rules}</ul>
+          <h2>끝나기 전 자체 검수</h2>
+          <ul class="plain">{check}</ul>
+        </div>
+      </div>
+      <div class="panel" data-panel="code" hidden>
+        <div class="codebar"><span class="ds-help">단독 실행되는 HTML 한 파일입니다. 토큰 값은 ds.json 에서 가져왔습니다.</span><button class="ds-btn ds-btn--secondary ds-btn--sm" data-copy="code" type="button">코드 복사</button></div>
+        <pre class="code"><code id="codeSrc">{html.escape(code)}</code></pre>
+      </div>
+    </section>
+
+    <section class="spec" aria-label="규칙">
+      <h2>디자인 의도</h2>
+      <p>{esc(t['intent'])}</p>
+
+      <h2>화면 구조</h2>
+      <p class="ds-help">토큰을 적용하기 전에 먼저 맞춰야 하는 골격 {len(t['structure'])}요소입니다. 시안과 다르면 사용자에게 먼저 확인합니다.</p>
+      <div class="tablewrap"><table class="spec-table"><thead><tr><th>Element</th><th>Value</th></tr></thead><tbody>{struct_rows}</tbody></table></div>
+
+      <h2>사용된 토큰</h2>
+      <p class="ds-help">값은 라이트 / 다크 순서입니다. 직접 값(hex, px)을 쓰지 말고 변수로 씁니다.</p>
+      <div class="tablewrap"><table class="spec-table"><thead><tr><th>Token</th><th>Value</th><th>사용처</th></tr></thead><tbody>{tok_rows}</tbody></table></div>
+
+      <h2>상태</h2>
+      <ul class="plain">{states}</ul>
+
+      <h2>Figma 제작 지침</h2>
+      <pre class="prompt">{html.escape(figma)}</pre>
+    </section>
+  </div>
+</main>'''
+    return page(f'{t["name"]} — {SITE_NAME} Templates', body, 1, t['desc'],
+                extra_head=f'<link rel="alternate" type="text/markdown" href="{t["id"]}.md">\n',
+                body_attrs=f'data-page="detail" data-id="{t["id"]}"')
+
+# ---------------------------------------------------------------- Markdown
+def figma_text(t):
+    return '\n'.join(FIGMA_COMMON + [''] + t['figma'])
+
+def build_md(t):
+    code = standalone(t)
+    L = [f'# {t["name"]} 템플릿 — {SITE_NAME}', '', f'> {t["desc"]}', '',
+         '이 문서는 AI 코딩 도구(Claude Code 등)가 읽는 템플릿 규칙입니다. 사람이 보는 페이지는 같은 이름의 `.html` 입니다.', '',
+         '## 규칙 (반드시 지킬 것)', ''] + [f'- {r}' for r in COMMON_RULES] + ['',
+         '## 디자인 의도', '', t['intent'], '',
+         '## 화면 구조', '', '토큰을 적용하기 전에 먼저 맞춰야 하는 골격입니다. 시안·요청과 다르면 사용자에게 먼저 확인하세요.', '',
+         '| Element | Value |', '| --- | --- |'] + [f'| {md_cell(a)} | {md_cell(b)} |' for a, b in t['structure']] + ['',
+         '## 사용된 토큰', '', '값은 라이트 / 다크 순서입니다.', '',
+         '| Token | Value | 사용처 |', '| --- | --- | --- |'] + [f'| `{n}` | {md_cell(v)} | {md_cell(d)} |' for n, v, d in token_rows(t)] + ['',
+         '## 상태', ''] + [f'- {s}' for s in t['states']] + ['',
+         '## Figma 제작 지침', '', '```text', figma_text(t), '```', '',
+         '## 참고 코드', '', '단독 실행되는 HTML 한 파일입니다. HTML 프로토타입을 만들 때는 이 구조·클래스·토큰을 그대로 가져다 쓰고, 요청한 화면에 맞게 내용만 바꿉니다.', '',
+         '```html', code.rstrip(), '```', '',
+         '## 끝나기 전 자체 검수', ''] + [f'- [ ] {r}' for r in SELF_CHECK] + ['',
+         '## 프롬프트 예시', '',
+         '- HTML: `<이 문서의 URL> 이 템플릿을 사용해서 이벤트 결제 페이지를 단일 HTML 프로토타입으로 만들어줘.`',
+         '- Figma: `<이 문서의 URL> 이 템플릿으로 이벤트 결제 페이지를 Figma 프레임으로 만들어줘.`', '']
+    return '\n'.join(L)
+
+# ---------------------------------------------------------------- SKILL.md / llms.txt
+def build_skill():
+    lines = ['---', 'name: ds-template',
+             f'description: {SITE_NAME} 디자인 템플릿 사이트의 URL(또는 .md)이 주어지면 그 템플릿의 화면 구조·토큰 규칙을 읽고 HTML 프로토타입이나 Figma 프레임을 만든다. "템플릿", "디자인 시스템", "토큰", "프로토타입 HTML", "Figma 프레임" 요청에 사용.',
+             '---', '', f'# {SITE_NAME} 템플릿 사용 스킬', '',
+             '사용자가 템플릿 사이트 URL(`.../templates/<id>.html`)과 함께 화면 제작을 요청하면 이 순서로 합니다.', '',
+             '## 순서', '',
+             '1. URL 의 페이지를 읽는다. 같은 내용의 Markdown 은 `.html` 을 `.md` 로 바꾼 주소다. `localhost` 주소는 WebFetch 가 막혀 있으니 Bash 의 `curl -s <url>.md` 로 읽는다. 로컬 파일 경로면 Read 로 읽는다.',
+             '2. "화면 구조" 표를 먼저 확인한다. 사용자 요청이 표와 다르면 만들기 전에 한 줄로 확인한다.',
+             '3. 결과물 종류를 정한다. "HTML 프로토타입"이면 문서의 "참고 코드"를 뼈대로 쓴다. "Figma"면 "Figma 제작 지침"을 따른다.',
+             '4. 요청한 화면의 내용(문구, 필드, 항목 수)만 바꾼다. 구조와 토큰은 바꾸지 않는다.',
+             '5. 끝나기 전에 "자체 검수" 목록을 하나씩 확인하고, 결과와 함께 확인한 항목을 알린다.', '',
+             '## 규칙', ''] + [f'- {r}' for r in COMMON_RULES] + ['',
+             '## 자체 검수', ''] + [f'- [ ] {r}' for r in SELF_CHECK] + ['',
+             '## Figma 로 만들 때', ''] + [f'- {r}' for r in FIGMA_COMMON] + ['',
+             '## 템플릿 목록', '', '주소의 기준(origin 과 경로)은 사용자가 준 URL 과 같다.', '']
+    lines += [f'- `{t["id"]}` — {t["name"]}: {t["desc"]} (`templates/{t["id"]}.html`, `templates/{t["id"]}.md`)' for t in TEMPLATES]
+    lines += ['', f'토큰 출처: {SITE_NAME} v{ds["meta"]["version"]} (`tokens.css`).', '']
+    return '\n'.join(lines)
+
+def build_llms():
+    L = [f'# {SITE_NAME} Templates', '', f'> 화면 유형별 규칙·토큰·참고 코드. AI 는 각 `.md` 를 읽으면 된다.', '', '## 템플릿', '']
+    L += [f'- [{t["name"]}](templates/{t["id"]}.md): {t["desc"]}' for t in TEMPLATES]
+    L += ['', '## 기타', '', '- [SKILL.md](SKILL.md): Claude Code 스킬', '- [tokens.css](tokens.css): 전체 토큰', '']
+    return '\n'.join(L)
+
+# ---------------------------------------------------------------- 쓰기
+def write(path, text):
+    p = ROOT / path
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(text, 'utf-8')
+
+def main():
+    write('tokens.css', tokens_css())
+    write('index.html', gallery())
+    write('start.html', start_page())
+    write('SKILL.md', build_skill())
+    write('llms.txt', build_llms())
+    for t in TEMPLATES:
+        write(f'templates/{t["id"]}.html', detail(t))
+        write(f'templates/{t["id"]}.md', build_md(t))
+        write(f'templates/{t["id"]}.preview.html', standalone(t, preview=True))
+    print(f'built {len(TEMPLATES)} templates, {len(TOK)} tokens ({SITE_NAME} v{ds["meta"]["version"]})')
+
+if __name__ == '__main__':
+    main()

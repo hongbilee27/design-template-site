@@ -1,0 +1,122 @@
+/* 자동 생성 — build.py 가 ds.json (Industrial DS v0.1.0) 에서 만듭니다. 직접 수정하지 마세요. */
+:root{
+  --ds-space-text-gap:6px;
+  --ds-space-component-gap-xs:8px;
+  --ds-space-component-gap-sm:12px;
+  --ds-space-component-gap-md:16px;
+  --ds-space-stack-group-gap:24px;
+  --ds-space-card-padding:24px;
+  --ds-space-section-gap:40px;
+  --ds-font-sans:Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif;
+  --ds-font-mono:ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --ds-font-size-xs:12px;
+  --ds-font-size-sm:14px;
+  --ds-font-size-base:16px;
+  --ds-font-size-lg:19px;
+  --ds-font-size-xl:23px;
+  --ds-font-size-2xl:28px;
+  --ds-line-body:1.5;
+  --ds-line-heading:1.25;
+  --ds-font-weight-regular:400;
+  --ds-font-weight-medium:500;
+  --ds-font-weight-bold:700;
+  --ds-radius-sm:2px;
+  --ds-radius-md:4px;
+  --ds-radius-lg:8px;
+  --ds-control-sm:32px;
+  --ds-control-md:40px;
+  --ds-control-lg:48px;
+  --ds-control-touch:48px;
+  --ds-shadow-sm:0 1px 2px rgba(0,0,0,0.1);
+  --ds-shadow-md:0 4px 8px rgba(0,0,0,0.12);
+  --ds-shadow-lg:0 12px 24px rgba(0,0,0,0.16);
+}
+:root,[data-theme="light"]{
+  color-scheme:light;
+  --ds-color-bg-canvas:#f7f7f8;
+  --ds-color-bg-surface:#ffffff;
+  --ds-color-bg-surface-raised:#ffffff;
+  --ds-color-bg-subtle:#dbdde1;
+  --ds-color-text-primary:#181b20;
+  --ds-color-text-secondary:#515e70;
+  --ds-color-text-disabled:#818ea1;
+  --ds-color-text-inverse:#ffffff;
+  --ds-color-text-link:#123a92;
+  --ds-color-border-default:#bec3cb;
+  --ds-color-border-strong:#64748b;
+  --ds-color-action-primary-bg:#154cc5;
+  --ds-color-action-primary-bg-hover:#123a92;
+  --ds-color-action-primary-text:#ffffff;
+  --ds-color-status-success-fg:#116731;
+  --ds-color-status-success-bg:#f5faf7;
+  --ds-color-status-success-solid:#16a34a;
+  --ds-color-status-warning-fg:#844a08;
+  --ds-color-status-warning-bg:#fbf8f4;
+  --ds-color-status-warning-solid:#d97706;
+  --ds-color-status-danger-fg:#841919;
+  --ds-color-status-danger-bg:#faf5f5;
+  --ds-color-status-danger-solid:#dc2626;
+  --ds-color-status-info-fg:#095c71;
+  --ds-color-status-info-bg:#f4f9fa;
+  --ds-color-status-info-solid:#0891b2;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --ds-color-bg-canvas:#181b20;
+    --ds-color-bg-surface:#2b323a;
+    --ds-color-bg-surface-raised:#3e4855;
+    --ds-color-bg-subtle:#3e4855;
+    --ds-color-text-primary:#f7f7f8;
+    --ds-color-text-secondary:#bec3cb;
+    --ds-color-text-disabled:#64748b;
+    --ds-color-text-inverse:#181b20;
+    --ds-color-text-link:#84a2e5;
+    --ds-color-border-default:#3e4855;
+    --ds-color-border-strong:#818ea1;
+    --ds-color-action-primary-bg:#5784e6;
+    --ds-color-action-primary-bg-hover:#84a2e5;
+    --ds-color-action-primary-text:#181b20;
+    --ds-color-status-success-fg:#5fd68b;
+    --ds-color-status-success-bg:#092f17;
+    --ds-color-status-success-solid:#28cf65;
+    --ds-color-status-warning-fg:#e8ab64;
+    --ds-color-status-warning-bg:#331e05;
+    --ds-color-status-warning-solid:#ed9229;
+    --ds-color-status-danger-fg:#dd8484;
+    --ds-color-status-danger-bg:#2e0a0a;
+    --ds-color-status-danger-solid:#da5757;
+    --ds-color-status-info-fg:#53c6e2;
+    --ds-color-status-info-bg:#052a33;
+    --ds-color-status-info-solid:#17bae1;
+  }
+}
+[data-theme="dark"]{
+  color-scheme:dark;
+  --ds-color-bg-canvas:#181b20;
+  --ds-color-bg-surface:#2b323a;
+  --ds-color-bg-surface-raised:#3e4855;
+  --ds-color-bg-subtle:#3e4855;
+  --ds-color-text-primary:#f7f7f8;
+  --ds-color-text-secondary:#bec3cb;
+  --ds-color-text-disabled:#64748b;
+  --ds-color-text-inverse:#181b20;
+  --ds-color-text-link:#84a2e5;
+  --ds-color-border-default:#3e4855;
+  --ds-color-border-strong:#818ea1;
+  --ds-color-action-primary-bg:#5784e6;
+  --ds-color-action-primary-bg-hover:#84a2e5;
+  --ds-color-action-primary-text:#181b20;
+  --ds-color-status-success-fg:#5fd68b;
+  --ds-color-status-success-bg:#092f17;
+  --ds-color-status-success-solid:#28cf65;
+  --ds-color-status-warning-fg:#e8ab64;
+  --ds-color-status-warning-bg:#331e05;
+  --ds-color-status-warning-solid:#ed9229;
+  --ds-color-status-danger-fg:#dd8484;
+  --ds-color-status-danger-bg:#2e0a0a;
+  --ds-color-status-danger-solid:#da5757;
+  --ds-color-status-info-fg:#53c6e2;
+  --ds-color-status-info-bg:#052a33;
+  --ds-color-status-info-solid:#17bae1;
+}

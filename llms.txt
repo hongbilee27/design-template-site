@@ -1,0 +1,14 @@
+# Industrial DS Templates
+
+> 화면 유형별 규칙·토큰·참고 코드. AI 는 각 `.md` 를 읽으면 된다.
+
+## 템플릿
+
+- [Form](templates/form.md): 단일 컬럼 가입·신청 폼. 필드·약관·CTA의 수직 흐름
+- [Form Grid](templates/form-grid.md): 라벨·입력·도움말이 흐르는 입력 폼 화면. 좌측 폼 카드 + 우측 요약·결제 카드
+- [List](templates/list.md): 필터·정렬 + 카드 그리드의 콘텐츠 탐색 화면
+
+## 기타
+
+- [SKILL.md](SKILL.md): Claude Code 스킬
+- [tokens.css](tokens.css): 전체 토큰
