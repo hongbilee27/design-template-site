@@ -5,17 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>List — Industrial DS</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-gov-dynamic-subset.min.css">
 <script>(function(){var m=location.search.match(/theme=(light|dark)/);if(m)document.documentElement.setAttribute("data-theme",m[1]);})();</script>
 <style>
 /* 1. 토큰 — ds.json 에서 가져온 값 */
 :root{
-  --ds-control-md:40px;
   --ds-control-sm:32px;
   --ds-font-sans:Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif;
   --ds-font-size-base:16px;
   --ds-font-size-sm:14px;
   --ds-font-size-xl:23px;
-  --ds-font-size-xs:12px;
   --ds-font-weight-bold:700;
   --ds-font-weight-medium:500;
   --ds-line-body:1.5;
@@ -28,17 +27,40 @@
   --ds-space-component-gap-xs:8px;
   --ds-space-section-gap:40px;
   --ds-space-stack-group-gap:24px;
+  --krds-border-width-regular:1px;
+  --krds-button-min-width-lg:90px;
+  --krds-button-min-width-md:78px;
+  --krds-focus-ring-offset:2px;
+  --krds-font-family:'Pretendard GOV', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif;
+  --krds-font-size-label-lg:19px;
+  --krds-font-size-label-md:17px;
+  --krds-font-size-label-xs:13px;
+  --krds-font-weight-regular:400;
+  --krds-gap-2:4px;
+  --krds-icon-size-md:20px;
+  --krds-line-height-body:1.5;
+  --krds-padding-6:16px;
+  --krds-padding-7:20px;
+  --krds-radius-medium2:6px;
+  --krds-radius-medium3:8px;
+  --krds-size-height-7:48px;
+  --krds-size-height-8:56px;
   --ds-color-action-primary-bg:#154cc5;
   --ds-color-action-primary-text:#ffffff;
   --ds-color-bg-canvas:#f7f7f8;
   --ds-color-bg-subtle:#dbdde1;
   --ds-color-bg-surface:#ffffff;
   --ds-color-border-default:#bec3cb;
-  --ds-color-border-strong:#64748b;
-  --ds-color-status-danger-fg:#841919;
-  --ds-color-text-disabled:#818ea1;
   --ds-color-text-primary:#181b20;
   --ds-color-text-secondary:#515e70;
+  --krds-button-disabled-fill:#cdd1d5;
+  --krds-button-tertiary-border:#58616a;
+  --krds-button-tertiary-fill:#ffffff00;
+  --krds-button-tertiary-fill-hover:#f4f5f6;
+  --krds-button-tertiary-fill-pressed:#e6e8ea;
+  --krds-text-basic:#1e2124;
+  --krds-text-disabled-on:#6d7882;
+  --krds-text-subtle:#464c53;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
@@ -49,11 +71,16 @@
     --ds-color-bg-subtle:#3e4855;
     --ds-color-bg-surface:#2b323a;
     --ds-color-border-default:#3e4855;
-    --ds-color-border-strong:#818ea1;
-    --ds-color-status-danger-fg:#dd8484;
-    --ds-color-text-disabled:#64748b;
     --ds-color-text-primary:#f7f7f8;
     --ds-color-text-secondary:#bec3cb;
+    --krds-button-disabled-fill:#3e4855;
+    --krds-button-tertiary-border:#818ea1;
+    --krds-button-tertiary-fill:#ffffff00;
+    --krds-button-tertiary-fill-hover:#3e4855;
+    --krds-button-tertiary-fill-pressed:#515e70;
+    --krds-text-basic:#f7f7f8;
+    --krds-text-disabled-on:#64748b;
+    --krds-text-subtle:#bec3cb;
     color-scheme:dark;
   }
 }
@@ -64,11 +91,16 @@
   --ds-color-bg-subtle:#3e4855;
   --ds-color-bg-surface:#2b323a;
   --ds-color-border-default:#3e4855;
-  --ds-color-border-strong:#818ea1;
-  --ds-color-status-danger-fg:#dd8484;
-  --ds-color-text-disabled:#64748b;
   --ds-color-text-primary:#f7f7f8;
   --ds-color-text-secondary:#bec3cb;
+  --krds-button-disabled-fill:#3e4855;
+  --krds-button-tertiary-border:#818ea1;
+  --krds-button-tertiary-fill:#ffffff00;
+  --krds-button-tertiary-fill-hover:#3e4855;
+  --krds-button-tertiary-fill-pressed:#515e70;
+  --krds-text-basic:#f7f7f8;
+  --krds-text-disabled-on:#64748b;
+  --krds-text-subtle:#bec3cb;
   color-scheme:dark;
 }
 
@@ -77,13 +109,15 @@
 .ds-root{font-family:var(--ds-font-sans);font-size:var(--ds-font-size-base);line-height:var(--ds-line-body);color:var(--ds-color-text-primary);background:var(--ds-color-bg-canvas);-webkit-font-smoothing:antialiased}
 .ds-root h1,.ds-root h2,.ds-root h3,.ds-root p{margin:0}
 .ds-card{background:var(--ds-color-bg-surface);border:1px solid var(--ds-color-border-default);border-radius:var(--ds-radius-lg);padding:var(--ds-space-card-padding)}
-.ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--ds-space-component-gap-xs);height:var(--ds-control-md);padding:0 var(--ds-space-component-gap-md);border:1px solid transparent;border-radius:var(--ds-radius-md);font:inherit;font-weight:var(--ds-font-weight-medium);cursor:pointer;text-decoration:none;transition:background-color .12s}
-.ds-btn--secondary{background:var(--ds-color-bg-surface);color:var(--ds-color-text-primary);border-color:var(--ds-color-border-strong)}
-.ds-btn--secondary:hover{background:var(--ds-color-bg-subtle)}
-.ds-btn:disabled{background:var(--ds-color-bg-subtle);color:var(--ds-color-text-disabled);border-color:transparent;cursor:not-allowed}
-.ds-btn:focus-visible,.ds-input:focus-visible,.ds-chip:focus-visible{outline:2px solid var(--ds-color-action-primary-bg);outline-offset:2px}
-.ds-help{font-size:var(--ds-font-size-xs);color:var(--ds-color-text-secondary)}
-.ds-field.is-error .ds-help{color:var(--ds-color-status-danger-fg)}
+.ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--krds-gap-2);height:var(--krds-size-height-8);min-width:var(--krds-button-min-width-lg);padding:0 var(--krds-padding-7);border:var(--krds-border-width-regular) solid transparent;border-radius:var(--krds-radius-medium3);font-family:var(--krds-font-family);font-size:var(--krds-font-size-label-lg);font-weight:var(--krds-font-weight-regular);line-height:var(--krds-line-height-body);cursor:pointer;text-decoration:none;white-space:nowrap}
+.ds-btn--md{height:var(--krds-size-height-7);min-width:var(--krds-button-min-width-md);padding:0 var(--krds-padding-6);border-radius:var(--krds-radius-medium2);font-size:var(--krds-font-size-label-md)}
+.ds-btn--tertiary{background:var(--krds-button-tertiary-fill);border-color:var(--krds-button-tertiary-border);color:var(--krds-text-basic)}
+.ds-btn--tertiary:hover{background:var(--krds-button-tertiary-fill-hover)}
+.ds-btn--tertiary:active{background:var(--krds-button-tertiary-fill-pressed)}
+.ds-btn:disabled{background:var(--krds-button-disabled-fill);border-color:transparent;color:var(--krds-text-disabled-on);cursor:not-allowed}
+.ds-btn:focus-visible,.ds-input:focus-visible,.ds-chip:focus-visible{outline:2px solid var(--ds-color-action-primary-bg);outline-offset:var(--krds-focus-ring-offset)}
+.ds-btn--md .ds-btn__icon{width:var(--krds-icon-size-md);height:var(--krds-icon-size-md)}
+.ds-help{font-size:var(--krds-font-size-label-xs);line-height:var(--krds-line-height-body);color:var(--krds-text-subtle)}
 .ds-chip{display:inline-flex;align-items:center;height:var(--ds-control-sm);padding:0 var(--ds-space-component-gap-sm);border:1px solid transparent;border-radius:999px;background:var(--ds-color-bg-subtle);color:var(--ds-color-text-secondary);font:inherit;font-size:var(--ds-font-size-sm);cursor:pointer}
 .ds-chip:hover{color:var(--ds-color-text-primary)}
 .ds-chip[aria-pressed="true"]{background:var(--ds-color-action-primary-bg);color:var(--ds-color-action-primary-text)}
@@ -121,7 +155,7 @@
     <a class="l-item ds-card" href="#" data-cat="d"><div class="l-thumb" aria-hidden="true"></div><p class="l-name">콘텐츠 제목 5</p><p class="ds-help">마케팅 · 6분</p></a>
     <a class="l-item ds-card" href="#" data-cat="b"><div class="l-thumb" aria-hidden="true"></div><p class="l-name">콘텐츠 제목 6</p><p class="ds-help">개발 · 7분</p></a>
   </div>
-  <div class="l-empty" id="l-empty" hidden><p>조건에 맞는 콘텐츠가 없어요.</p><button class="ds-btn ds-btn--secondary" id="l-reset" type="button">필터 초기화</button></div>
+  <div class="l-empty" id="l-empty" hidden><p>조건에 맞는 콘텐츠가 없어요.</p><button class="ds-btn ds-btn--tertiary ds-btn--md" id="l-reset" type="button">필터 초기화</button></div>
 </main>
 <script>
 (function(){

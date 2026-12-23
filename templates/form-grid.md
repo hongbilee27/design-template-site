@@ -11,6 +11,7 @@
 - "화면 구조" 표의 골격(카드 개수, 구분 방식, CTA 위치, 컬럼 수)은 요청이 따로 없으면 그대로 지킨다. 바꿔야 하면 먼저 사용자에게 묻는다.
 - 입력 필드는 항상 라벨 → 입력 → 도움말 순서의 한 묶음으로 만들고, 필수 표시와 오류 상태를 함께 둔다.
 - 버튼·입력창의 높이는 `--ds-control-*` 을 쓴다. 클릭 영역을 임의로 줄이지 않는다.
+- 버튼·입력창·칩·배지 같은 공통 컴포넌트는 사이트 루트의 `components.md` 에 있는 마크업과 클래스를 그대로 쓰고, 새로 만들지 않는다.
 - 라이트/다크 모두에서 보여야 한다. 색은 시맨틱 토큰만 쓰면 자동으로 따라온다.
 - 화면에 쓰는 문구는 요청한 화면에 맞게 바꾸되, 구조와 클래스 이름은 유지한다.
 
@@ -38,29 +39,15 @@
 | Token | Value | 사용처 |
 | --- | --- | --- |
 | `--ds-color-action-primary-bg` | #154cc5 / #5784e6 | Semantic/action.primary.bg — 주 버튼 배경 |
-| `--ds-color-action-primary-bg-hover` | #123a92 / #84a2e5 | Semantic/action.primary.bg-hover — 주 버튼 hover |
-| `--ds-color-action-primary-text` | #ffffff / #181b20 | Semantic/action.primary.text — 주 버튼 글자 |
 | `--ds-color-bg-canvas` | #f7f7f8 / #181b20 | Semantic/bg.canvas — 화면 배경 |
 | `--ds-color-bg-subtle` | #dbdde1 / #3e4855 | Semantic/bg.subtle — 약한 구분 면 |
 | `--ds-color-bg-surface` | #ffffff / #2b323a | Semantic/bg.surface — 카드·패널 |
 | `--ds-color-border-default` | #bec3cb / #3e4855 | Semantic/border.default — 기본 구분선 |
-| `--ds-color-border-strong` | #64748b / #818ea1 | Semantic/border.strong — 입력창 테두리 |
-| `--ds-color-status-danger-fg` | #841919 / #dd8484 | Semantic/status.danger.fg — 글자/아이콘 |
-| `--ds-color-status-danger-solid` | #dc2626 / #da5757 | Semantic/status.danger.solid — 점·게이지 |
-| `--ds-color-status-info-bg` | #f4f9fa / #052a33 | Semantic/status.info.bg — 배경 |
-| `--ds-color-text-disabled` | #818ea1 / #64748b | Semantic/text.disabled — 비활성 |
 | `--ds-color-text-primary` | #181b20 / #f7f7f8 | Semantic/text.primary — 본문 |
-| `--ds-color-text-secondary` | #515e70 / #bec3cb | Semantic/text.secondary — 보조 글자 |
-| `--ds-control-lg` | 48px | Control/lg — 컨트롤 높이 |
-| `--ds-control-md` | 40px | Control/md — 컨트롤 높이 |
-| `--ds-control-sm` | 32px | Control/sm — 컨트롤 높이 |
-| `--ds-font-sans` | Pretendard, … (ds.json type.sans) | Font/Family/Sans |
+| `--ds-font-sans` | Pretendard … | Font/Family/Sans |
 | `--ds-font-size-base` | 16px | Font/Size/base |
 | `--ds-font-size-lg` | 19px | Font/Size/lg |
-| `--ds-font-size-sm` | 14px | Font/Size/sm |
-| `--ds-font-size-xs` | 12px | Font/Size/xs |
 | `--ds-font-weight-bold` | 700 | Font/Weight/bold |
-| `--ds-font-weight-medium` | 500 | Font/Weight/medium |
 | `--ds-line-body` | 1.5 | Font/Line height/Body |
 | `--ds-line-heading` | 1.25 | Font/Line height/Heading |
 | `--ds-radius-lg` | 8px | Radius/lg |
@@ -72,6 +59,82 @@
 | `--ds-space-section-gap` | 40px | Layout/Gap/Section Gap — 페이지 단위 구역 사이 |
 | `--ds-space-stack-group-gap` | 24px | Layout/Gap/Stack Group Gap — 그룹(카드·섹션) 사이 |
 | `--ds-space-text-gap` | 6px | Layout/Gap/Text Gap — 라벨·입력·도움말 사이 |
+| `--krds-border-disabled` | #b1b8be / #3e4855 | 체크박스 비활성 테두리 |
+| `--krds-border-gray-dark` | #58616a / #818ea1 | 체크박스 기본 테두리 |
+| `--krds-border-width-medium` | 2px | 테두리 2 (포커스·오류) |
+| `--krds-border-width-regular` | 1px | 테두리 1 |
+| `--krds-button-disabled-fill` | #cdd1d5 / #3e4855 | 채워진 버튼 비활성 배경 |
+| `--krds-button-min-width-lg` | 90px | 버튼 최소 폭 Large |
+| `--krds-button-min-width-xs` | 60px | 버튼 최소 폭 XSmall |
+| `--krds-button-primary-fill` | #256ef4 / #5784e6 | Primary 버튼 배경 |
+| `--krds-button-primary-fill-hover` | #0b50d0 / #84a2e5 | Primary 버튼 호버 |
+| `--krds-button-primary-fill-pressed` | #083891 / #aec0e8 | Primary 버튼 눌림 |
+| `--krds-button-tertiary-border` | #58616a / #818ea1 | Tertiary 버튼 테두리 |
+| `--krds-button-tertiary-fill` | #ffffff00 | Tertiary 버튼 배경 (투명) |
+| `--krds-button-tertiary-fill-hover` | #f4f5f6 / #3e4855 | Tertiary 버튼 호버 |
+| `--krds-button-tertiary-fill-pressed` | #e6e8ea / #515e70 | Tertiary 버튼 눌림 |
+| `--krds-check-size-lg` | 16px | 체크 표시 크기 Large |
+| `--krds-check-size-md` | 12px | 체크 표시 크기 Medium |
+| `--krds-choice-item-offset` | 3px | 체크박스·라디오 위아래 여백 |
+| `--krds-dash-height-lg` | 2px | 중간 상태 막대 높이 Large |
+| `--krds-dash-height-md` | 1.6px | 중간 상태 막대 높이 Medium |
+| `--krds-dash-width-lg` | 14px | 중간 상태 막대 폭 Large |
+| `--krds-dash-width-md` | 11.6px | 중간 상태 막대 폭 Medium |
+| `--krds-element-disabled-dark` | #8a949e / #64748b | 비활성 표시(점·체크·테두리) |
+| `--krds-element-disabled-light` | #cdd1d5 / #3e4855 | 비활성 배경 |
+| `--krds-element-gray-dark` | #58616a / #818ea1 | 라디오 기본 테두리 |
+| `--krds-element-inverse` | #ffffff / #2b323a | 체크박스·라디오 기본 배경 |
+| `--krds-element-primary` | #256ef4 / #5784e6 | 선택된 체크박스·라디오 |
+| `--krds-focus-ring-offset` | 2px | 포커스 링 간격 (KRDS 파일에 정의 없음, 접근성용 임시값) |
+| `--krds-font-family` | Pretendard … | 글꼴 (Pretendard GOV) |
+| `--krds-font-size-label-lg` | 19px | 라벨 Large |
+| `--krds-font-size-label-md` | 17px | 라벨 Medium |
+| `--krds-font-size-label-sm` | 15px | 라벨 Small |
+| `--krds-font-size-label-xs` | 13px | 힌트·메시지 |
+| `--krds-font-weight-regular` | 400 | 글자 굵기 |
+| `--krds-gap-1` | 2px | 간격 2 |
+| `--krds-gap-2` | 4px | 간격 4 |
+| `--krds-gap-3` | 8px | 간격 8 (필드 안 라벨·박스·메시지) |
+| `--krds-gap-7` | 24px | 간격 24 (Large 목록) |
+| `--krds-icon-arrow-down` | SVG 아이콘 | 아이콘 assets/icons/arrow-down.svg |
+| `--krds-icon-check-lg` | SVG 아이콘 | 아이콘 assets/icons/check-lg.svg |
+| `--krds-icon-check-md` | SVG 아이콘 | 아이콘 assets/icons/check-md.svg |
+| `--krds-icon-gray` | #33363d / #bec3cb | 아이콘 (셀렉트 화살표, Tertiary·Text 버튼 아이콘) |
+| `--krds-icon-size-lg` | 24px | 아이콘 크기 Large (버튼 XL·L, 셀렉트 L) |
+| `--krds-icon-size-sm` | 16px | 아이콘 크기 Small (버튼 S·XS, 셀렉트 S) |
+| `--krds-input-border` | #58616a / #818ea1 | 입력·셀렉트 박스 테두리 |
+| `--krds-input-border-active` | #256ef4 / #5784e6 | 포커스 테두리 |
+| `--krds-input-border-disabled` | #b1b8be / #3e4855 | 비활성 테두리 |
+| `--krds-input-border-error` | #de3412 / #da5757 | 오류 테두리 |
+| `--krds-input-surface` | #ffffff / #2b323a | 입력·셀렉트 박스 배경 |
+| `--krds-input-surface-disabled` | #cdd1d5 / #3e4855 | 비활성 배경 |
+| `--krds-line-height-body` | 1.5 | 줄 높이 |
+| `--krds-padding-1` | 2px | 안쪽 여백 2 |
+| `--krds-padding-4` | 10px | 안쪽 여백 10 |
+| `--krds-padding-5` | 12px | 안쪽 여백 12 |
+| `--krds-padding-6` | 16px | 안쪽 여백 16 |
+| `--krds-padding-7` | 20px | 안쪽 여백 20 |
+| `--krds-radio-dot-lg` | 12px | 라디오 선택 점 Large |
+| `--krds-radio-dot-md` | 10px | 라디오 선택 점 Medium |
+| `--krds-radio-ring-lg` | 1.6px | 선택된 라디오 테두리 Large |
+| `--krds-radio-ring-md` | 1.4px | 선택된 라디오 테두리 Medium |
+| `--krds-radius-max` | 1000px | 완전한 원 |
+| `--krds-radius-medium3` | 8px | 모서리 8 |
+| `--krds-radius-small1` | 4px | 모서리 4 |
+| `--krds-radius-small2` | 4px | 모서리 4 |
+| `--krds-radius-small3` | 4px | 모서리 4 |
+| `--krds-size-height-3` | 20px | 높이 20 |
+| `--krds-size-height-4` | 24px | 높이 24 |
+| `--krds-size-height-5` | 32px | 높이 32 |
+| `--krds-size-height-8` | 56px | 높이 56 |
+| `--krds-surface-white-subtler` | #ffffff / #3e4855 | 옵션 목록 배경 |
+| `--krds-text-basic` | #1e2124 / #f7f7f8 | 기본 글자 |
+| `--krds-text-bolder` | #131416 / #f7f7f8 | 라디오·체크박스 라벨 |
+| `--krds-text-danger` | #bd2c0f / #dd8484 | 오류 메시지 글자 |
+| `--krds-text-disabled` | #8a949e / #64748b | 비활성 글자, 플레이스홀더 |
+| `--krds-text-disabled-on` | #6d7882 / #64748b | 비활성 면 위의 글자 |
+| `--krds-text-inverse-static` | #ffffff / #181b20 | 채워진 버튼 위 글자, 체크 표시. KRDS 에서는 모드와 무관한 흰색. 다크에서는 밝아진 면 위의 대비를 위해 어두운 글자로 파생 |
+| `--krds-text-subtle` | #464c53 / #bec3cb | 보조 글자, 힌트 |
 
 ## 상태
 
@@ -113,16 +176,10 @@ CTA 버튼: 요약 카드 맨 아래, 폭 100%, 높이 48px. 페이지 제목은
 <style>
 /* 1. 토큰 — ds.json 에서 가져온 값 */
 :root{
-  --ds-control-lg:48px;
-  --ds-control-md:40px;
-  --ds-control-sm:32px;
   --ds-font-sans:Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif;
   --ds-font-size-base:16px;
   --ds-font-size-lg:19px;
-  --ds-font-size-sm:14px;
-  --ds-font-size-xs:12px;
   --ds-font-weight-bold:700;
-  --ds-font-weight-medium:500;
   --ds-line-body:1.5;
   --ds-line-heading:1.25;
   --ds-radius-lg:8px;
@@ -134,56 +191,168 @@ CTA 버튼: 요약 카드 맨 아래, 폭 100%, 높이 48px. 페이지 제목은
   --ds-space-section-gap:40px;
   --ds-space-stack-group-gap:24px;
   --ds-space-text-gap:6px;
+  --krds-border-width-medium:2px;
+  --krds-border-width-regular:1px;
+  --krds-button-min-width-lg:90px;
+  --krds-button-min-width-xs:60px;
+  --krds-check-size-lg:16px;
+  --krds-check-size-md:12px;
+  --krds-choice-item-offset:3px;
+  --krds-dash-height-lg:2px;
+  --krds-dash-height-md:1.6px;
+  --krds-dash-width-lg:14px;
+  --krds-dash-width-md:11.6px;
+  --krds-focus-ring-offset:2px;
+  --krds-font-family:'Pretendard GOV', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif;
+  --krds-font-size-label-lg:19px;
+  --krds-font-size-label-md:17px;
+  --krds-font-size-label-sm:15px;
+  --krds-font-size-label-xs:13px;
+  --krds-font-weight-regular:400;
+  --krds-gap-1:2px;
+  --krds-gap-2:4px;
+  --krds-gap-3:8px;
+  --krds-gap-7:24px;
+  --krds-icon-arrow-down:url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9Imljb24vYXJyb3ctZG93biI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik0xOS43MzQ0IDguNDA1MDVDMjAuMDYyOCA4LjcwMDYgMjAuMDg5NCA5LjIwNjQzIDE5Ljc5MzkgOS41MzQ4NUwxMi41OTQ3IDE3LjUzNDlDMTIuNDQzIDE3LjcwMzQgMTIuMjI2OCAxNy43OTk3IDEyIDE3Ljc5OTdDMTEuNzczMiAxNy43OTk3IDExLjU1NzEgMTcuNzAzNSAxMS40MDU0IDE3LjUzNDlMNC4yMDUzNyA5LjUzNDg5QzMuOTA5OCA5LjIwNjQ4IDMuOTM2NDMgOC43MDA2NSA0LjI2NDg0IDguNDA1MDhDNC41OTMyNCA4LjEwOTUxIDUuMDk5MDggOC4xMzYxMyA1LjM5NDY0IDguNDY0NTRMMTIgMTUuODAzOEwxOC42MDQ2IDguNDY0NTdDMTguOTAwMSA4LjEzNjE1IDE5LjQwNTkgOC4xMDk1IDE5LjczNDQgOC40MDUwNVoiIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBmaWxsPSIjMzMzNjNEIi8+CjwvZz4KPC9zdmc+Cg==");
+  --krds-icon-check-lg:url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHZpZXdCb3g9IjAgMCAxNiAxNiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9ImVsZW1lbnQiPgo8ZyBpZD0iUmVjdGFuZ2xlIDk4Ij4KPC9nPgo8cGF0aCBpZD0iVmVjdG9yIDEiIGQ9Ik0yLjY2NzcxIDcuOTk5ODdMNy41MDk4MSAxMi42NjY1TDE0LjAwMSAyLjY2NjU0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IndoaXRlIi8+CjwvZz4KPC9zdmc+Cg==");
+  --krds-icon-check-md:url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHZpZXdCb3g9IjAgMCAxMiAxMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9ImVsZW1lbnQiPgo8ZyBpZD0iUmVjdGFuZ2xlIDk4Ij4KPC9nPgo8cGF0aCBpZD0iVmVjdG9yIDEiIGQ9Ik0yIDZMNS42MzE1OCA5LjVMMTAuNSAyIiBzdHJva2Utd2lkdGg9IjEuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IndoaXRlIi8+CjwvZz4KPC9zdmc+Cg==");
+  --krds-icon-size-lg:24px;
+  --krds-icon-size-sm:16px;
+  --krds-line-height-body:1.5;
+  --krds-padding-1:2px;
+  --krds-padding-4:10px;
+  --krds-padding-5:12px;
+  --krds-padding-6:16px;
+  --krds-padding-7:20px;
+  --krds-radio-dot-lg:12px;
+  --krds-radio-dot-md:10px;
+  --krds-radio-ring-lg:1.6px;
+  --krds-radio-ring-md:1.4px;
+  --krds-radius-max:1000px;
+  --krds-radius-medium3:8px;
+  --krds-radius-small1:4px;
+  --krds-radius-small2:4px;
+  --krds-radius-small3:4px;
+  --krds-size-height-3:20px;
+  --krds-size-height-4:24px;
+  --krds-size-height-5:32px;
+  --krds-size-height-8:56px;
   --ds-color-action-primary-bg:#154cc5;
-  --ds-color-action-primary-bg-hover:#123a92;
-  --ds-color-action-primary-text:#ffffff;
   --ds-color-bg-canvas:#f7f7f8;
   --ds-color-bg-subtle:#dbdde1;
   --ds-color-bg-surface:#ffffff;
   --ds-color-border-default:#bec3cb;
-  --ds-color-border-strong:#64748b;
-  --ds-color-status-danger-fg:#841919;
-  --ds-color-status-danger-solid:#dc2626;
-  --ds-color-status-info-bg:#f4f9fa;
-  --ds-color-text-disabled:#818ea1;
   --ds-color-text-primary:#181b20;
-  --ds-color-text-secondary:#515e70;
+  --krds-border-disabled:#b1b8be;
+  --krds-border-gray-dark:#58616a;
+  --krds-button-disabled-fill:#cdd1d5;
+  --krds-button-primary-fill:#256ef4;
+  --krds-button-primary-fill-hover:#0b50d0;
+  --krds-button-primary-fill-pressed:#083891;
+  --krds-button-tertiary-border:#58616a;
+  --krds-button-tertiary-fill:#ffffff00;
+  --krds-button-tertiary-fill-hover:#f4f5f6;
+  --krds-button-tertiary-fill-pressed:#e6e8ea;
+  --krds-element-disabled-dark:#8a949e;
+  --krds-element-disabled-light:#cdd1d5;
+  --krds-element-gray-dark:#58616a;
+  --krds-element-inverse:#ffffff;
+  --krds-element-primary:#256ef4;
+  --krds-icon-gray:#33363d;
+  --krds-input-border:#58616a;
+  --krds-input-border-active:#256ef4;
+  --krds-input-border-disabled:#b1b8be;
+  --krds-input-border-error:#de3412;
+  --krds-input-surface:#ffffff;
+  --krds-input-surface-disabled:#cdd1d5;
+  --krds-surface-white-subtler:#ffffff;
+  --krds-text-basic:#1e2124;
+  --krds-text-bolder:#131416;
+  --krds-text-danger:#bd2c0f;
+  --krds-text-disabled:#8a949e;
+  --krds-text-disabled-on:#6d7882;
+  --krds-text-inverse-static:#ffffff;
+  --krds-text-subtle:#464c53;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     --ds-color-action-primary-bg:#5784e6;
-    --ds-color-action-primary-bg-hover:#84a2e5;
-    --ds-color-action-primary-text:#181b20;
     --ds-color-bg-canvas:#181b20;
     --ds-color-bg-subtle:#3e4855;
     --ds-color-bg-surface:#2b323a;
     --ds-color-border-default:#3e4855;
-    --ds-color-border-strong:#818ea1;
-    --ds-color-status-danger-fg:#dd8484;
-    --ds-color-status-danger-solid:#da5757;
-    --ds-color-status-info-bg:#052a33;
-    --ds-color-text-disabled:#64748b;
     --ds-color-text-primary:#f7f7f8;
-    --ds-color-text-secondary:#bec3cb;
+    --krds-border-disabled:#3e4855;
+    --krds-border-gray-dark:#818ea1;
+    --krds-button-disabled-fill:#3e4855;
+    --krds-button-primary-fill:#5784e6;
+    --krds-button-primary-fill-hover:#84a2e5;
+    --krds-button-primary-fill-pressed:#aec0e8;
+    --krds-button-tertiary-border:#818ea1;
+    --krds-button-tertiary-fill:#ffffff00;
+    --krds-button-tertiary-fill-hover:#3e4855;
+    --krds-button-tertiary-fill-pressed:#515e70;
+    --krds-element-disabled-dark:#64748b;
+    --krds-element-disabled-light:#3e4855;
+    --krds-element-gray-dark:#818ea1;
+    --krds-element-inverse:#2b323a;
+    --krds-element-primary:#5784e6;
+    --krds-icon-gray:#bec3cb;
+    --krds-input-border:#818ea1;
+    --krds-input-border-active:#5784e6;
+    --krds-input-border-disabled:#3e4855;
+    --krds-input-border-error:#da5757;
+    --krds-input-surface:#2b323a;
+    --krds-input-surface-disabled:#3e4855;
+    --krds-surface-white-subtler:#3e4855;
+    --krds-text-basic:#f7f7f8;
+    --krds-text-bolder:#f7f7f8;
+    --krds-text-danger:#dd8484;
+    --krds-text-disabled:#64748b;
+    --krds-text-disabled-on:#64748b;
+    --krds-text-inverse-static:#181b20;
+    --krds-text-subtle:#bec3cb;
     color-scheme:dark;
   }
 }
 [data-theme="dark"]{
   --ds-color-action-primary-bg:#5784e6;
-  --ds-color-action-primary-bg-hover:#84a2e5;
-  --ds-color-action-primary-text:#181b20;
   --ds-color-bg-canvas:#181b20;
   --ds-color-bg-subtle:#3e4855;
   --ds-color-bg-surface:#2b323a;
   --ds-color-border-default:#3e4855;
-  --ds-color-border-strong:#818ea1;
-  --ds-color-status-danger-fg:#dd8484;
-  --ds-color-status-danger-solid:#da5757;
-  --ds-color-status-info-bg:#052a33;
-  --ds-color-text-disabled:#64748b;
   --ds-color-text-primary:#f7f7f8;
-  --ds-color-text-secondary:#bec3cb;
+  --krds-border-disabled:#3e4855;
+  --krds-border-gray-dark:#818ea1;
+  --krds-button-disabled-fill:#3e4855;
+  --krds-button-primary-fill:#5784e6;
+  --krds-button-primary-fill-hover:#84a2e5;
+  --krds-button-primary-fill-pressed:#aec0e8;
+  --krds-button-tertiary-border:#818ea1;
+  --krds-button-tertiary-fill:#ffffff00;
+  --krds-button-tertiary-fill-hover:#3e4855;
+  --krds-button-tertiary-fill-pressed:#515e70;
+  --krds-element-disabled-dark:#64748b;
+  --krds-element-disabled-light:#3e4855;
+  --krds-element-gray-dark:#818ea1;
+  --krds-element-inverse:#2b323a;
+  --krds-element-primary:#5784e6;
+  --krds-icon-gray:#bec3cb;
+  --krds-input-border:#818ea1;
+  --krds-input-border-active:#5784e6;
+  --krds-input-border-disabled:#3e4855;
+  --krds-input-border-error:#da5757;
+  --krds-input-surface:#2b323a;
+  --krds-input-surface-disabled:#3e4855;
+  --krds-surface-white-subtler:#3e4855;
+  --krds-text-basic:#f7f7f8;
+  --krds-text-bolder:#f7f7f8;
+  --krds-text-danger:#dd8484;
+  --krds-text-disabled:#64748b;
+  --krds-text-disabled-on:#64748b;
+  --krds-text-inverse-static:#181b20;
+  --krds-text-subtle:#bec3cb;
   color-scheme:dark;
 }
 
@@ -193,32 +362,66 @@ CTA 버튼: 요약 카드 맨 아래, 폭 100%, 높이 48px. 페이지 제목은
 .ds-root h1,.ds-root h2,.ds-root h3,.ds-root p{margin:0}
 .ds-card{background:var(--ds-color-bg-surface);border:1px solid var(--ds-color-border-default);border-radius:var(--ds-radius-lg);padding:var(--ds-space-card-padding)}
 .ds-divider{border:0;border-top:1px solid var(--ds-color-border-default);margin:0}
-.ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--ds-space-component-gap-xs);height:var(--ds-control-md);padding:0 var(--ds-space-component-gap-md);border:1px solid transparent;border-radius:var(--ds-radius-md);font:inherit;font-weight:var(--ds-font-weight-medium);cursor:pointer;text-decoration:none;transition:background-color .12s}
-.ds-btn--lg{height:var(--ds-control-lg)}
-.ds-btn--sm{height:var(--ds-control-sm);font-size:var(--ds-font-size-sm)}
+.ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--krds-gap-2);height:var(--krds-size-height-8);min-width:var(--krds-button-min-width-lg);padding:0 var(--krds-padding-7);border:var(--krds-border-width-regular) solid transparent;border-radius:var(--krds-radius-medium3);font-family:var(--krds-font-family);font-size:var(--krds-font-size-label-lg);font-weight:var(--krds-font-weight-regular);line-height:var(--krds-line-height-body);cursor:pointer;text-decoration:none;white-space:nowrap}
+.ds-btn--lg{height:var(--krds-size-height-8)}
+.ds-btn--xs{height:var(--krds-size-height-5);min-width:var(--krds-button-min-width-xs);padding:0 var(--krds-padding-4);gap:var(--krds-gap-1);border-radius:var(--krds-radius-small3);font-size:var(--krds-font-size-label-sm)}
 .ds-btn--block{display:flex;width:100%}
-.ds-btn--primary{background:var(--ds-color-action-primary-bg);color:var(--ds-color-action-primary-text)}
-.ds-btn--primary:hover{background:var(--ds-color-action-primary-bg-hover)}
-.ds-btn--secondary{background:var(--ds-color-bg-surface);color:var(--ds-color-text-primary);border-color:var(--ds-color-border-strong)}
-.ds-btn--secondary:hover{background:var(--ds-color-bg-subtle)}
-.ds-btn:disabled{background:var(--ds-color-bg-subtle);color:var(--ds-color-text-disabled);border-color:transparent;cursor:not-allowed}
-.ds-btn:focus-visible,.ds-input:focus-visible,.ds-chip:focus-visible{outline:2px solid var(--ds-color-action-primary-bg);outline-offset:2px}
-.ds-field{display:flex;flex-direction:column;gap:var(--ds-space-text-gap);min-width:0}
-.ds-label{font-size:var(--ds-font-size-sm);font-weight:var(--ds-font-weight-medium);color:var(--ds-color-text-primary)}
-.ds-label .req{color:var(--ds-color-status-danger-fg);margin-left:2px}
-.ds-input{width:100%;height:var(--ds-control-md);padding:0 var(--ds-space-component-gap-sm);border:1px solid var(--ds-color-border-strong);border-radius:var(--ds-radius-md);background:var(--ds-color-bg-surface);color:var(--ds-color-text-primary);font:inherit}
-textarea.ds-input{height:auto;min-height:96px;padding:var(--ds-space-component-gap-sm);resize:vertical}
-select.ds-input{appearance:none;padding-right:36px;background-image:linear-gradient(45deg,transparent 50%,var(--ds-color-text-secondary) 50%),linear-gradient(135deg,var(--ds-color-text-secondary) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
-.ds-input::placeholder{color:var(--ds-color-text-disabled)}
-.ds-input:focus{border-color:var(--ds-color-action-primary-bg);outline:none;box-shadow:0 0 0 3px var(--ds-color-status-info-bg)}
-.ds-input:disabled{background:var(--ds-color-bg-subtle);color:var(--ds-color-text-disabled);cursor:not-allowed}
-.ds-help{font-size:var(--ds-font-size-xs);color:var(--ds-color-text-secondary)}
-.ds-field.is-error .ds-input{border-color:var(--ds-color-status-danger-solid)}
-.ds-field.is-error .ds-help{color:var(--ds-color-status-danger-fg)}
-.ds-choice{display:flex;align-items:center;gap:var(--ds-space-component-gap-xs);min-height:var(--ds-control-sm);font-size:var(--ds-font-size-sm);color:var(--ds-color-text-primary);cursor:pointer}
-.ds-choice input{width:18px;height:18px;margin:0;accent-color:var(--ds-color-action-primary-bg)}
-.ds-choice .more{margin-left:auto;color:var(--ds-color-text-secondary)}
-.ds-choice-group{display:flex;flex-direction:column}
+.ds-btn--primary{background:var(--krds-button-primary-fill);color:var(--krds-text-inverse-static)}
+.ds-btn--primary:hover{background:var(--krds-button-primary-fill-hover)}
+.ds-btn--primary:active{background:var(--krds-button-primary-fill-pressed)}
+.ds-btn--tertiary{background:var(--krds-button-tertiary-fill);border-color:var(--krds-button-tertiary-border);color:var(--krds-text-basic)}
+.ds-btn--tertiary:hover{background:var(--krds-button-tertiary-fill-hover)}
+.ds-btn--tertiary:active{background:var(--krds-button-tertiary-fill-pressed)}
+.ds-btn:disabled{background:var(--krds-button-disabled-fill);border-color:transparent;color:var(--krds-text-disabled-on);cursor:not-allowed}
+.ds-btn:focus-visible,.ds-input:focus-visible,.ds-chip:focus-visible{outline:2px solid var(--ds-color-action-primary-bg);outline-offset:var(--krds-focus-ring-offset)}
+.ds-btn--sm .ds-btn__icon,.ds-btn--xs .ds-btn__icon{width:var(--krds-icon-size-sm);height:var(--krds-icon-size-sm)}
+.ds-field{display:flex;flex-direction:column;gap:var(--krds-gap-3);min-width:0;font-family:var(--krds-font-family)}
+.ds-label{font-size:var(--krds-font-size-label-sm);font-weight:var(--krds-font-weight-regular);line-height:var(--krds-line-height-body);color:var(--krds-text-basic)}
+.ds-label .req{color:var(--krds-text-danger);margin-left:2px}
+.ds-help{font-size:var(--krds-font-size-label-xs);line-height:var(--krds-line-height-body);color:var(--krds-text-subtle)}
+.ds-input{width:100%;height:var(--krds-size-height-8);padding:0 var(--krds-padding-6);border:var(--krds-border-width-regular) solid var(--krds-input-border);border-radius:var(--krds-radius-medium3);background-color:var(--krds-input-surface);color:var(--krds-text-basic);font-family:var(--krds-font-family);font-size:var(--krds-font-size-label-lg);line-height:var(--krds-line-height-body);font-weight:var(--krds-font-weight-regular)}
+textarea.ds-input{height:auto;min-height:112px;padding:var(--krds-padding-5) var(--krds-padding-6);resize:vertical}
+.ds-input::placeholder{color:var(--krds-text-disabled)}
+.ds-input:focus{padding:0 calc(var(--krds-padding-6) - 1px);border:var(--krds-border-width-medium) solid var(--krds-input-border-active);outline:none}
+textarea.ds-input:focus{padding:calc(var(--krds-padding-5) - 1px) calc(var(--krds-padding-6) - 1px)}
+.ds-input:disabled{background-color:var(--krds-input-surface-disabled);border-color:var(--krds-input-border-disabled);color:var(--krds-text-disabled-on);cursor:not-allowed}
+.ds-input:disabled::placeholder{color:var(--krds-text-disabled-on)}
+.ds-field.is-error .ds-input{padding:0 calc(var(--krds-padding-6) - 1px);border:var(--krds-border-width-medium) solid var(--krds-input-border-error)}
+.ds-select{position:relative;display:block}
+.ds-select>select.ds-input{appearance:none;-webkit-appearance:none;padding-right:calc(var(--krds-padding-6) + var(--krds-icon-size-lg) + var(--krds-gap-3));cursor:pointer;text-overflow:ellipsis}
+.ds-select>select.ds-input:focus{padding-right:calc(var(--krds-padding-6) + var(--krds-icon-size-lg) + var(--krds-gap-3) - 1px)}
+.ds-select>select.ds-input:disabled{cursor:not-allowed}
+.ds-select>select.ds-input:invalid{color:var(--krds-text-disabled)}
+.ds-select>select.ds-input option{color:var(--krds-text-basic);background:var(--krds-surface-white-subtler)}
+.ds-select::after{content:"";position:absolute;top:50%;right:var(--krds-padding-6);width:var(--krds-icon-size-lg);height:var(--krds-icon-size-lg);transform:translateY(-50%);pointer-events:none;background-color:var(--krds-icon-gray);-webkit-mask:var(--krds-icon-arrow-down) center/100% 100% no-repeat;mask:var(--krds-icon-arrow-down) center/100% 100% no-repeat}
+.ds-choice-group{display:flex;flex-direction:column;gap:var(--krds-gap-7)}
+.ds-choice{position:relative;display:flex;align-items:flex-start;gap:var(--krds-gap-3);font-family:var(--krds-font-family);cursor:pointer}
+.ds-choice>input{position:absolute;opacity:0;width:var(--krds-size-height-4);height:var(--krds-size-height-4);margin:0;cursor:inherit}
+.ds-choice__box{flex:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:var(--krds-size-height-4);height:var(--krds-size-height-4);margin:var(--krds-choice-item-offset) 0;padding:var(--krds-padding-1);border:var(--krds-border-width-regular) solid var(--krds-border-gray-dark);border-radius:var(--krds-radius-small2);background:var(--krds-element-inverse)}
+.ds-choice--radio .ds-choice__box{border-color:var(--krds-element-gray-dark);border-radius:var(--krds-radius-max)}
+.ds-choice__label{display:flex;flex-direction:column;gap:var(--krds-gap-2);min-width:0;line-height:var(--krds-line-height-body)}
+.ds-choice__text{font-size:var(--krds-font-size-label-lg);color:var(--krds-text-bolder)}
+.ds-choice--md .ds-choice__box{width:var(--krds-size-height-3);height:var(--krds-size-height-3);border-radius:var(--krds-radius-small1)}
+.ds-choice--radio.ds-choice--md .ds-choice__box{border-radius:var(--krds-radius-max)}
+.ds-choice--md .ds-choice__text{font-size:var(--krds-font-size-label-md)}
+.ds-choice>input:checked+.ds-choice__box,.ds-choice>input[type="checkbox"]:indeterminate+.ds-choice__box{background:var(--krds-element-primary);border-color:var(--krds-element-primary)}
+.ds-choice>input:checked+.ds-choice__box::after{content:"";width:var(--krds-check-size-lg);height:var(--krds-check-size-lg);background-color:var(--krds-text-inverse-static);-webkit-mask:var(--krds-icon-check-lg) center/100% 100% no-repeat;mask:var(--krds-icon-check-lg) center/100% 100% no-repeat}
+.ds-choice--md>input:checked+.ds-choice__box::after{width:var(--krds-check-size-md);height:var(--krds-check-size-md);-webkit-mask-image:var(--krds-icon-check-md);mask-image:var(--krds-icon-check-md)}
+.ds-choice>input[type="checkbox"]:indeterminate+.ds-choice__box::after{content:"";width:var(--krds-dash-width-lg);height:var(--krds-dash-height-lg);border-radius:var(--krds-dash-height-lg);background:var(--krds-text-inverse-static)}
+.ds-choice--md>input[type="checkbox"]:indeterminate+.ds-choice__box::after{width:var(--krds-dash-width-md);height:var(--krds-dash-height-md)}
+.ds-choice--radio>input:checked+.ds-choice__box{background:var(--krds-element-inverse);border-color:var(--krds-element-primary);border-width:var(--krds-radio-ring-lg)}
+.ds-choice--radio>input:checked+.ds-choice__box::after{content:"";width:var(--krds-radio-dot-lg);height:var(--krds-radio-dot-lg);border-radius:var(--krds-radius-max);background:var(--krds-element-primary);-webkit-mask:none;mask:none}
+.ds-choice--radio.ds-choice--md>input:checked+.ds-choice__box{border-width:var(--krds-radio-ring-md)}
+.ds-choice--radio.ds-choice--md>input:checked+.ds-choice__box::after{width:var(--krds-radio-dot-md);height:var(--krds-radio-dot-md)}
+.ds-choice:has(>input:disabled){cursor:not-allowed}
+.ds-choice>input:disabled+.ds-choice__box{background:var(--krds-element-disabled-light);border-color:var(--krds-border-disabled)}
+.ds-choice--radio>input:disabled+.ds-choice__box{border-color:var(--krds-element-disabled-dark)}
+.ds-choice>input:disabled:checked+.ds-choice__box::after{background-color:var(--krds-element-disabled-dark)}
+.ds-choice--radio>input:disabled:checked+.ds-choice__box::after{background:var(--krds-element-disabled-dark)}
+.ds-choice>input[type="checkbox"]:disabled:indeterminate+.ds-choice__box::after{background:var(--krds-element-disabled-dark)}
+.ds-choice:has(>input:disabled) .ds-choice__text,.ds-choice:has(>input:disabled) .ds-choice__hint{color:var(--krds-text-disabled)}
+.ds-choice>input:focus-visible+.ds-choice__box{outline:2px solid var(--ds-color-action-primary-bg);outline-offset:var(--krds-focus-ring-offset)}
+.ds-choice .more{margin-left:auto;color:var(--krds-text-subtle)}
 
 /* 3. Form Grid 템플릿 */
 .g-page{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:var(--ds-space-stack-group-gap);max-width:1040px;margin:0 auto;padding:var(--ds-space-section-gap) var(--ds-space-component-gap-md);align-items:start}
@@ -250,7 +453,7 @@ select.ds-input{appearance:none;padding-right:36px;background-image:linear-gradi
         <div class="ds-field"><label class="ds-label" for="g-email">이메일<span class="req" aria-hidden="true">*</span></label><input class="ds-input" id="g-email" type="email" placeholder="name@example.com"><p class="ds-help">영수증을 보내 드립니다.</p></div>
         <div class="ds-field"><label class="ds-label" for="g-phone">연락처<span class="req" aria-hidden="true">*</span></label><input class="ds-input" id="g-phone" type="tel" placeholder="010-0000-0000"><p class="ds-help">하이픈(-)을 포함해 입력해 주세요.</p></div>
         <div class="ds-field"><label class="ds-label" for="g-org">소속<span class="req" aria-hidden="true">*</span></label>
-          <select class="ds-input" id="g-org"><option value="">선택해 주세요.</option><option>개인</option><option>회사</option></select><p class="ds-help">선택 후 변경할 수 있습니다.</p></div>
+          <div class="ds-select"><select class="ds-input" id="g-org"><option value="">선택해 주세요.</option><option>개인</option><option>회사</option></select></div><p class="ds-help">선택 후 변경할 수 있습니다.</p></div>
       </div>
     </section>
     <section class="ds-card g-card">
@@ -259,10 +462,10 @@ select.ds-input{appearance:none;padding-right:36px;background-image:linear-gradi
         <div class="ds-field"><label class="ds-label" for="g-q1">기대하는 점<span class="req" aria-hidden="true">*</span></label><textarea class="ds-input" id="g-q1" placeholder="내용을 입력해 주세요."></textarea><p class="ds-help">자유롭게 적어 주세요.</p></div>
         <fieldset class="ds-field g-fieldset"><legend class="ds-label">참여 경로<span class="req" aria-hidden="true">*</span></legend>
           <div class="ds-choice-group">
-            <label class="ds-choice"><input type="radio" name="g-path"> 검색</label>
-            <label class="ds-choice"><input type="radio" name="g-path"> 지인 추천</label>
-            <label class="ds-choice"><input type="radio" name="g-path"> 소셜 미디어</label>
-            <label class="ds-choice"><input type="radio" name="g-path"> 기타</label>
+            <label class="ds-choice ds-choice--radio"><input type="radio" name="g-path"><span class="ds-choice__box"></span><span class="ds-choice__label"><span class="ds-choice__text">검색</span></span></label>
+            <label class="ds-choice ds-choice--radio"><input type="radio" name="g-path"><span class="ds-choice__box"></span><span class="ds-choice__label"><span class="ds-choice__text">지인 추천</span></span></label>
+            <label class="ds-choice ds-choice--radio"><input type="radio" name="g-path"><span class="ds-choice__box"></span><span class="ds-choice__label"><span class="ds-choice__text">소셜 미디어</span></span></label>
+            <label class="ds-choice ds-choice--radio"><input type="radio" name="g-path"><span class="ds-choice__box"></span><span class="ds-choice__label"><span class="ds-choice__text">기타</span></span></label>
           </div>
         </fieldset>
       </div>
@@ -273,14 +476,14 @@ select.ds-input{appearance:none;padding-right:36px;background-image:linear-gradi
     <hr class="ds-divider">
     <div class="g-options">
       <div class="g-row"><span class="ds-help">옵션</span><span></span></div>
-      <div class="g-row"><span>일반 참가권</span><span class="g-qty"><button class="ds-btn ds-btn--secondary ds-btn--sm" type="button" data-d="-1" aria-label="수량 감소">−</button><b id="g-n">1</b><button class="ds-btn ds-btn--secondary ds-btn--sm" type="button" data-d="1" aria-label="수량 증가">+</button></span></div>
+      <div class="g-row"><span>일반 참가권</span><span class="g-qty"><button class="ds-btn ds-btn--tertiary ds-btn--xs" type="button" data-d="-1" aria-label="수량 감소">−</button><b id="g-n">1</b><button class="ds-btn ds-btn--tertiary ds-btn--xs" type="button" data-d="1" aria-label="수량 증가">+</button></span></div>
     </div>
     <hr class="ds-divider">
     <div class="g-row g-total"><span>총 금액</span><span id="g-total">30,000원</span></div>
     <hr class="ds-divider">
     <div class="ds-choice-group">
-      <label class="ds-choice"><input type="checkbox"> 약관 전체 동의</label>
-      <label class="ds-choice"><input type="checkbox"> 이용약관 (필수)<span class="more" aria-hidden="true">›</span></label>
+      <label class="ds-choice"><input type="checkbox"><span class="ds-choice__box"></span><span class="ds-choice__label"><span class="ds-choice__text">약관 전체 동의</span></span></label>
+      <label class="ds-choice"><input type="checkbox"><span class="ds-choice__box"></span><span class="ds-choice__label"><span class="ds-choice__text">이용약관 (필수)</span></span><span class="more" aria-hidden="true">›</span></label>
     </div>
     <button class="ds-btn ds-btn--primary ds-btn--lg ds-btn--block g-cta" type="button">결제하기</button>
   </aside>

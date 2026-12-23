@@ -12,6 +12,7 @@ ds.json (Token Studio 에서 내보낸 파일) + templates_data.py 를 읽어서
 
 사용:  python3 build.py        (ds.json 을 바꾸면 다시 실행)
 """
+import base64
 import html
 import json
 import pathlib
@@ -21,10 +22,13 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 from templates_data import TEMPLATES, COMING_SOON, COMMON_RULES, SELF_CHECK, FIGMA_COMMON  # noqa: E402
+from components_data import COMPONENTS, COMPONENT_RULES  # noqa: E402
 
 ds = json.loads((ROOT / 'ds.json').read_text('utf-8'))
+KRDS = json.loads((ROOT / 'krds.json').read_text('utf-8'))
 SITE_NAME = ds['meta']['name']
 PRETENDARD = 'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css'
+PRETENDARD_GOV = 'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-gov-dynamic-subset.min.css'
 
 # ---------------------------------------------------------------- 토큰 계산
 def load_labels():
@@ -77,6 +81,37 @@ for k, v in ds['control'].items():
 for k, v in ds['shadow'].items():
     TOK[f'--ds-shadow-{k}'] = dict(light=f"0 {v['y']}px {v['blur']}px rgba(0,0,0,{v['a']})", dark=None, kind='shadow', desc=f'Shadow/{k}')
 
+# ---- KRDS 토큰 (krds.json) — 다크 값은 ds.json 에서 파생
+PRIM = ds['resolved']['primitives']
+
+def krds_dark(spec, light):
+    if not spec:
+        return light
+    if 'semantic' in spec:
+        return ds['resolved']['dark'][spec['semantic']]
+    fam, step = spec['primitive'].split('.')
+    return PRIM[fam][step]
+
+for _k, _t in KRDS['tokens'].items():
+    _dark = krds_dark(_t.get('dark'), _t['value']) if _t['kind'] == 'color' else None
+    TOK['--krds-' + _k] = dict(light=_t['value'], dark=_dark, kind='color' if _t['kind'] == 'color' else 'dimension',
+                               desc=_t['desc'], figma=_t.get('figma'), src='krds')
+
+for _p in sorted((ROOT / 'assets' / 'icons').glob('*.svg')):
+    _b64 = base64.b64encode(_p.read_bytes()).decode()
+    TOK['--krds-icon-' + _p.stem] = dict(light=f'url("data:image/svg+xml;base64,{_b64}")', dark=None, kind='icon',
+                                         desc=f'아이콘 assets/icons/{_p.name}', figma=None, src='krds')
+
+def fmt_val(name, tk):
+    """표에 보여 줄 값. 라이트/다크가 같으면 하나만."""
+    if tk['kind'] == 'icon':
+        return 'SVG 아이콘'
+    if name in ('--ds-font-sans', '--krds-font-family'):
+        return 'Pretendard …'
+    if tk['dark'] and tk['dark'] != tk['light']:
+        return f"{tk['light']} / {tk['dark']}"
+    return tk['light']
+
 def fill(s):
     """문장 안의 {{space-text-gap}} 같은 자리를 ds.json 의 현재 값(예: 6px)으로 바꿉니다."""
     def sub(m):
@@ -121,7 +156,7 @@ def used_kit_rules(markup):
     return rules
 
 def vars_in(css):
-    return sorted(set(re.findall(r'var\((--ds-[a-z0-9-]+)\)', css)))
+    return sorted(set(re.findall(r'var\((--(?:ds|krds)-[a-z0-9-]+)\)', css)))
 
 def template_assets(t):
     kit_rules = used_kit_rules(t['markup'])
@@ -150,7 +185,7 @@ def standalone(t, preview=False):
             '<meta name="viewport" content="width=device-width,initial-scale=1">',
             f'<title>{html.escape(t["name"])} — {html.escape(SITE_NAME)}</title>']
     if preview:
-        head += [f'<link rel="stylesheet" href="{PRETENDARD}">', THEME_SCRIPT]
+        head += [f'<link rel="stylesheet" href="{PRETENDARD}">', f'<link rel="stylesheet" href="{PRETENDARD_GOV}">', THEME_SCRIPT]
     head += ['<style>', '/* 1. 토큰 — ds.json 에서 가져온 값 */', root_block(used), '',
              '/* 2. 공통 컴포넌트 */'] + kit_rules + ['', f'/* 3. {t["name"]} 템플릿 */', t['css'].strip(), '</style>', '</head>',
             '<body class="ds-root">', t['markup'].strip()]
@@ -165,10 +200,7 @@ def token_rows(t):
     rows = []
     for n in used:
         tk = TOK[n]
-        val = f'{tk["light"]} / {tk["dark"]}' if tk['dark'] else tk['light']
-        if tk['kind'] == 'font' and n == '--ds-font-sans':
-            val = 'Pretendard, … (ds.json type.sans)'
-        rows.append((n, val, tk['desc']))
+        rows.append((n, fmt_val(n, tk), tk['desc']))
     return rows
 
 def esc(s):
@@ -184,8 +216,8 @@ def nav(depth, current):
         cur = ' aria-current="page"' if key == current else ''
         return f'<a class="link" href="{pre}{href}"{cur}>{label}</a>'
     return ('<header class="nav"><a class="brand" href="%sindex.html">%s Templates</a>' % (pre, esc(SITE_NAME)) +
-            a('index.html', '템플릿', 'gallery') + a('start.html', '시작하기', 'start') +
-            '<span class="spacer"></span><button class="ds-btn ds-btn--ghost ds-btn--sm" id="themeBtn" type="button">테마 전환</button></header>')
+            a('index.html', '템플릿', 'gallery') + a('components.html', '컴포넌트', 'components') + a('start.html', '시작하기', 'start') +
+            '<span class="spacer"></span><button class="ds-btn-text ds-btn-text--md" id="themeBtn" type="button">테마 전환</button></header>')
 
 def page(title, body, depth, desc='', extra_head='', body_attrs=''):
     pre = '../' if depth else ''
@@ -197,6 +229,7 @@ def page(title, body, depth, desc='', extra_head='', body_attrs=''):
 <title>{esc(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
 {extra_head}<link rel="stylesheet" href="{PRETENDARD}">
+<link rel="stylesheet" href="{PRETENDARD_GOV}">
 <link rel="stylesheet" href="{pre}tokens.css">
 <link rel="stylesheet" href="{pre}kit.css">
 <link rel="stylesheet" href="{pre}site.css">
@@ -251,8 +284,8 @@ python3 -m http.server 8787</code></pre>
   <section class="step">
     <h2><span class="num">2</span>스킬 설치 (한 번만)</h2>
     <p>공통 규칙(토큰만 쓰기, 자체 검수 등)이 담긴 <code>ds-template</code> 스킬을 Claude Code 에 설치합니다. 같은 명령을 다시 실행하면 최신본으로 갱신됩니다. 새 세션부터 적용됩니다.</p>
-    <div class="cmdbox"><pre class="cmd" id="installCmd"><code>…</code></pre><button class="ds-btn ds-btn--secondary ds-btn--sm" data-copy="install" type="button">명령 복사</button></div>
-    <p><a class="ds-btn ds-btn--ghost ds-btn--sm" href="SKILL.md" download>SKILL.md 내려받기</a></p>
+    <div class="cmdbox"><pre class="cmd" id="installCmd"><code>…</code></pre><button class="ds-btn ds-btn--tertiary ds-btn--xs" data-copy="install" type="button">명령 복사</button></div>
+    <p><a class="ds-btn-text ds-btn-text--md" href="SKILL.md" download>SKILL.md 내려받기</a></p>
   </section>
 
   <section class="step">
@@ -288,8 +321,8 @@ def detail(t):
   <div class="detail-bar">
     <nav class="crumbs" aria-label="경로"><a href="../index.html">Templates</a><span aria-hidden="true">/</span><span>{esc(t['name'])}</span></nav>
     <div class="detail-actions">
-      <a class="ds-btn ds-btn--secondary ds-btn--sm" href="{t['id']}.preview.html" target="_blank" rel="noopener">전체화면</a>
-      <button class="ds-btn ds-btn--primary ds-btn--sm" data-copy="url" type="button">URL 복사</button>
+      <a class="ds-btn ds-btn--tertiary ds-btn--xs" href="{t['id']}.preview.html" target="_blank" rel="noopener">전체화면</a>
+      <button class="ds-btn ds-btn--primary ds-btn--xs" data-copy="url" type="button">URL 복사</button>
     </div>
   </div>
 
@@ -299,8 +332,8 @@ def detail(t):
   <div class="promptbar">
     <div class="ds-field promptbar-field"><label class="ds-label" for="target">만들 화면</label><input class="ds-input" id="target" type="text" placeholder="예: 이벤트 결제 페이지" autocomplete="off"></div>
     <div class="promptbar-actions">
-      <button class="ds-btn ds-btn--secondary" data-copy="prompt-html" type="button">HTML 프로토타입 프롬프트 복사</button>
-      <button class="ds-btn ds-btn--secondary" data-copy="prompt-figma" type="button">Figma 프레임 프롬프트 복사</button>
+      <button class="ds-btn ds-btn--tertiary ds-btn--md" data-copy="prompt-html" type="button">HTML 프로토타입 프롬프트 복사</button>
+      <button class="ds-btn ds-btn--tertiary ds-btn--md" data-copy="prompt-figma" type="button">Figma 프레임 프롬프트 복사</button>
     </div>
   </div>
 
@@ -334,7 +367,7 @@ def detail(t):
         </div>
       </div>
       <div class="panel" data-panel="code" hidden>
-        <div class="codebar"><span class="ds-help">단독 실행되는 HTML 한 파일입니다. 토큰 값은 ds.json 에서 가져왔습니다.</span><button class="ds-btn ds-btn--secondary ds-btn--sm" data-copy="code" type="button">코드 복사</button></div>
+        <div class="codebar"><span class="ds-help">단독 실행되는 HTML 한 파일입니다. 토큰 값은 ds.json 에서 가져왔습니다.</span><button class="ds-btn ds-btn--tertiary ds-btn--xs" data-copy="code" type="button">코드 복사</button></div>
         <pre class="code"><code id="codeSrc">{html.escape(code)}</code></pre>
       </div>
     </section>
@@ -387,6 +420,127 @@ def build_md(t):
          '- Figma: `<이 문서의 URL> 이 템플릿으로 이벤트 결제 페이지를 Figma 프레임으로 만들어줘.`', '']
     return '\n'.join(L)
 
+# ---------------------------------------------------------------- 컴포넌트
+def comp_rules(c):
+    """kit.css 에서 이 컴포넌트의 클래스(와 --변형)를 쓰는 규칙만 골라 (전체 선택자, 내 선택자들, 본문) 로 돌려줍니다."""
+    out = []
+    for sel, body in KIT_RULES:
+        parts = [p.strip() for p in sel.split(',')]
+        mine = [p for p in parts
+                if any(cls == k or cls.startswith(k + '--')
+                       for cls in re.findall(r'\.([A-Za-z0-9_-]+)', p) for k in c['classes'])]
+        if mine:
+            out.append((sel, mine, body))
+    return out
+
+def comp_css(c):
+    blocks = []
+    for sel, mine, body in comp_rules(c):
+        decls = [d.strip() for d in body.split(';') if d.strip()]
+        blocks.append(sel + ' {\n  ' + ';\n  '.join(decls) + ';\n}')
+    return '\n'.join(blocks)
+
+def comp_token_rows(c):
+    """(적용 대상, 속성, 토큰, 값, 견본 색) — kit.css 에서 자동 추출."""
+    rows, seen = [], set()
+    for sel, mine, body in comp_rules(c):
+        target = ', '.join(mine)
+        for decl in body.split(';'):
+            if ':' not in decl:
+                continue
+            prop, val = decl.split(':', 1)
+            for tname in re.findall(r'var\((--(?:ds|krds)-[a-z0-9-]+)\)', val):
+                if tname not in TOK:
+                    raise SystemExit(f'[{c["id"]}] kit.css 의 알 수 없는 토큰: {tname}')
+                key = (target, prop.strip(), tname)
+                if key in seen:
+                    continue
+                seen.add(key)
+                tk = TOK[tname]
+                rows.append((target, prop.strip(), tname, fmt_val(tname, tk), tk['light'] if tk['kind'] == 'color' else None, tk.get('figma') or ''))
+    return rows
+
+def comp_tokens_used(c):
+    return sorted({r[2] for r in comp_token_rows(c)})
+
+def comp_snippet(c):
+    markup = '\n\n'.join(d.get('code', d['markup']) for d in c['demos'])
+    return markup, comp_css(c)
+
+def components_page():
+    toc = ''.join(f'<li><a href="#{c["id"]}">{esc(c["name"])}</a></li>' for c in COMPONENTS)
+    sections = []
+    for c in COMPONENTS:
+        demos = ''.join(
+            f'<div class="demo-row"><span class="demo-label">{esc(d["label"])}</span>'
+            f'<div class="demo-items{" demo-items--col" if d.get("layout") == "col" else ""}">{d["markup"]}</div></div>'
+            for d in c['demos'])
+        classes = ''.join(f'<code>.{k}</code>' for k in c['classes'])
+        trows = ''.join(
+            f'<tr><td><code>{esc(t)}</code></td><td><code>{esc(p)}</code></td><td><code>{esc(n)}</code></td>'
+            f'<td>{"<span class=sw style=background:" + sw + "></span>" if sw else ""}{esc(v)}</td>'
+            f'<td>{"<code>" + esc(fg) + "</code>" if fg else "<span class=muted>—</span>"}</td></tr>'
+            for t, p, n, v, sw, fg in comp_token_rows(c))
+        notes = ''.join(f'<li>{md_inline_html(n)}</li>' for n in c['notes'])
+        markup, css = comp_snippet(c)
+        sections.append(f'''<section class="comp" id="{c['id']}">
+  <div class="comp-head"><h2>{esc(c['name'])}</h2><p>{md_inline_html(c['desc'])}</p><div class="classes">{classes}</div>{krds_src_html(c)}</div>
+  <div class="demo">{demos}</div>
+  <h3>사용 규칙</h3>
+  <ul class="plain">{notes}</ul>
+  <h3>디자인 토큰</h3>
+  <div class="tablewrap"><table class="spec-table"><thead><tr><th>적용 대상</th><th>속성</th><th>토큰</th><th>값 (라이트 / 다크)</th><th>KRDS Figma 변수</th></tr></thead><tbody>{trows}</tbody></table></div>
+  <details class="codebox"><summary>코드 보기</summary>
+    <div class="codebar"><span class="ds-help">마크업과 CSS 입니다. 토큰 변수는 tokens.css 에 있습니다.</span><button class="ds-btn ds-btn--tertiary ds-btn--xs" data-copy="snippet" data-target="snip-{c['id']}" type="button">코드 복사</button></div>
+    <pre class="code snippet"><code id="snip-{c['id']}">{html.escape(markup + chr(10) + chr(10) + '/* CSS */' + chr(10) + css)}</code></pre>
+  </details>
+</section>''')
+    body = nav(0, 'components') + f'''
+<main class="wrap">
+  <h1 class="page-title">Components</h1>
+  <p class="lead">템플릿이 공통으로 쓰는 기본 컴포넌트 {len(COMPONENTS)}개입니다. 모양과 사용 규칙, <strong>토큰 값</strong>을 확인하세요. 같은 내용의 Markdown: <a href="components.md">components.md</a></p>
+  <div class="promptbar">
+    <p class="lead promptbar-text">AI에게 컴포넌트 규칙을 알려 주려면 <strong>AI용 문서 주소</strong>를 복사해 붙여넣으세요.</p>
+    <div class="promptbar-actions"><button class="ds-btn ds-btn--primary ds-btn--md" data-copy="mdurl" type="button">AI용 문서 주소 복사</button></div>
+  </div>
+  <div class="comp-layout">
+    <nav class="toc" aria-label="컴포넌트 목록"><ul>{toc}</ul></nav>
+    <div class="comp-list">
+{chr(10).join(sections)}
+    </div>
+  </div>
+  <p class="foot">토큰: {esc(SITE_NAME)} v{esc(ds['meta']['version'])}</p>
+</main>'''
+    return page(f'Components — {SITE_NAME}', body, 0, '기본 컴포넌트와 토큰 값')
+
+def krds_src_html(c):
+    nodes = c.get('krds')
+    if not nodes:
+        return ''
+    links = ' · '.join(f'<a href="https://www.figma.com/design/{KRDS["source"]["fileKey"]}/?node-id={n.replace(":", "-")}" target="_blank" rel="noopener">{esc(label)}</a>' for label, n in nodes)
+    return f'<p class="usedby">KRDS Figma 원본: {links}</p>'
+
+def md_inline_html(s):
+    # 먼저 한 번만 이스케이프하고, 백틱 부분은 이미 이스케이프된 글자를 그대로 <code> 로 감싼다.
+    return re.sub(r'`([^`]+)`', lambda m: f'<code>{m.group(1)}</code>', html.escape(s, quote=False))
+
+def components_md():
+    L = [f'# 컴포넌트 — {SITE_NAME}', '',
+         '> 템플릿이 공통으로 쓰는 기본 컴포넌트. 클래스 이름·마크업·토큰을 그대로 쓴다.', '',
+         f'토큰 변수는 사이트 루트의 `tokens.css` 에 있다 (`{SITE_NAME}` v{ds["meta"]["version"]}). 단독 HTML 이면 필요한 변수만 `:root` 에 옮겨 쓴다.', '',
+         '## 규칙 (반드시 지킬 것)', ''] + [f'- {r}' for r in COMPONENT_RULES] + ['', '## 목록', '']
+    L += [f'- [{c["name"]}](#{c["id"]}): {c["desc"]}' for c in COMPONENTS] + ['']
+    for c in COMPONENTS:
+        markup, css = comp_snippet(c)
+        L += [f'## {c["name"]}', '', c['desc'], '', '클래스: ' + ', '.join(f'`.{k}`' for k in c['classes']), '',
+              *(['KRDS Figma 원본: ' + ', '.join(f'[{label}](https://www.figma.com/design/{KRDS["source"]["fileKey"]}/?node-id={n.replace(":", "-")})' for label, n in c['krds']), ''] if c.get('krds') else []),
+              '### 사용 규칙', ''] + [f'- {n}' for n in c['notes']] + ['',
+              '### 마크업 예시', '', '```html', markup, '```', '',
+              '### 디자인 토큰', '', '| 적용 대상 | 속성 | 토큰 | 값 (라이트 / 다크) | KRDS Figma 변수 |', '| --- | --- | --- | --- | --- |']
+        L += [f'| `{md_cell(t)}` | `{p}` | `{n}` | {md_cell(v)} | {"`" + fg + "`" if fg else "—"} |' for t, p, n, v, _, fg in comp_token_rows(c)]
+        L += ['', '### CSS', '', '```css', css, '```', '']
+    return '\n'.join(L)
+
 # ---------------------------------------------------------------- SKILL.md / llms.txt
 def build_skill():
     lines = ['---', 'name: ds-template',
@@ -404,13 +558,17 @@ def build_skill():
              '## Figma 로 만들 때', ''] + [f'- {r}' for r in FIGMA_COMMON] + ['',
              '## 템플릿 목록', '', '주소의 기준(origin 과 경로)은 사용자가 준 URL 과 같다.', '']
     lines += [f'- `{t["id"]}` — {t["name"]}: {t["desc"]} (`templates/{t["id"]}.html`, `templates/{t["id"]}.md`)' for t in TEMPLATES]
+    lines += ['', '## 공통 컴포넌트', '',
+              '버튼, 입력창, 칩, 배지, 카드 등은 `components.md`(사이트 루트)에 마크업·클래스·토큰이 있다. 새로 만들지 말고 그대로 쓴다.',
+              '목록: ' + ', '.join(f'{c["name"]}' for c in COMPONENTS) + '.']
     lines += ['', f'토큰 출처: {SITE_NAME} v{ds["meta"]["version"]} (`tokens.css`).', '']
     return '\n'.join(lines)
 
 def build_llms():
     L = [f'# {SITE_NAME} Templates', '', f'> 화면 유형별 규칙·토큰·참고 코드. AI 는 각 `.md` 를 읽으면 된다.', '', '## 템플릿', '']
     L += [f'- [{t["name"]}](templates/{t["id"]}.md): {t["desc"]}' for t in TEMPLATES]
-    L += ['', '## 기타', '', '- [SKILL.md](SKILL.md): Claude Code 스킬', '- [tokens.css](tokens.css): 전체 토큰', '']
+    L += ['', '## 컴포넌트', '', f'- [Components](components.md): {", ".join(c["name"] for c in COMPONENTS)} — 마크업, 사용 규칙, 토큰 값',
+          '', '## 기타', '', '- [SKILL.md](SKILL.md): Claude Code 스킬', '- [tokens.css](tokens.css): 전체 토큰', '']
     return '\n'.join(L)
 
 # ---------------------------------------------------------------- 쓰기
@@ -423,6 +581,8 @@ def main():
     write('tokens.css', tokens_css())
     write('index.html', gallery())
     write('start.html', start_page())
+    write('components.html', components_page())
+    write('components.md', components_md())
     write('SKILL.md', build_skill())
     write('llms.txt', build_llms())
     for t in TEMPLATES:

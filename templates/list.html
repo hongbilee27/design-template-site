@@ -7,19 +7,20 @@
 <meta name="description" content="필터·정렬 + 카드 그리드의 콘텐츠 탐색 화면">
 <link rel="alternate" type="text/markdown" href="list.md">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-gov-dynamic-subset.min.css">
 <link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../kit.css">
 <link rel="stylesheet" href="../site.css">
 <script>try{var t=localStorage.getItem("ds-site-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 </head>
 <body class="ds-root site" data-page="detail" data-id="list">
-<header class="nav"><a class="brand" href="../index.html">Industrial DS Templates</a><a class="link" href="../index.html" aria-current="page">템플릿</a><a class="link" href="../start.html">시작하기</a><span class="spacer"></span><button class="ds-btn ds-btn--ghost ds-btn--sm" id="themeBtn" type="button">테마 전환</button></header>
+<header class="nav"><a class="brand" href="../index.html">Industrial DS Templates</a><a class="link" href="../index.html" aria-current="page">템플릿</a><a class="link" href="../components.html">컴포넌트</a><a class="link" href="../start.html">시작하기</a><span class="spacer"></span><button class="ds-btn-text ds-btn-text--md" id="themeBtn" type="button">테마 전환</button></header>
 <main class="wrap detail">
   <div class="detail-bar">
     <nav class="crumbs" aria-label="경로"><a href="../index.html">Templates</a><span aria-hidden="true">/</span><span>List</span></nav>
     <div class="detail-actions">
-      <a class="ds-btn ds-btn--secondary ds-btn--sm" href="list.preview.html" target="_blank" rel="noopener">전체화면</a>
-      <button class="ds-btn ds-btn--primary ds-btn--sm" data-copy="url" type="button">URL 복사</button>
+      <a class="ds-btn ds-btn--tertiary ds-btn--xs" href="list.preview.html" target="_blank" rel="noopener">전체화면</a>
+      <button class="ds-btn ds-btn--primary ds-btn--xs" data-copy="url" type="button">URL 복사</button>
     </div>
   </div>
 
@@ -29,8 +30,8 @@
   <div class="promptbar">
     <div class="ds-field promptbar-field"><label class="ds-label" for="target">만들 화면</label><input class="ds-input" id="target" type="text" placeholder="예: 이벤트 결제 페이지" autocomplete="off"></div>
     <div class="promptbar-actions">
-      <button class="ds-btn ds-btn--secondary" data-copy="prompt-html" type="button">HTML 프로토타입 프롬프트 복사</button>
-      <button class="ds-btn ds-btn--secondary" data-copy="prompt-figma" type="button">Figma 프레임 프롬프트 복사</button>
+      <button class="ds-btn ds-btn--tertiary ds-btn--md" data-copy="prompt-html" type="button">HTML 프로토타입 프롬프트 복사</button>
+      <button class="ds-btn ds-btn--tertiary ds-btn--md" data-copy="prompt-figma" type="button">Figma 프레임 프롬프트 복사</button>
     </div>
   </div>
 
@@ -58,13 +59,13 @@
           <h3>Figma 프레임</h3>
           <pre class="prompt" id="viewFigma"></pre>
           <h2>AI가 지킬 규칙</h2>
-          <ul class="plain"><li>색·간격·반경·글자 크기는 `var(--ds-…)` 토큰으로만 쓴다. hex 색상값과 px 직접값을 새로 만들지 않는다.</li><li>"사용된 토큰" 표에 없는 토큰이 필요하면 임의로 만들지 말고, 같은 역할의 토큰을 찾아 쓰고 사용자에게 알린다.</li><li>"화면 구조" 표의 골격(카드 개수, 구분 방식, CTA 위치, 컬럼 수)은 요청이 따로 없으면 그대로 지킨다. 바꿔야 하면 먼저 사용자에게 묻는다.</li><li>입력 필드는 항상 라벨 → 입력 → 도움말 순서의 한 묶음으로 만들고, 필수 표시와 오류 상태를 함께 둔다.</li><li>버튼·입력창의 높이는 `--ds-control-*` 을 쓴다. 클릭 영역을 임의로 줄이지 않는다.</li><li>라이트/다크 모두에서 보여야 한다. 색은 시맨틱 토큰만 쓰면 자동으로 따라온다.</li><li>화면에 쓰는 문구는 요청한 화면에 맞게 바꾸되, 구조와 클래스 이름은 유지한다.</li></ul>
+          <ul class="plain"><li>색·간격·반경·글자 크기는 `var(--ds-…)` 토큰으로만 쓴다. hex 색상값과 px 직접값을 새로 만들지 않는다.</li><li>"사용된 토큰" 표에 없는 토큰이 필요하면 임의로 만들지 말고, 같은 역할의 토큰을 찾아 쓰고 사용자에게 알린다.</li><li>"화면 구조" 표의 골격(카드 개수, 구분 방식, CTA 위치, 컬럼 수)은 요청이 따로 없으면 그대로 지킨다. 바꿔야 하면 먼저 사용자에게 묻는다.</li><li>입력 필드는 항상 라벨 → 입력 → 도움말 순서의 한 묶음으로 만들고, 필수 표시와 오류 상태를 함께 둔다.</li><li>버튼·입력창의 높이는 `--ds-control-*` 을 쓴다. 클릭 영역을 임의로 줄이지 않는다.</li><li>버튼·입력창·칩·배지 같은 공통 컴포넌트는 사이트 루트의 `components.md` 에 있는 마크업과 클래스를 그대로 쓰고, 새로 만들지 않는다.</li><li>라이트/다크 모두에서 보여야 한다. 색은 시맨틱 토큰만 쓰면 자동으로 따라온다.</li><li>화면에 쓰는 문구는 요청한 화면에 맞게 바꾸되, 구조와 클래스 이름은 유지한다.</li></ul>
           <h2>끝나기 전 자체 검수</h2>
           <ul class="plain"><li>코드에 hex 색상값(`#`로 시작하는 값)이 없다.</li><li>코드의 모든 `var(--ds-…)` 가 "사용된 토큰" 표나 tokens.css 에 있다.</li><li>"화면 구조" 표의 항목을 하나씩 대조했고, 다른 부분은 사용자에게 알렸다.</li><li>모든 입력창에 라벨이 있고, 필수 항목에 표시가 있다.</li><li>키보드 포커스가 보이고, 버튼·입력창 높이가 토큰 값이다.</li><li>다크 테마(`data-theme="dark"`)에서도 글자가 읽힌다.</li></ul>
         </div>
       </div>
       <div class="panel" data-panel="code" hidden>
-        <div class="codebar"><span class="ds-help">단독 실행되는 HTML 한 파일입니다. 토큰 값은 ds.json 에서 가져왔습니다.</span><button class="ds-btn ds-btn--secondary ds-btn--sm" data-copy="code" type="button">코드 복사</button></div>
+        <div class="codebar"><span class="ds-help">단독 실행되는 HTML 한 파일입니다. 토큰 값은 ds.json 에서 가져왔습니다.</span><button class="ds-btn ds-btn--tertiary ds-btn--xs" data-copy="code" type="button">코드 복사</button></div>
         <pre class="code"><code id="codeSrc">&lt;!doctype html&gt;
 &lt;html lang=&quot;ko&quot;&gt;
 &lt;head&gt;
@@ -74,13 +75,11 @@
 &lt;style&gt;
 /* 1. 토큰 — ds.json 에서 가져온 값 */
 :root{
-  --ds-control-md:40px;
   --ds-control-sm:32px;
   --ds-font-sans:Pretendard, &#x27;Apple SD Gothic Neo&#x27;, &#x27;Noto Sans KR&#x27;, system-ui, sans-serif;
   --ds-font-size-base:16px;
   --ds-font-size-sm:14px;
   --ds-font-size-xl:23px;
-  --ds-font-size-xs:12px;
   --ds-font-weight-bold:700;
   --ds-font-weight-medium:500;
   --ds-line-body:1.5;
@@ -93,17 +92,40 @@
   --ds-space-component-gap-xs:8px;
   --ds-space-section-gap:40px;
   --ds-space-stack-group-gap:24px;
+  --krds-border-width-regular:1px;
+  --krds-button-min-width-lg:90px;
+  --krds-button-min-width-md:78px;
+  --krds-focus-ring-offset:2px;
+  --krds-font-family:&#x27;Pretendard GOV&#x27;, Pretendard, &#x27;Apple SD Gothic Neo&#x27;, &#x27;Noto Sans KR&#x27;, system-ui, sans-serif;
+  --krds-font-size-label-lg:19px;
+  --krds-font-size-label-md:17px;
+  --krds-font-size-label-xs:13px;
+  --krds-font-weight-regular:400;
+  --krds-gap-2:4px;
+  --krds-icon-size-md:20px;
+  --krds-line-height-body:1.5;
+  --krds-padding-6:16px;
+  --krds-padding-7:20px;
+  --krds-radius-medium2:6px;
+  --krds-radius-medium3:8px;
+  --krds-size-height-7:48px;
+  --krds-size-height-8:56px;
   --ds-color-action-primary-bg:#154cc5;
   --ds-color-action-primary-text:#ffffff;
   --ds-color-bg-canvas:#f7f7f8;
   --ds-color-bg-subtle:#dbdde1;
   --ds-color-bg-surface:#ffffff;
   --ds-color-border-default:#bec3cb;
-  --ds-color-border-strong:#64748b;
-  --ds-color-status-danger-fg:#841919;
-  --ds-color-text-disabled:#818ea1;
   --ds-color-text-primary:#181b20;
   --ds-color-text-secondary:#515e70;
+  --krds-button-disabled-fill:#cdd1d5;
+  --krds-button-tertiary-border:#58616a;
+  --krds-button-tertiary-fill:#ffffff00;
+  --krds-button-tertiary-fill-hover:#f4f5f6;
+  --krds-button-tertiary-fill-pressed:#e6e8ea;
+  --krds-text-basic:#1e2124;
+  --krds-text-disabled-on:#6d7882;
+  --krds-text-subtle:#464c53;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
@@ -114,11 +136,16 @@
     --ds-color-bg-subtle:#3e4855;
     --ds-color-bg-surface:#2b323a;
     --ds-color-border-default:#3e4855;
-    --ds-color-border-strong:#818ea1;
-    --ds-color-status-danger-fg:#dd8484;
-    --ds-color-text-disabled:#64748b;
     --ds-color-text-primary:#f7f7f8;
     --ds-color-text-secondary:#bec3cb;
+    --krds-button-disabled-fill:#3e4855;
+    --krds-button-tertiary-border:#818ea1;
+    --krds-button-tertiary-fill:#ffffff00;
+    --krds-button-tertiary-fill-hover:#3e4855;
+    --krds-button-tertiary-fill-pressed:#515e70;
+    --krds-text-basic:#f7f7f8;
+    --krds-text-disabled-on:#64748b;
+    --krds-text-subtle:#bec3cb;
     color-scheme:dark;
   }
 }
@@ -129,11 +156,16 @@
   --ds-color-bg-subtle:#3e4855;
   --ds-color-bg-surface:#2b323a;
   --ds-color-border-default:#3e4855;
-  --ds-color-border-strong:#818ea1;
-  --ds-color-status-danger-fg:#dd8484;
-  --ds-color-text-disabled:#64748b;
   --ds-color-text-primary:#f7f7f8;
   --ds-color-text-secondary:#bec3cb;
+  --krds-button-disabled-fill:#3e4855;
+  --krds-button-tertiary-border:#818ea1;
+  --krds-button-tertiary-fill:#ffffff00;
+  --krds-button-tertiary-fill-hover:#3e4855;
+  --krds-button-tertiary-fill-pressed:#515e70;
+  --krds-text-basic:#f7f7f8;
+  --krds-text-disabled-on:#64748b;
+  --krds-text-subtle:#bec3cb;
   color-scheme:dark;
 }
 
@@ -142,13 +174,15 @@
 .ds-root{font-family:var(--ds-font-sans);font-size:var(--ds-font-size-base);line-height:var(--ds-line-body);color:var(--ds-color-text-primary);background:var(--ds-color-bg-canvas);-webkit-font-smoothing:antialiased}
 .ds-root h1,.ds-root h2,.ds-root h3,.ds-root p{margin:0}
 .ds-card{background:var(--ds-color-bg-surface);border:1px solid var(--ds-color-border-default);border-radius:var(--ds-radius-lg);padding:var(--ds-space-card-padding)}
-.ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--ds-space-component-gap-xs);height:var(--ds-control-md);padding:0 var(--ds-space-component-gap-md);border:1px solid transparent;border-radius:var(--ds-radius-md);font:inherit;font-weight:var(--ds-font-weight-medium);cursor:pointer;text-decoration:none;transition:background-color .12s}
-.ds-btn--secondary{background:var(--ds-color-bg-surface);color:var(--ds-color-text-primary);border-color:var(--ds-color-border-strong)}
-.ds-btn--secondary:hover{background:var(--ds-color-bg-subtle)}
-.ds-btn:disabled{background:var(--ds-color-bg-subtle);color:var(--ds-color-text-disabled);border-color:transparent;cursor:not-allowed}
-.ds-btn:focus-visible,.ds-input:focus-visible,.ds-chip:focus-visible{outline:2px solid var(--ds-color-action-primary-bg);outline-offset:2px}
-.ds-help{font-size:var(--ds-font-size-xs);color:var(--ds-color-text-secondary)}
-.ds-field.is-error .ds-help{color:var(--ds-color-status-danger-fg)}
+.ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--krds-gap-2);height:var(--krds-size-height-8);min-width:var(--krds-button-min-width-lg);padding:0 var(--krds-padding-7);border:var(--krds-border-width-regular) solid transparent;border-radius:var(--krds-radius-medium3);font-family:var(--krds-font-family);font-size:var(--krds-font-size-label-lg);font-weight:var(--krds-font-weight-regular);line-height:var(--krds-line-height-body);cursor:pointer;text-decoration:none;white-space:nowrap}
+.ds-btn--md{height:var(--krds-size-height-7);min-width:var(--krds-button-min-width-md);padding:0 var(--krds-padding-6);border-radius:var(--krds-radius-medium2);font-size:var(--krds-font-size-label-md)}
+.ds-btn--tertiary{background:var(--krds-button-tertiary-fill);border-color:var(--krds-button-tertiary-border);color:var(--krds-text-basic)}
+.ds-btn--tertiary:hover{background:var(--krds-button-tertiary-fill-hover)}
+.ds-btn--tertiary:active{background:var(--krds-button-tertiary-fill-pressed)}
+.ds-btn:disabled{background:var(--krds-button-disabled-fill);border-color:transparent;color:var(--krds-text-disabled-on);cursor:not-allowed}
+.ds-btn:focus-visible,.ds-input:focus-visible,.ds-chip:focus-visible{outline:2px solid var(--ds-color-action-primary-bg);outline-offset:var(--krds-focus-ring-offset)}
+.ds-btn--md .ds-btn__icon{width:var(--krds-icon-size-md);height:var(--krds-icon-size-md)}
+.ds-help{font-size:var(--krds-font-size-label-xs);line-height:var(--krds-line-height-body);color:var(--krds-text-subtle)}
 .ds-chip{display:inline-flex;align-items:center;height:var(--ds-control-sm);padding:0 var(--ds-space-component-gap-sm);border:1px solid transparent;border-radius:999px;background:var(--ds-color-bg-subtle);color:var(--ds-color-text-secondary);font:inherit;font-size:var(--ds-font-size-sm);cursor:pointer}
 .ds-chip:hover{color:var(--ds-color-text-primary)}
 .ds-chip[aria-pressed=&quot;true&quot;]{background:var(--ds-color-action-primary-bg);color:var(--ds-color-action-primary-text)}
@@ -186,7 +220,7 @@
     &lt;a class=&quot;l-item ds-card&quot; href=&quot;#&quot; data-cat=&quot;d&quot;&gt;&lt;div class=&quot;l-thumb&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;&lt;p class=&quot;l-name&quot;&gt;콘텐츠 제목 5&lt;/p&gt;&lt;p class=&quot;ds-help&quot;&gt;마케팅 · 6분&lt;/p&gt;&lt;/a&gt;
     &lt;a class=&quot;l-item ds-card&quot; href=&quot;#&quot; data-cat=&quot;b&quot;&gt;&lt;div class=&quot;l-thumb&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;&lt;p class=&quot;l-name&quot;&gt;콘텐츠 제목 6&lt;/p&gt;&lt;p class=&quot;ds-help&quot;&gt;개발 · 7분&lt;/p&gt;&lt;/a&gt;
   &lt;/div&gt;
-  &lt;div class=&quot;l-empty&quot; id=&quot;l-empty&quot; hidden&gt;&lt;p&gt;조건에 맞는 콘텐츠가 없어요.&lt;/p&gt;&lt;button class=&quot;ds-btn ds-btn--secondary&quot; id=&quot;l-reset&quot; type=&quot;button&quot;&gt;필터 초기화&lt;/button&gt;&lt;/div&gt;
+  &lt;div class=&quot;l-empty&quot; id=&quot;l-empty&quot; hidden&gt;&lt;p&gt;조건에 맞는 콘텐츠가 없어요.&lt;/p&gt;&lt;button class=&quot;ds-btn ds-btn--tertiary ds-btn--md&quot; id=&quot;l-reset&quot; type=&quot;button&quot;&gt;필터 초기화&lt;/button&gt;&lt;/div&gt;
 &lt;/main&gt;
 &lt;script&gt;
 (function(){
@@ -214,7 +248,7 @@
 
       <h2>사용된 토큰</h2>
       <p class="ds-help">값은 라이트 / 다크 순서입니다. 직접 값(hex, px)을 쓰지 말고 변수로 씁니다.</p>
-      <div class="tablewrap"><table class="spec-table"><thead><tr><th>Token</th><th>Value</th><th>사용처</th></tr></thead><tbody><tr><th scope="row"><code>--ds-color-action-primary-bg</code></th><td>#154cc5 / #5784e6</td><td>Semantic/action.primary.bg — 주 버튼 배경</td></tr><tr><th scope="row"><code>--ds-color-action-primary-text</code></th><td>#ffffff / #181b20</td><td>Semantic/action.primary.text — 주 버튼 글자</td></tr><tr><th scope="row"><code>--ds-color-bg-canvas</code></th><td>#f7f7f8 / #181b20</td><td>Semantic/bg.canvas — 화면 배경</td></tr><tr><th scope="row"><code>--ds-color-bg-subtle</code></th><td>#dbdde1 / #3e4855</td><td>Semantic/bg.subtle — 약한 구분 면</td></tr><tr><th scope="row"><code>--ds-color-bg-surface</code></th><td>#ffffff / #2b323a</td><td>Semantic/bg.surface — 카드·패널</td></tr><tr><th scope="row"><code>--ds-color-border-default</code></th><td>#bec3cb / #3e4855</td><td>Semantic/border.default — 기본 구분선</td></tr><tr><th scope="row"><code>--ds-color-border-strong</code></th><td>#64748b / #818ea1</td><td>Semantic/border.strong — 입력창 테두리</td></tr><tr><th scope="row"><code>--ds-color-status-danger-fg</code></th><td>#841919 / #dd8484</td><td>Semantic/status.danger.fg — 글자/아이콘</td></tr><tr><th scope="row"><code>--ds-color-text-disabled</code></th><td>#818ea1 / #64748b</td><td>Semantic/text.disabled — 비활성</td></tr><tr><th scope="row"><code>--ds-color-text-primary</code></th><td>#181b20 / #f7f7f8</td><td>Semantic/text.primary — 본문</td></tr><tr><th scope="row"><code>--ds-color-text-secondary</code></th><td>#515e70 / #bec3cb</td><td>Semantic/text.secondary — 보조 글자</td></tr><tr><th scope="row"><code>--ds-control-md</code></th><td>40px</td><td>Control/md — 컨트롤 높이</td></tr><tr><th scope="row"><code>--ds-control-sm</code></th><td>32px</td><td>Control/sm — 컨트롤 높이</td></tr><tr><th scope="row"><code>--ds-font-sans</code></th><td>Pretendard, … (ds.json type.sans)</td><td>Font/Family/Sans</td></tr><tr><th scope="row"><code>--ds-font-size-base</code></th><td>16px</td><td>Font/Size/base</td></tr><tr><th scope="row"><code>--ds-font-size-sm</code></th><td>14px</td><td>Font/Size/sm</td></tr><tr><th scope="row"><code>--ds-font-size-xl</code></th><td>23px</td><td>Font/Size/xl</td></tr><tr><th scope="row"><code>--ds-font-size-xs</code></th><td>12px</td><td>Font/Size/xs</td></tr><tr><th scope="row"><code>--ds-font-weight-bold</code></th><td>700</td><td>Font/Weight/bold</td></tr><tr><th scope="row"><code>--ds-font-weight-medium</code></th><td>500</td><td>Font/Weight/medium</td></tr><tr><th scope="row"><code>--ds-line-body</code></th><td>1.5</td><td>Font/Line height/Body</td></tr><tr><th scope="row"><code>--ds-line-heading</code></th><td>1.25</td><td>Font/Line height/Heading</td></tr><tr><th scope="row"><code>--ds-radius-lg</code></th><td>8px</td><td>Radius/lg</td></tr><tr><th scope="row"><code>--ds-radius-md</code></th><td>4px</td><td>Radius/md</td></tr><tr><th scope="row"><code>--ds-space-card-padding</code></th><td>24px</td><td>Layout/Card Padding — 카드 안쪽 여백</td></tr><tr><th scope="row"><code>--ds-space-component-gap-md</code></th><td>16px</td><td>Layout/Gap/Component Gap-md — 컴포넌트 사이, 좌우 여백</td></tr><tr><th scope="row"><code>--ds-space-component-gap-sm</code></th><td>12px</td><td>Layout/Gap/Component Gap-sm — 필드와 필드 사이</td></tr><tr><th scope="row"><code>--ds-space-component-gap-xs</code></th><td>8px</td><td>Layout/Gap/Component Gap-xs — 아주 가까운 요소 사이</td></tr><tr><th scope="row"><code>--ds-space-section-gap</code></th><td>40px</td><td>Layout/Gap/Section Gap — 페이지 단위 구역 사이</td></tr><tr><th scope="row"><code>--ds-space-stack-group-gap</code></th><td>24px</td><td>Layout/Gap/Stack Group Gap — 그룹(카드·섹션) 사이</td></tr></tbody></table></div>
+      <div class="tablewrap"><table class="spec-table"><thead><tr><th>Token</th><th>Value</th><th>사용처</th></tr></thead><tbody><tr><th scope="row"><code>--ds-color-action-primary-bg</code></th><td>#154cc5 / #5784e6</td><td>Semantic/action.primary.bg — 주 버튼 배경</td></tr><tr><th scope="row"><code>--ds-color-action-primary-text</code></th><td>#ffffff / #181b20</td><td>Semantic/action.primary.text — 주 버튼 글자</td></tr><tr><th scope="row"><code>--ds-color-bg-canvas</code></th><td>#f7f7f8 / #181b20</td><td>Semantic/bg.canvas — 화면 배경</td></tr><tr><th scope="row"><code>--ds-color-bg-subtle</code></th><td>#dbdde1 / #3e4855</td><td>Semantic/bg.subtle — 약한 구분 면</td></tr><tr><th scope="row"><code>--ds-color-bg-surface</code></th><td>#ffffff / #2b323a</td><td>Semantic/bg.surface — 카드·패널</td></tr><tr><th scope="row"><code>--ds-color-border-default</code></th><td>#bec3cb / #3e4855</td><td>Semantic/border.default — 기본 구분선</td></tr><tr><th scope="row"><code>--ds-color-text-primary</code></th><td>#181b20 / #f7f7f8</td><td>Semantic/text.primary — 본문</td></tr><tr><th scope="row"><code>--ds-color-text-secondary</code></th><td>#515e70 / #bec3cb</td><td>Semantic/text.secondary — 보조 글자</td></tr><tr><th scope="row"><code>--ds-control-sm</code></th><td>32px</td><td>Control/sm — 컨트롤 높이</td></tr><tr><th scope="row"><code>--ds-font-sans</code></th><td>Pretendard …</td><td>Font/Family/Sans</td></tr><tr><th scope="row"><code>--ds-font-size-base</code></th><td>16px</td><td>Font/Size/base</td></tr><tr><th scope="row"><code>--ds-font-size-sm</code></th><td>14px</td><td>Font/Size/sm</td></tr><tr><th scope="row"><code>--ds-font-size-xl</code></th><td>23px</td><td>Font/Size/xl</td></tr><tr><th scope="row"><code>--ds-font-weight-bold</code></th><td>700</td><td>Font/Weight/bold</td></tr><tr><th scope="row"><code>--ds-font-weight-medium</code></th><td>500</td><td>Font/Weight/medium</td></tr><tr><th scope="row"><code>--ds-line-body</code></th><td>1.5</td><td>Font/Line height/Body</td></tr><tr><th scope="row"><code>--ds-line-heading</code></th><td>1.25</td><td>Font/Line height/Heading</td></tr><tr><th scope="row"><code>--ds-radius-lg</code></th><td>8px</td><td>Radius/lg</td></tr><tr><th scope="row"><code>--ds-radius-md</code></th><td>4px</td><td>Radius/md</td></tr><tr><th scope="row"><code>--ds-space-card-padding</code></th><td>24px</td><td>Layout/Card Padding — 카드 안쪽 여백</td></tr><tr><th scope="row"><code>--ds-space-component-gap-md</code></th><td>16px</td><td>Layout/Gap/Component Gap-md — 컴포넌트 사이, 좌우 여백</td></tr><tr><th scope="row"><code>--ds-space-component-gap-sm</code></th><td>12px</td><td>Layout/Gap/Component Gap-sm — 필드와 필드 사이</td></tr><tr><th scope="row"><code>--ds-space-component-gap-xs</code></th><td>8px</td><td>Layout/Gap/Component Gap-xs — 아주 가까운 요소 사이</td></tr><tr><th scope="row"><code>--ds-space-section-gap</code></th><td>40px</td><td>Layout/Gap/Section Gap — 페이지 단위 구역 사이</td></tr><tr><th scope="row"><code>--ds-space-stack-group-gap</code></th><td>24px</td><td>Layout/Gap/Stack Group Gap — 그룹(카드·섹션) 사이</td></tr><tr><th scope="row"><code>--krds-border-width-regular</code></th><td>1px</td><td>테두리 1</td></tr><tr><th scope="row"><code>--krds-button-disabled-fill</code></th><td>#cdd1d5 / #3e4855</td><td>채워진 버튼 비활성 배경</td></tr><tr><th scope="row"><code>--krds-button-min-width-lg</code></th><td>90px</td><td>버튼 최소 폭 Large</td></tr><tr><th scope="row"><code>--krds-button-min-width-md</code></th><td>78px</td><td>버튼 최소 폭 Medium</td></tr><tr><th scope="row"><code>--krds-button-tertiary-border</code></th><td>#58616a / #818ea1</td><td>Tertiary 버튼 테두리</td></tr><tr><th scope="row"><code>--krds-button-tertiary-fill</code></th><td>#ffffff00</td><td>Tertiary 버튼 배경 (투명)</td></tr><tr><th scope="row"><code>--krds-button-tertiary-fill-hover</code></th><td>#f4f5f6 / #3e4855</td><td>Tertiary 버튼 호버</td></tr><tr><th scope="row"><code>--krds-button-tertiary-fill-pressed</code></th><td>#e6e8ea / #515e70</td><td>Tertiary 버튼 눌림</td></tr><tr><th scope="row"><code>--krds-focus-ring-offset</code></th><td>2px</td><td>포커스 링 간격 (KRDS 파일에 정의 없음, 접근성용 임시값)</td></tr><tr><th scope="row"><code>--krds-font-family</code></th><td>Pretendard …</td><td>글꼴 (Pretendard GOV)</td></tr><tr><th scope="row"><code>--krds-font-size-label-lg</code></th><td>19px</td><td>라벨 Large</td></tr><tr><th scope="row"><code>--krds-font-size-label-md</code></th><td>17px</td><td>라벨 Medium</td></tr><tr><th scope="row"><code>--krds-font-size-label-xs</code></th><td>13px</td><td>힌트·메시지</td></tr><tr><th scope="row"><code>--krds-font-weight-regular</code></th><td>400</td><td>글자 굵기</td></tr><tr><th scope="row"><code>--krds-gap-2</code></th><td>4px</td><td>간격 4</td></tr><tr><th scope="row"><code>--krds-icon-size-md</code></th><td>20px</td><td>아이콘 크기 Medium (버튼 M, 셀렉트 M)</td></tr><tr><th scope="row"><code>--krds-line-height-body</code></th><td>1.5</td><td>줄 높이</td></tr><tr><th scope="row"><code>--krds-padding-6</code></th><td>16px</td><td>안쪽 여백 16</td></tr><tr><th scope="row"><code>--krds-padding-7</code></th><td>20px</td><td>안쪽 여백 20</td></tr><tr><th scope="row"><code>--krds-radius-medium2</code></th><td>6px</td><td>모서리 6</td></tr><tr><th scope="row"><code>--krds-radius-medium3</code></th><td>8px</td><td>모서리 8</td></tr><tr><th scope="row"><code>--krds-size-height-7</code></th><td>48px</td><td>높이 48</td></tr><tr><th scope="row"><code>--krds-size-height-8</code></th><td>56px</td><td>높이 56</td></tr><tr><th scope="row"><code>--krds-text-basic</code></th><td>#1e2124 / #f7f7f8</td><td>기본 글자</td></tr><tr><th scope="row"><code>--krds-text-disabled-on</code></th><td>#6d7882 / #64748b</td><td>비활성 면 위의 글자</td></tr><tr><th scope="row"><code>--krds-text-subtle</code></th><td>#464c53 / #bec3cb</td><td>보조 글자, 힌트</td></tr></tbody></table></div>
 
       <h2>상태</h2>
       <ul class="plain"><li>기본</li><li>선택 — 선택된 칩은 채워진 파란 칩</li><li>호버 — 카드 테두리가 강조</li><li>빈 상태 — 결과 없음 안내 (스크립트 예시 포함)</li></ul>

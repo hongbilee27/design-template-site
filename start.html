@@ -6,13 +6,14 @@
 <title>시작하기 — Industrial DS Templates</title>
 <meta name="description" content="스킬 설치와 사용 순서">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-gov-dynamic-subset.min.css">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="kit.css">
 <link rel="stylesheet" href="site.css">
 <script>try{var t=localStorage.getItem("ds-site-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 </head>
 <body class="ds-root site" >
-<header class="nav"><a class="brand" href="index.html">Industrial DS Templates</a><a class="link" href="index.html">템플릿</a><a class="link" href="start.html" aria-current="page">시작하기</a><span class="spacer"></span><button class="ds-btn ds-btn--ghost ds-btn--sm" id="themeBtn" type="button">테마 전환</button></header>
+<header class="nav"><a class="brand" href="index.html">Industrial DS Templates</a><a class="link" href="index.html">템플릿</a><a class="link" href="components.html">컴포넌트</a><a class="link" href="start.html" aria-current="page">시작하기</a><span class="spacer"></span><button class="ds-btn-text ds-btn-text--md" id="themeBtn" type="button">테마 전환</button></header>
 <main class="wrap wrap--narrow">
   <h1 class="page-title">시작하기</h1>
   <p class="lead">3단계면 됩니다. 스킬은 한 번만 설치하고, 템플릿은 URL로 전달합니다.</p>
@@ -28,8 +29,8 @@ python3 -m http.server 8787</code></pre>
   <section class="step">
     <h2><span class="num">2</span>스킬 설치 (한 번만)</h2>
     <p>공통 규칙(토큰만 쓰기, 자체 검수 등)이 담긴 <code>ds-template</code> 스킬을 Claude Code 에 설치합니다. 같은 명령을 다시 실행하면 최신본으로 갱신됩니다. 새 세션부터 적용됩니다.</p>
-    <div class="cmdbox"><pre class="cmd" id="installCmd"><code>…</code></pre><button class="ds-btn ds-btn--secondary ds-btn--sm" data-copy="install" type="button">명령 복사</button></div>
-    <p><a class="ds-btn ds-btn--ghost ds-btn--sm" href="SKILL.md" download>SKILL.md 내려받기</a></p>
+    <div class="cmdbox"><pre class="cmd" id="installCmd"><code>…</code></pre><button class="ds-btn ds-btn--tertiary ds-btn--xs" data-copy="install" type="button">명령 복사</button></div>
+    <p><a class="ds-btn-text ds-btn-text--md" href="SKILL.md" download>SKILL.md 내려받기</a></p>
   </section>
 
   <section class="step">

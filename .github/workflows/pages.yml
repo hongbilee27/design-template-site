@@ -30,7 +30,7 @@ jobs:
       - name: Collect site files
         run: |
           mkdir _site
-          cp -r templates index.html start.html tokens.css kit.css site.css site.js SKILL.md llms.txt _site/
+          cp -r templates index.html start.html components.html components.md tokens.css kit.css site.css site.js SKILL.md llms.txt _site/
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:

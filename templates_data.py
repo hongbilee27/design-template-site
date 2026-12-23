@@ -11,6 +11,7 @@ COMMON_RULES = [
     '"화면 구조" 표의 골격(카드 개수, 구분 방식, CTA 위치, 컬럼 수)은 요청이 따로 없으면 그대로 지킨다. 바꿔야 하면 먼저 사용자에게 묻는다.',
     '입력 필드는 항상 라벨 → 입력 → 도움말 순서의 한 묶음으로 만들고, 필수 표시와 오류 상태를 함께 둔다.',
     '버튼·입력창의 높이는 `--ds-control-*` 을 쓴다. 클릭 영역을 임의로 줄이지 않는다.',
+    '버튼·입력창·칩·배지 같은 공통 컴포넌트는 사이트 루트의 `components.md` 에 있는 마크업과 클래스를 그대로 쓰고, 새로 만들지 않는다.',
     '라이트/다크 모두에서 보여야 한다. 색은 시맨틱 토큰만 쓰면 자동으로 따라온다.',
     '화면에 쓰는 문구는 요청한 화면에 맞게 바꾸되, 구조와 클래스 이름은 유지한다.',
 ]
@@ -77,19 +78,19 @@ FORM = dict(
       </div>
       <div class="ds-field">
         <label class="ds-label" for="f-type">가입 유형<span class="req" aria-hidden="true">*</span></label>
-        <select class="ds-input" id="f-type" name="type" required>
+        <div class="ds-select"><select class="ds-input" id="f-type" name="type" required>
           <option value="">선택해 주세요.</option>
           <option>개인</option>
           <option>기업</option>
-        </select>
+        </select></div>
         <p class="ds-help">나중에 바꿀 수 있습니다.</p>
       </div>
     </div>
     <hr class="ds-divider">
     <div class="ds-choice-group">
-      <label class="ds-choice"><input type="checkbox" id="f-all"> 약관 전체 동의</label>
-      <label class="ds-choice"><input type="checkbox" class="f-term"> 서비스 이용약관 (필수)<span class="more" aria-hidden="true">›</span></label>
-      <label class="ds-choice"><input type="checkbox" class="f-term"> 개인정보 수집 및 이용 (필수)<span class="more" aria-hidden="true">›</span></label>
+      <label class="ds-choice"><input type="checkbox" id="f-all"><span class="ds-choice__box"></span><span class="ds-choice__label"><span class="ds-choice__text">약관 전체 동의</span></span></label>
+      <label class="ds-choice"><input type="checkbox" class="f-term"><span class="ds-choice__box"></span><span class="ds-choice__label"><span class="ds-choice__text">서비스 이용약관 (필수)</span></span><span class="more" aria-hidden="true">›</span></label>
+      <label class="ds-choice"><input type="checkbox" class="f-term"><span class="ds-choice__box"></span><span class="ds-choice__label"><span class="ds-choice__text">개인정보 수집 및 이용 (필수)</span></span><span class="more" aria-hidden="true">›</span></label>
     </div>
     <button class="ds-btn ds-btn--primary ds-btn--lg ds-btn--block" id="f-submit" type="submit" disabled>가입하기</button>
   </form>
@@ -107,7 +108,11 @@ FORM = dict(
     e.preventDefault();var ok=true;
     [].slice.call(form.querySelectorAll('[required]')).forEach(function(el){
       var f=el.closest('.ds-field'),bad=!el.value.trim();f.classList.toggle('is-error',bad);
-      var h=f.querySelector('.ds-help');if(!h.dataset.o)h.dataset.o=h.textContent;h.textContent=bad?'필수 항목입니다.':h.dataset.o;if(bad)ok=false;});
+      var h=f.querySelector('.ds-help'),m=f.querySelector('.ds-msg');
+      if(h)h.hidden=bad;
+      if(bad&&!m){m=document.createElement('p');m.className='ds-msg ds-msg--danger';m.textContent='필수 항목입니다.';f.appendChild(m);}
+      if(!bad&&m)m.remove();
+      if(bad)ok=false;});
   });
 })();''',
     figma=[
@@ -145,7 +150,7 @@ FORM_GRID = dict(
         <div class="ds-field"><label class="ds-label" for="g-email">이메일<span class="req" aria-hidden="true">*</span></label><input class="ds-input" id="g-email" type="email" placeholder="name@example.com"><p class="ds-help">영수증을 보내 드립니다.</p></div>
         <div class="ds-field"><label class="ds-label" for="g-phone">연락처<span class="req" aria-hidden="true">*</span></label><input class="ds-input" id="g-phone" type="tel" placeholder="010-0000-0000"><p class="ds-help">하이픈(-)을 포함해 입력해 주세요.</p></div>
         <div class="ds-field"><label class="ds-label" for="g-org">소속<span class="req" aria-hidden="true">*</span></label>
-          <select class="ds-input" id="g-org"><option value="">선택해 주세요.</option><option>개인</option><option>회사</option></select><p class="ds-help">선택 후 변경할 수 있습니다.</p></div>
+          <div class="ds-select"><select class="ds-input" id="g-org"><option value="">선택해 주세요.</option><option>개인</option><option>회사</option></select></div><p class="ds-help">선택 후 변경할 수 있습니다.</p></div>
       </div>
     </section>
     <section class="ds-card g-card">
@@ -154,10 +159,10 @@ FORM_GRID = dict(
         <div class="ds-field"><label class="ds-label" for="g-q1">기대하는 점<span class="req" aria-hidden="true">*</span></label><textarea class="ds-input" id="g-q1" placeholder="내용을 입력해 주세요."></textarea><p class="ds-help">자유롭게 적어 주세요.</p></div>
         <fieldset class="ds-field g-fieldset"><legend class="ds-label">참여 경로<span class="req" aria-hidden="true">*</span></legend>
           <div class="ds-choice-group">
-            <label class="ds-choice"><input type="radio" name="g-path"> 검색</label>
-            <label class="ds-choice"><input type="radio" name="g-path"> 지인 추천</label>
-            <label class="ds-choice"><input type="radio" name="g-path"> 소셜 미디어</label>
-            <label class="ds-choice"><input type="radio" name="g-path"> 기타</label>
+            <label class="ds-choice ds-choice--radio"><input type="radio" name="g-path"><span class="ds-choice__box"></span><span class="ds-choice__label"><span class="ds-choice__text">검색</span></span></label>
+            <label class="ds-choice ds-choice--radio"><input type="radio" name="g-path"><span class="ds-choice__box"></span><span class="ds-choice__label"><span class="ds-choice__text">지인 추천</span></span></label>
+            <label class="ds-choice ds-choice--radio"><input type="radio" name="g-path"><span class="ds-choice__box"></span><span class="ds-choice__label"><span class="ds-choice__text">소셜 미디어</span></span></label>
+            <label class="ds-choice ds-choice--radio"><input type="radio" name="g-path"><span class="ds-choice__box"></span><span class="ds-choice__label"><span class="ds-choice__text">기타</span></span></label>
           </div>
         </fieldset>
       </div>
@@ -168,14 +173,14 @@ FORM_GRID = dict(
     <hr class="ds-divider">
     <div class="g-options">
       <div class="g-row"><span class="ds-help">옵션</span><span></span></div>
-      <div class="g-row"><span>일반 참가권</span><span class="g-qty"><button class="ds-btn ds-btn--secondary ds-btn--sm" type="button" data-d="-1" aria-label="수량 감소">−</button><b id="g-n">1</b><button class="ds-btn ds-btn--secondary ds-btn--sm" type="button" data-d="1" aria-label="수량 증가">+</button></span></div>
+      <div class="g-row"><span>일반 참가권</span><span class="g-qty"><button class="ds-btn ds-btn--tertiary ds-btn--xs" type="button" data-d="-1" aria-label="수량 감소">−</button><b id="g-n">1</b><button class="ds-btn ds-btn--tertiary ds-btn--xs" type="button" data-d="1" aria-label="수량 증가">+</button></span></div>
     </div>
     <hr class="ds-divider">
     <div class="g-row g-total"><span>총 금액</span><span id="g-total">30,000원</span></div>
     <hr class="ds-divider">
     <div class="ds-choice-group">
-      <label class="ds-choice"><input type="checkbox"> 약관 전체 동의</label>
-      <label class="ds-choice"><input type="checkbox"> 이용약관 (필수)<span class="more" aria-hidden="true">›</span></label>
+      <label class="ds-choice"><input type="checkbox"><span class="ds-choice__box"></span><span class="ds-choice__label"><span class="ds-choice__text">약관 전체 동의</span></span></label>
+      <label class="ds-choice"><input type="checkbox"><span class="ds-choice__box"></span><span class="ds-choice__label"><span class="ds-choice__text">이용약관 (필수)</span></span><span class="more" aria-hidden="true">›</span></label>
     </div>
     <button class="ds-btn ds-btn--primary ds-btn--lg ds-btn--block g-cta" type="button">결제하기</button>
   </aside>
@@ -246,7 +251,7 @@ LIST = dict(
     <a class="l-item ds-card" href="#" data-cat="d"><div class="l-thumb" aria-hidden="true"></div><p class="l-name">콘텐츠 제목 5</p><p class="ds-help">마케팅 · 6분</p></a>
     <a class="l-item ds-card" href="#" data-cat="b"><div class="l-thumb" aria-hidden="true"></div><p class="l-name">콘텐츠 제목 6</p><p class="ds-help">개발 · 7분</p></a>
   </div>
-  <div class="l-empty" id="l-empty" hidden><p>조건에 맞는 콘텐츠가 없어요.</p><button class="ds-btn ds-btn--secondary" id="l-reset" type="button">필터 초기화</button></div>
+  <div class="l-empty" id="l-empty" hidden><p>조건에 맞는 콘텐츠가 없어요.</p><button class="ds-btn ds-btn--tertiary ds-btn--md" id="l-reset" type="button">필터 초기화</button></div>
 </main>''',
     css='''.l-page{max-width:1040px;margin:0 auto;padding:var(--ds-space-section-gap) var(--ds-space-component-gap-md);display:flex;flex-direction:column;gap:var(--ds-space-stack-group-gap)}
 .l-title{font-size:var(--ds-font-size-xl);line-height:var(--ds-line-heading);font-weight:var(--ds-font-weight-bold)}

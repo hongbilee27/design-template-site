@@ -1,0 +1,1007 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Components — Industrial DS</title>
+<meta name="description" content="기본 컴포넌트와 토큰 값">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-gov-dynamic-subset.min.css">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="site.css">
+<script>try{var t=localStorage.getItem("ds-site-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body class="ds-root site" >
+<header class="nav"><a class="brand" href="index.html">Industrial DS Templates</a><a class="link" href="index.html">템플릿</a><a class="link" href="components.html" aria-current="page">컴포넌트</a><a class="link" href="start.html">시작하기</a><span class="spacer"></span><button class="ds-btn-text ds-btn-text--md" id="themeBtn" type="button">테마 전환</button></header>
+<main class="wrap">
+  <h1 class="page-title">Components</h1>
+  <p class="lead">템플릿이 공통으로 쓰는 기본 컴포넌트 8개입니다. 모양과 사용 규칙, <strong>토큰 값</strong>을 확인하세요. 같은 내용의 Markdown: <a href="components.md">components.md</a></p>
+  <div class="promptbar">
+    <p class="lead promptbar-text">AI에게 컴포넌트 규칙을 알려 주려면 <strong>AI용 문서 주소</strong>를 복사해 붙여넣으세요.</p>
+    <div class="promptbar-actions"><button class="ds-btn ds-btn--primary ds-btn--md" data-copy="mdurl" type="button">AI용 문서 주소 복사</button></div>
+  </div>
+  <div class="comp-layout">
+    <nav class="toc" aria-label="컴포넌트 목록"><ul><li><a href="#button">Button</a></li><li><a href="#field">Field</a></li><li><a href="#input">Select · Input</a></li><li><a href="#choice">Checkbox · Radio</a></li><li><a href="#chip">Chip</a></li><li><a href="#badge">Badge</a></li><li><a href="#card">Card</a></li><li><a href="#divider">Divider</a></li></ul></nav>
+    <div class="comp-list">
+<section class="comp" id="button">
+  <div class="comp-head"><h2>Button</h2><p>KRDS 표준 버튼. 유형 3종(Primary, Secondary, Tertiary), 크기 5종(XLarge~XSmall), 상태 4종(기본, 호버, 눌림, 비활성), 아이콘 위치 3종입니다.</p><div class="classes"><code>.ds-btn</code><code>.ds-btn-text</code></div><p class="usedby">KRDS Figma 원본: <a href="https://www.figma.com/design/Qb3UO8uvuJI4KYBYYfdBZE/?node-id=300-26057" target="_blank" rel="noopener">Button 컴포넌트</a> · <a href="https://www.figma.com/design/Qb3UO8uvuJI4KYBYYfdBZE/?node-id=4768-29663" target="_blank" rel="noopener">Button 가이드</a></p></div>
+  <div class="demo"><div class="demo-row"><span class="demo-label">유형 (Type) — 사용자 과업의 중요도에 따라 위계를 나눕니다</span><div class="demo-items"><button class="ds-btn ds-btn--primary" type="button">Primary</button>
+<button class="ds-btn ds-btn--secondary" type="button">Secondary</button>
+<button class="ds-btn ds-btn--tertiary" type="button">Tertiary</button></div></div><div class="demo-row"><span class="demo-label">크기 (Size) — xl 64 · lg 56(기본) · md 48 · sm 40 · xs 32</span><div class="demo-items"><button class="ds-btn ds-btn--primary ds-btn--xl" type="button">XLarge</button>
+<button class="ds-btn ds-btn--primary ds-btn--lg" type="button">Large</button>
+<button class="ds-btn ds-btn--primary ds-btn--md" type="button">Medium</button>
+<button class="ds-btn ds-btn--primary ds-btn--sm" type="button">Small</button>
+<button class="ds-btn ds-btn--primary ds-btn--xs" type="button">XSmall</button></div></div><div class="demo-row"><span class="demo-label">상태 (State) — 기본 · 눌러서 호버/눌림 확인 · 비활성(disabled 속성)</span><div class="demo-items"><button class="ds-btn ds-btn--primary" type="button">기본</button>
+<button class="ds-btn ds-btn--primary" type="button" disabled>비활성</button>
+<button class="ds-btn ds-btn--secondary" type="button">기본</button>
+<button class="ds-btn ds-btn--secondary" type="button" disabled>비활성</button>
+<button class="ds-btn ds-btn--tertiary" type="button">기본</button>
+<button class="ds-btn ds-btn--tertiary" type="button" disabled>비활성</button></div></div><div class="demo-row"><span class="demo-label">아이콘 (Icon) — 왼쪽 · 오른쪽 · 양쪽. 아이콘 색은 글자색을 따릅니다</span><div class="demo-items"><button class="ds-btn ds-btn--primary" type="button"><span class="ds-btn__icon ds-btn__icon--download" aria-hidden="true"></span>다운로드</button>
+<button class="ds-btn ds-btn--secondary" type="button">다음<span class="ds-btn__icon ds-btn__icon--arrow-right" aria-hidden="true"></span></button>
+<button class="ds-btn ds-btn--tertiary" type="button"><span class="ds-btn__icon ds-btn__icon--download" aria-hidden="true"></span>저장<span class="ds-btn__icon ds-btn__icon--arrow-right" aria-hidden="true"></span></button></div></div><div class="demo-row"><span class="demo-label">가로 꽉 채움 (block)</span><div class="demo-items demo-items--col"><button class="ds-btn ds-btn--primary ds-btn--lg ds-btn--block" type="button">결제하기</button></div></div><div class="demo-row"><span class="demo-label">텍스트 버튼 (Button_text) — lg 40 · md 32 · sm 24. 배경과 테두리가 없습니다</span><div class="demo-items"><button class="ds-btn-text" type="button">Large</button>
+<button class="ds-btn-text ds-btn-text--md" type="button">Medium</button>
+<button class="ds-btn-text ds-btn-text--sm" type="button">Small</button>
+<button class="ds-btn-text" type="button" disabled>비활성</button>
+<button class="ds-btn-text" type="button"><span class="ds-btn__icon ds-btn__icon--download" aria-hidden="true"></span>저장</button></div></div></div>
+  <h3>사용 규칙</h3>
+  <ul class="plain"><li>한 화면의 1차 동작(CTA)에는 Primary 를 하나만 쓴다. 보조 동작은 Secondary, 그 아래 위계는 Tertiary, 가장 약한 동작은 텍스트 버튼(<code>ds-btn-text</code>).</li><li>크기는 클래스로 정한다(<code>--xl</code> 64, 기본 56, <code>--md</code> 48, <code>--sm</code> 40, <code>--xs</code> 32). 높이를 직접 지정하지 않는다. 콘텐츠 안에서 위계에 맞는 크기를 고른다.</li><li>상태(호버, 눌림)는 CSS 가 자동으로 바꾼다. 비활성은 <code>disabled</code> 속성으로만 만든다. 클래스로 흉내 내지 않는다.</li><li>아이콘은 <code>&lt;span class="ds-btn__icon ds-btn__icon--download" aria-hidden="true"&gt;</code> 을 글자 앞(왼쪽), 뒤(오른쪽), 양쪽에 둔다. 아이콘 색은 <code>currentColor</code> 라서 상태와 다크 모드를 따라간다.</li><li>링크로 이동하는 동작은 <code>&lt;a class="ds-btn …"&gt;</code> 로 같은 클래스를 쓴다.</li><li>키보드 포커스 링(2px)은 자동으로 나온다. <code>outline: none</code> 으로 지우지 않는다. 포커스 링 두께와 간격은 KRDS 파일에 정의가 없어서 임시값이다.</li><li>글꼴은 KRDS 의 Pretendard GOV 이다. 페이지에 <code>pretendard-gov-dynamic-subset.min.css</code> 를 불러온다.</li></ul>
+  <h3>디자인 토큰</h3>
+  <div class="tablewrap"><table class="spec-table"><thead><tr><th>적용 대상</th><th>속성</th><th>토큰</th><th>값 (라이트 / 다크)</th><th>KRDS Figma 변수</th></tr></thead><tbody><tr><td><code>.ds-btn</code></td><td><code>gap</code></td><td><code>--krds-gap-2</code></td><td>4px</td><td><code>gap/2</code></td></tr><tr><td><code>.ds-btn</code></td><td><code>height</code></td><td><code>--krds-size-height-8</code></td><td>56px</td><td><code>size-height/8</code></td></tr><tr><td><code>.ds-btn</code></td><td><code>min-width</code></td><td><code>--krds-button-min-width-lg</code></td><td>90px</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-btn</code></td><td><code>padding</code></td><td><code>--krds-padding-7</code></td><td>20px</td><td><code>padding/7</code></td></tr><tr><td><code>.ds-btn</code></td><td><code>border</code></td><td><code>--krds-border-width-regular</code></td><td>1px</td><td><code>border-width/static-regular</code></td></tr><tr><td><code>.ds-btn</code></td><td><code>border-radius</code></td><td><code>--krds-radius-medium3</code></td><td>8px</td><td><code>radius/medium3</code></td></tr><tr><td><code>.ds-btn</code></td><td><code>font-family</code></td><td><code>--krds-font-family</code></td><td>Pretendard …</td><td><code>typo/font/type</code></td></tr><tr><td><code>.ds-btn</code></td><td><code>font-size</code></td><td><code>--krds-font-size-label-lg</code></td><td>19px</td><td><code>font-size/label/large</code></td></tr><tr><td><code>.ds-btn</code></td><td><code>font-weight</code></td><td><code>--krds-font-weight-regular</code></td><td>400</td><td><code>typo/font-weight/regular</code></td></tr><tr><td><code>.ds-btn</code></td><td><code>line-height</code></td><td><code>--krds-line-height-body</code></td><td>1.5</td><td><code>label/* lineHeight</code></td></tr><tr><td><code>.ds-btn--xl</code></td><td><code>height</code></td><td><code>--krds-size-height-9</code></td><td>64px</td><td><code>size-height/9</code></td></tr><tr><td><code>.ds-btn--xl</code></td><td><code>min-width</code></td><td><code>--krds-button-min-width-xl</code></td><td>98px</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-btn--xl</code></td><td><code>padding</code></td><td><code>--krds-padding-8</code></td><td>24px</td><td><code>padding/8</code></td></tr><tr><td><code>.ds-btn--xl</code></td><td><code>border-radius</code></td><td><code>--krds-radius-medium4</code></td><td>8px</td><td><code>radius/medium4</code></td></tr><tr><td><code>.ds-btn--lg</code></td><td><code>height</code></td><td><code>--krds-size-height-8</code></td><td>56px</td><td><code>size-height/8</code></td></tr><tr><td><code>.ds-btn--md</code></td><td><code>height</code></td><td><code>--krds-size-height-7</code></td><td>48px</td><td><code>size-height/7</code></td></tr><tr><td><code>.ds-btn--md</code></td><td><code>min-width</code></td><td><code>--krds-button-min-width-md</code></td><td>78px</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-btn--md</code></td><td><code>padding</code></td><td><code>--krds-padding-6</code></td><td>16px</td><td><code>padding/6</code></td></tr><tr><td><code>.ds-btn--md</code></td><td><code>border-radius</code></td><td><code>--krds-radius-medium2</code></td><td>6px</td><td><code>radius/medium2</code></td></tr><tr><td><code>.ds-btn--md</code></td><td><code>font-size</code></td><td><code>--krds-font-size-label-md</code></td><td>17px</td><td><code>font-size/label/medium</code></td></tr><tr><td><code>.ds-btn--sm</code></td><td><code>height</code></td><td><code>--krds-size-height-6</code></td><td>40px</td><td><code>size-height/6</code></td></tr><tr><td><code>.ds-btn--sm</code></td><td><code>min-width</code></td><td><code>--krds-button-min-width-sm</code></td><td>64px</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-btn--sm</code></td><td><code>padding</code></td><td><code>--krds-padding-5</code></td><td>12px</td><td><code>padding/5</code></td></tr><tr><td><code>.ds-btn--sm</code></td><td><code>border-radius</code></td><td><code>--krds-radius-medium1</code></td><td>6px</td><td><code>radius/medium1</code></td></tr><tr><td><code>.ds-btn--sm</code></td><td><code>font-size</code></td><td><code>--krds-font-size-label-sm</code></td><td>15px</td><td><code>font-size/label/small</code></td></tr><tr><td><code>.ds-btn--xs</code></td><td><code>height</code></td><td><code>--krds-size-height-5</code></td><td>32px</td><td><code>size-height/5</code></td></tr><tr><td><code>.ds-btn--xs</code></td><td><code>min-width</code></td><td><code>--krds-button-min-width-xs</code></td><td>60px</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-btn--xs</code></td><td><code>padding</code></td><td><code>--krds-padding-4</code></td><td>10px</td><td><code>padding/4</code></td></tr><tr><td><code>.ds-btn--xs</code></td><td><code>gap</code></td><td><code>--krds-gap-1</code></td><td>2px</td><td><code>gap/1</code></td></tr><tr><td><code>.ds-btn--xs</code></td><td><code>border-radius</code></td><td><code>--krds-radius-small3</code></td><td>4px</td><td><code>radius/small3</code></td></tr><tr><td><code>.ds-btn--xs</code></td><td><code>font-size</code></td><td><code>--krds-font-size-label-sm</code></td><td>15px</td><td><code>font-size/label/small</code></td></tr><tr><td><code>.ds-btn--primary</code></td><td><code>background</code></td><td><code>--krds-button-primary-fill</code></td><td><span class=sw style=background:#256ef4></span>#256ef4 / #5784e6</td><td><code>color/button/primary-fill</code></td></tr><tr><td><code>.ds-btn--primary</code></td><td><code>color</code></td><td><code>--krds-text-inverse-static</code></td><td><span class=sw style=background:#ffffff></span>#ffffff / #181b20</td><td><code>color/text/inverse-static</code></td></tr><tr><td><code>.ds-btn--primary:hover</code></td><td><code>background</code></td><td><code>--krds-button-primary-fill-hover</code></td><td><span class=sw style=background:#0b50d0></span>#0b50d0 / #84a2e5</td><td><code>color/button/primary-fill-hover</code></td></tr><tr><td><code>.ds-btn--primary:active</code></td><td><code>background</code></td><td><code>--krds-button-primary-fill-pressed</code></td><td><span class=sw style=background:#083891></span>#083891 / #aec0e8</td><td><code>color/button/primary-fill-pressed</code></td></tr><tr><td><code>.ds-btn--secondary</code></td><td><code>background</code></td><td><code>--krds-button-secondary-fill</code></td><td><span class=sw style=background:#ecf2fe></span>#ecf2fe / #081431</td><td><code>color/button/secondary-fill</code></td></tr><tr><td><code>.ds-btn--secondary</code></td><td><code>border-color</code></td><td><code>--krds-button-secondary-border</code></td><td><span class=sw style=background:#256ef4></span>#256ef4 / #5784e6</td><td><code>color/button/secondary-border</code></td></tr><tr><td><code>.ds-btn--secondary</code></td><td><code>color</code></td><td><code>--krds-text-primary</code></td><td><span class=sw style=background:#0b50d0></span>#0b50d0 / #84a2e5</td><td><code>color/text/primary</code></td></tr><tr><td><code>.ds-btn--secondary:hover</code></td><td><code>background</code></td><td><code>--krds-button-secondary-fill-hover</code></td><td><span class=sw style=background:#d8e5fd></span>#d8e5fd / #0d2761</td><td><code>color/button/secondary-fill-hover</code></td></tr><tr><td><code>.ds-btn--secondary:active</code></td><td><code>background</code></td><td><code>--krds-button-secondary-fill-pressed</code></td><td><span class=sw style=background:#b1cefb></span>#b1cefb / #123a92</td><td><code>color/button/secondary-fill-pressed</code></td></tr><tr><td><code>.ds-btn--tertiary</code></td><td><code>background</code></td><td><code>--krds-button-tertiary-fill</code></td><td><span class=sw style=background:#ffffff00></span>#ffffff00</td><td><code>color/button/tertiary-fill</code></td></tr><tr><td><code>.ds-btn--tertiary</code></td><td><code>border-color</code></td><td><code>--krds-button-tertiary-border</code></td><td><span class=sw style=background:#58616a></span>#58616a / #818ea1</td><td><code>color/button/tertiary-border</code></td></tr><tr><td><code>.ds-btn--tertiary</code></td><td><code>color</code></td><td><code>--krds-text-basic</code></td><td><span class=sw style=background:#1e2124></span>#1e2124 / #f7f7f8</td><td><code>color/text/basic</code></td></tr><tr><td><code>.ds-btn--tertiary:hover</code></td><td><code>background</code></td><td><code>--krds-button-tertiary-fill-hover</code></td><td><span class=sw style=background:#f4f5f6></span>#f4f5f6 / #3e4855</td><td><code>color/button/tertiary-fill-hover</code></td></tr><tr><td><code>.ds-btn--tertiary:active</code></td><td><code>background</code></td><td><code>--krds-button-tertiary-fill-pressed</code></td><td><span class=sw style=background:#e6e8ea></span>#e6e8ea / #515e70</td><td><code>color/button/tertiary-fill-pressed</code></td></tr><tr><td><code>.ds-btn:disabled</code></td><td><code>background</code></td><td><code>--krds-button-disabled-fill</code></td><td><span class=sw style=background:#cdd1d5></span>#cdd1d5 / #3e4855</td><td><code>color/button/disabled-fill</code></td></tr><tr><td><code>.ds-btn:disabled</code></td><td><code>color</code></td><td><code>--krds-text-disabled-on</code></td><td><span class=sw style=background:#6d7882></span>#6d7882 / #64748b</td><td><code>color/text/disabled-on</code></td></tr><tr><td><code>.ds-btn:focus-visible</code></td><td><code>outline</code></td><td><code>--ds-color-action-primary-bg</code></td><td><span class=sw style=background:#154cc5></span>#154cc5 / #5784e6</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-btn:focus-visible</code></td><td><code>outline-offset</code></td><td><code>--krds-focus-ring-offset</code></td><td>2px</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-btn--md .ds-btn__icon</code></td><td><code>width</code></td><td><code>--krds-icon-size-md</code></td><td>20px</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-btn--md .ds-btn__icon</code></td><td><code>height</code></td><td><code>--krds-icon-size-md</code></td><td>20px</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-btn--sm .ds-btn__icon, .ds-btn--xs .ds-btn__icon</code></td><td><code>width</code></td><td><code>--krds-icon-size-sm</code></td><td>16px</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-btn--sm .ds-btn__icon, .ds-btn--xs .ds-btn__icon</code></td><td><code>height</code></td><td><code>--krds-icon-size-sm</code></td><td>16px</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-btn-text</code></td><td><code>gap</code></td><td><code>--krds-gap-2</code></td><td>4px</td><td><code>gap/2</code></td></tr><tr><td><code>.ds-btn-text</code></td><td><code>height</code></td><td><code>--krds-size-height-6</code></td><td>40px</td><td><code>size-height/6</code></td></tr><tr><td><code>.ds-btn-text</code></td><td><code>padding</code></td><td><code>--krds-padding-1</code></td><td>2px</td><td><code>padding/1</code></td></tr><tr><td><code>.ds-btn-text</code></td><td><code>border</code></td><td><code>--krds-border-width-regular</code></td><td>1px</td><td><code>border-width/static-regular</code></td></tr><tr><td><code>.ds-btn-text</code></td><td><code>border</code></td><td><code>--krds-border-transparency</code></td><td><span class=sw style=background:#00000000></span>#00000000</td><td><code>color/border/transparency</code></td></tr><tr><td><code>.ds-btn-text</code></td><td><code>border-radius</code></td><td><code>--krds-radius-medium1</code></td><td>6px</td><td><code>radius/medium1</code></td></tr><tr><td><code>.ds-btn-text</code></td><td><code>background</code></td><td><code>--krds-button-text-fill</code></td><td><span class=sw style=background:#ffffff00></span>#ffffff00</td><td><code>color/button/text-fill</code></td></tr><tr><td><code>.ds-btn-text</code></td><td><code>color</code></td><td><code>--krds-text-basic</code></td><td><span class=sw style=background:#1e2124></span>#1e2124 / #f7f7f8</td><td><code>color/text/basic</code></td></tr><tr><td><code>.ds-btn-text</code></td><td><code>font-family</code></td><td><code>--krds-font-family</code></td><td>Pretendard …</td><td><code>typo/font/type</code></td></tr><tr><td><code>.ds-btn-text</code></td><td><code>font-size</code></td><td><code>--krds-font-size-label-lg</code></td><td>19px</td><td><code>font-size/label/large</code></td></tr><tr><td><code>.ds-btn-text</code></td><td><code>font-weight</code></td><td><code>--krds-font-weight-regular</code></td><td>400</td><td><code>typo/font-weight/regular</code></td></tr><tr><td><code>.ds-btn-text</code></td><td><code>line-height</code></td><td><code>--krds-line-height-body</code></td><td>1.5</td><td><code>label/* lineHeight</code></td></tr><tr><td><code>.ds-btn-text--md</code></td><td><code>height</code></td><td><code>--krds-size-height-5</code></td><td>32px</td><td><code>size-height/5</code></td></tr><tr><td><code>.ds-btn-text--md</code></td><td><code>border-radius</code></td><td><code>--krds-radius-small3</code></td><td>4px</td><td><code>radius/small3</code></td></tr><tr><td><code>.ds-btn-text--md</code></td><td><code>font-size</code></td><td><code>--krds-font-size-label-md</code></td><td>17px</td><td><code>font-size/label/medium</code></td></tr><tr><td><code>.ds-btn-text--sm</code></td><td><code>height</code></td><td><code>--krds-size-height-4</code></td><td>24px</td><td><code>size-height/4</code></td></tr><tr><td><code>.ds-btn-text--sm</code></td><td><code>gap</code></td><td><code>--krds-gap-1</code></td><td>2px</td><td><code>gap/1</code></td></tr><tr><td><code>.ds-btn-text--sm</code></td><td><code>border-radius</code></td><td><code>--krds-radius-small2</code></td><td>4px</td><td><code>radius/small2</code></td></tr><tr><td><code>.ds-btn-text--sm</code></td><td><code>font-size</code></td><td><code>--krds-font-size-label-sm</code></td><td>15px</td><td><code>font-size/label/small</code></td></tr><tr><td><code>.ds-btn-text:hover</code></td><td><code>background</code></td><td><code>--krds-button-text-fill-hover</code></td><td><span class=sw style=background:#eef2f7></span>#eef2f7 / #3e4855</td><td><code>color/button/text-fill-hover</code></td></tr><tr><td><code>.ds-btn-text:active</code></td><td><code>background</code></td><td><code>--krds-button-text-fill-pressed</code></td><td><span class=sw style=background:#d6e0eb></span>#d6e0eb / #515e70</td><td><code>color/button/text-fill-pressed</code></td></tr><tr><td><code>.ds-btn-text:disabled</code></td><td><code>background</code></td><td><code>--krds-button-text-fill</code></td><td><span class=sw style=background:#ffffff00></span>#ffffff00</td><td><code>color/button/text-fill</code></td></tr><tr><td><code>.ds-btn-text:disabled</code></td><td><code>color</code></td><td><code>--krds-text-disabled</code></td><td><span class=sw style=background:#8a949e></span>#8a949e / #64748b</td><td><code>color/text/disabled</code></td></tr><tr><td><code>.ds-btn-text:focus-visible</code></td><td><code>outline</code></td><td><code>--ds-color-action-primary-bg</code></td><td><span class=sw style=background:#154cc5></span>#154cc5 / #5784e6</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-btn-text:focus-visible</code></td><td><code>outline-offset</code></td><td><code>--krds-focus-ring-offset</code></td><td>2px</td><td><span class=muted>—</span></td></tr></tbody></table></div>
+  <details class="codebox"><summary>코드 보기</summary>
+    <div class="codebar"><span class="ds-help">마크업과 CSS 입니다. 토큰 변수는 tokens.css 에 있습니다.</span><button class="ds-btn ds-btn--tertiary ds-btn--xs" data-copy="snippet" data-target="snip-button" type="button">코드 복사</button></div>
+    <pre class="code snippet"><code id="snip-button">&lt;button class=&quot;ds-btn ds-btn--primary&quot; type=&quot;button&quot;&gt;Primary&lt;/button&gt;
+&lt;button class=&quot;ds-btn ds-btn--secondary&quot; type=&quot;button&quot;&gt;Secondary&lt;/button&gt;
+&lt;button class=&quot;ds-btn ds-btn--tertiary&quot; type=&quot;button&quot;&gt;Tertiary&lt;/button&gt;
+
+&lt;button class=&quot;ds-btn ds-btn--primary ds-btn--xl&quot; type=&quot;button&quot;&gt;XLarge&lt;/button&gt;
+&lt;button class=&quot;ds-btn ds-btn--primary ds-btn--lg&quot; type=&quot;button&quot;&gt;Large&lt;/button&gt;
+&lt;button class=&quot;ds-btn ds-btn--primary ds-btn--md&quot; type=&quot;button&quot;&gt;Medium&lt;/button&gt;
+&lt;button class=&quot;ds-btn ds-btn--primary ds-btn--sm&quot; type=&quot;button&quot;&gt;Small&lt;/button&gt;
+&lt;button class=&quot;ds-btn ds-btn--primary ds-btn--xs&quot; type=&quot;button&quot;&gt;XSmall&lt;/button&gt;
+
+&lt;button class=&quot;ds-btn ds-btn--primary&quot; type=&quot;button&quot;&gt;기본&lt;/button&gt;
+&lt;button class=&quot;ds-btn ds-btn--primary&quot; type=&quot;button&quot; disabled&gt;비활성&lt;/button&gt;
+&lt;button class=&quot;ds-btn ds-btn--secondary&quot; type=&quot;button&quot;&gt;기본&lt;/button&gt;
+&lt;button class=&quot;ds-btn ds-btn--secondary&quot; type=&quot;button&quot; disabled&gt;비활성&lt;/button&gt;
+&lt;button class=&quot;ds-btn ds-btn--tertiary&quot; type=&quot;button&quot;&gt;기본&lt;/button&gt;
+&lt;button class=&quot;ds-btn ds-btn--tertiary&quot; type=&quot;button&quot; disabled&gt;비활성&lt;/button&gt;
+
+&lt;button class=&quot;ds-btn ds-btn--primary&quot; type=&quot;button&quot;&gt;&lt;span class=&quot;ds-btn__icon ds-btn__icon--download&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;다운로드&lt;/button&gt;
+&lt;button class=&quot;ds-btn ds-btn--secondary&quot; type=&quot;button&quot;&gt;다음&lt;span class=&quot;ds-btn__icon ds-btn__icon--arrow-right&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;button class=&quot;ds-btn ds-btn--tertiary&quot; type=&quot;button&quot;&gt;&lt;span class=&quot;ds-btn__icon ds-btn__icon--download&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;저장&lt;span class=&quot;ds-btn__icon ds-btn__icon--arrow-right&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;/button&gt;
+
+&lt;button class=&quot;ds-btn ds-btn--primary ds-btn--lg ds-btn--block&quot; type=&quot;button&quot;&gt;결제하기&lt;/button&gt;
+
+&lt;button class=&quot;ds-btn-text&quot; type=&quot;button&quot;&gt;Large&lt;/button&gt;
+&lt;button class=&quot;ds-btn-text ds-btn-text--md&quot; type=&quot;button&quot;&gt;Medium&lt;/button&gt;
+&lt;button class=&quot;ds-btn-text ds-btn-text--sm&quot; type=&quot;button&quot;&gt;Small&lt;/button&gt;
+&lt;button class=&quot;ds-btn-text&quot; type=&quot;button&quot; disabled&gt;비활성&lt;/button&gt;
+&lt;button class=&quot;ds-btn-text&quot; type=&quot;button&quot;&gt;&lt;span class=&quot;ds-btn__icon ds-btn__icon--download&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;저장&lt;/button&gt;
+
+/* CSS */
+.ds-btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:var(--krds-gap-2);
+  height:var(--krds-size-height-8);
+  min-width:var(--krds-button-min-width-lg);
+  padding:0 var(--krds-padding-7);
+  border:var(--krds-border-width-regular) solid transparent;
+  border-radius:var(--krds-radius-medium3);
+  font-family:var(--krds-font-family);
+  font-size:var(--krds-font-size-label-lg);
+  font-weight:var(--krds-font-weight-regular);
+  line-height:var(--krds-line-height-body);
+  cursor:pointer;
+  text-decoration:none;
+  white-space:nowrap;
+}
+.ds-btn--xl {
+  height:var(--krds-size-height-9);
+  min-width:var(--krds-button-min-width-xl);
+  padding:0 var(--krds-padding-8);
+  border-radius:var(--krds-radius-medium4);
+}
+.ds-btn--lg {
+  height:var(--krds-size-height-8);
+}
+.ds-btn--md {
+  height:var(--krds-size-height-7);
+  min-width:var(--krds-button-min-width-md);
+  padding:0 var(--krds-padding-6);
+  border-radius:var(--krds-radius-medium2);
+  font-size:var(--krds-font-size-label-md);
+}
+.ds-btn--sm {
+  height:var(--krds-size-height-6);
+  min-width:var(--krds-button-min-width-sm);
+  padding:0 var(--krds-padding-5);
+  border-radius:var(--krds-radius-medium1);
+  font-size:var(--krds-font-size-label-sm);
+}
+.ds-btn--xs {
+  height:var(--krds-size-height-5);
+  min-width:var(--krds-button-min-width-xs);
+  padding:0 var(--krds-padding-4);
+  gap:var(--krds-gap-1);
+  border-radius:var(--krds-radius-small3);
+  font-size:var(--krds-font-size-label-sm);
+}
+.ds-btn--block {
+  display:flex;
+  width:100%;
+}
+.ds-btn--primary {
+  background:var(--krds-button-primary-fill);
+  color:var(--krds-text-inverse-static);
+}
+.ds-btn--primary:hover {
+  background:var(--krds-button-primary-fill-hover);
+}
+.ds-btn--primary:active {
+  background:var(--krds-button-primary-fill-pressed);
+}
+.ds-btn--secondary {
+  background:var(--krds-button-secondary-fill);
+  border-color:var(--krds-button-secondary-border);
+  color:var(--krds-text-primary);
+}
+.ds-btn--secondary:hover {
+  background:var(--krds-button-secondary-fill-hover);
+}
+.ds-btn--secondary:active {
+  background:var(--krds-button-secondary-fill-pressed);
+}
+.ds-btn--tertiary {
+  background:var(--krds-button-tertiary-fill);
+  border-color:var(--krds-button-tertiary-border);
+  color:var(--krds-text-basic);
+}
+.ds-btn--tertiary:hover {
+  background:var(--krds-button-tertiary-fill-hover);
+}
+.ds-btn--tertiary:active {
+  background:var(--krds-button-tertiary-fill-pressed);
+}
+.ds-btn:disabled {
+  background:var(--krds-button-disabled-fill);
+  border-color:transparent;
+  color:var(--krds-text-disabled-on);
+  cursor:not-allowed;
+}
+.ds-btn:focus-visible,.ds-input:focus-visible,.ds-chip:focus-visible {
+  outline:2px solid var(--ds-color-action-primary-bg);
+  outline-offset:var(--krds-focus-ring-offset);
+}
+.ds-btn--md .ds-btn__icon {
+  width:var(--krds-icon-size-md);
+  height:var(--krds-icon-size-md);
+}
+.ds-btn--sm .ds-btn__icon,.ds-btn--xs .ds-btn__icon {
+  width:var(--krds-icon-size-sm);
+  height:var(--krds-icon-size-sm);
+}
+.ds-btn-text {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:var(--krds-gap-2);
+  height:var(--krds-size-height-6);
+  padding:0 var(--krds-padding-1);
+  border:var(--krds-border-width-regular) solid var(--krds-border-transparency);
+  border-radius:var(--krds-radius-medium1);
+  background:var(--krds-button-text-fill);
+  color:var(--krds-text-basic);
+  font-family:var(--krds-font-family);
+  font-size:var(--krds-font-size-label-lg);
+  font-weight:var(--krds-font-weight-regular);
+  line-height:var(--krds-line-height-body);
+  cursor:pointer;
+  text-decoration:none;
+  white-space:nowrap;
+}
+.ds-btn-text--md {
+  height:var(--krds-size-height-5);
+  border-radius:var(--krds-radius-small3);
+  font-size:var(--krds-font-size-label-md);
+}
+.ds-btn-text--sm {
+  height:var(--krds-size-height-4);
+  gap:var(--krds-gap-1);
+  border-radius:var(--krds-radius-small2);
+  font-size:var(--krds-font-size-label-sm);
+}
+.ds-btn-text:hover {
+  background:var(--krds-button-text-fill-hover);
+}
+.ds-btn-text:active {
+  background:var(--krds-button-text-fill-pressed);
+}
+.ds-btn-text:disabled {
+  background:var(--krds-button-text-fill);
+  color:var(--krds-text-disabled);
+  cursor:not-allowed;
+}
+.ds-btn-text:focus-visible {
+  outline:2px solid var(--ds-color-action-primary-bg);
+  outline-offset:var(--krds-focus-ring-offset);
+}</code></pre>
+  </details>
+</section>
+<section class="comp" id="field">
+  <div class="comp-head"><h2>Field</h2><p>라벨 → 입력 박스 → 메시지를 한 묶음으로 만드는 틀. KRDS 규칙에 따라 묶음 안 간격은 8px 입니다. 메시지는 안내·성공·오류 3종입니다.</p><div class="classes"><code>.ds-field</code><code>.ds-label</code><code>.ds-help</code><code>.ds-msg</code></div><p class="usedby">KRDS Figma 원본: <a href="https://www.figma.com/design/Qb3UO8uvuJI4KYBYYfdBZE/?node-id=288-26188" target="_blank" rel="noopener">Select 컴포넌트</a> · <a href="https://www.figma.com/design/Qb3UO8uvuJI4KYBYYfdBZE/?node-id=5173-4612" target="_blank" rel="noopener">Select 가이드</a></p></div>
+  <div class="demo"><div class="demo-row"><span class="demo-label">기본 + 힌트(ds-help)</span><div class="demo-items demo-items--col"><div class="ds-field">
+  <label class="ds-label" for="cf-name">이름</label>
+  <p class="ds-help">입력 시 필요한 정보를 입력해 주세요.</p>
+  <input class="ds-input" id="cf-name" type="text" placeholder="이름을 입력해 주세요.">
+</div></div></div><div class="demo-row"><span class="demo-label">필수 표시</span><div class="demo-items demo-items--col"><div class="ds-field">
+  <label class="ds-label" for="cf-email">이메일<span class="req" aria-hidden="true">*</span></label>
+  <input class="ds-input" id="cf-email" type="email" placeholder="name@example.com" required>
+</div></div></div><div class="demo-row"><span class="demo-label">메시지 3종 — 안내(info) · 성공(success) · 오류(danger, 입력창이 빨간 2px 테두리)</span><div class="demo-items demo-items--col"><div class="ds-field">
+  <label class="ds-label" for="cf-a">안내</label>
+  <input class="ds-input" id="cf-a" type="text" value="홍길동">
+  <p class="ds-msg ds-msg--info">메시지를 입력해 주세요</p>
+</div>
+<div class="ds-field">
+  <label class="ds-label" for="cf-b">성공</label>
+  <input class="ds-input" id="cf-b" type="text" value="hong@example.com">
+  <p class="ds-msg ds-msg--success">사용할 수 있는 이메일이에요</p>
+</div>
+<div class="ds-field is-error">
+  <label class="ds-label" for="cf-c">오류</label>
+  <input class="ds-input" id="cf-c" type="tel" value="010-12">
+  <p class="ds-msg ds-msg--danger">연락처 형식이 올바르지 않아요</p>
+</div></div></div></div>
+  <h3>사용 규칙</h3>
+  <ul class="plain"><li>입력창은 항상 라벨과 짝으로 만든다. <code>&lt;label for&gt;</code> 와 입력창의 <code>id</code> 를 맞춘다.</li><li>순서는 라벨, (힌트), 입력 박스, 메시지. 묶음 안 간격 8px(<code>gap/3</code>)은 <code>ds-field</code> 가 만든다.</li><li>필수 항목의 <code>*</code> 에는 <code>aria-hidden="true"</code> 를 붙이고, 입력창에는 <code>required</code> 를 둔다.</li><li>메시지는 아이콘이 붙는 <code>ds-msg--info|success|danger</code>. 오류일 때는 <code>ds-field</code> 에 <code>is-error</code> 도 함께 붙여 박스 테두리를 빨간 2px 로 바꾼다. 힌트 글(<code>ds-help</code>)은 아이콘 없는 보조 설명이다.</li><li>묶음 사이 간격은 템플릿(레이아웃)이 정한다. Field 자체는 바깥 여백이 없다.</li></ul>
+  <h3>디자인 토큰</h3>
+  <div class="tablewrap"><table class="spec-table"><thead><tr><th>적용 대상</th><th>속성</th><th>토큰</th><th>값 (라이트 / 다크)</th><th>KRDS Figma 변수</th></tr></thead><tbody><tr><td><code>.ds-field</code></td><td><code>gap</code></td><td><code>--krds-gap-3</code></td><td>8px</td><td><code>gap/3</code></td></tr><tr><td><code>.ds-field</code></td><td><code>font-family</code></td><td><code>--krds-font-family</code></td><td>Pretendard …</td><td><code>typo/font/type</code></td></tr><tr><td><code>.ds-label</code></td><td><code>font-size</code></td><td><code>--krds-font-size-label-sm</code></td><td>15px</td><td><code>font-size/label/small</code></td></tr><tr><td><code>.ds-label</code></td><td><code>font-weight</code></td><td><code>--krds-font-weight-regular</code></td><td>400</td><td><code>typo/font-weight/regular</code></td></tr><tr><td><code>.ds-label</code></td><td><code>line-height</code></td><td><code>--krds-line-height-body</code></td><td>1.5</td><td><code>label/* lineHeight</code></td></tr><tr><td><code>.ds-label</code></td><td><code>color</code></td><td><code>--krds-text-basic</code></td><td><span class=sw style=background:#1e2124></span>#1e2124 / #f7f7f8</td><td><code>color/text/basic</code></td></tr><tr><td><code>.ds-label .req</code></td><td><code>color</code></td><td><code>--krds-text-danger</code></td><td><span class=sw style=background:#bd2c0f></span>#bd2c0f / #dd8484</td><td><code>color/text/danger</code></td></tr><tr><td><code>.ds-help</code></td><td><code>font-size</code></td><td><code>--krds-font-size-label-xs</code></td><td>13px</td><td><code>font-size/label/xsmall</code></td></tr><tr><td><code>.ds-help</code></td><td><code>line-height</code></td><td><code>--krds-line-height-body</code></td><td>1.5</td><td><code>label/* lineHeight</code></td></tr><tr><td><code>.ds-help</code></td><td><code>color</code></td><td><code>--krds-text-subtle</code></td><td><span class=sw style=background:#464c53></span>#464c53 / #bec3cb</td><td><code>color/text/subtle</code></td></tr><tr><td><code>.ds-msg</code></td><td><code>gap</code></td><td><code>--krds-gap-2</code></td><td>4px</td><td><code>gap/2</code></td></tr><tr><td><code>.ds-msg</code></td><td><code>font-size</code></td><td><code>--krds-font-size-label-xs</code></td><td>13px</td><td><code>font-size/label/xsmall</code></td></tr><tr><td><code>.ds-msg</code></td><td><code>line-height</code></td><td><code>--krds-line-height-body</code></td><td>1.5</td><td><code>label/* lineHeight</code></td></tr><tr><td><code>.ds-msg::before</code></td><td><code>width</code></td><td><code>--krds-msg-icon-size</code></td><td>16px</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-msg::before</code></td><td><code>height</code></td><td><code>--krds-msg-icon-size</code></td><td>16px</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-msg::before</code></td><td><code>margin-top</code></td><td><code>--krds-padding-1</code></td><td>2px</td><td><code>padding/1</code></td></tr><tr><td><code>.ds-msg::before</code></td><td><code>background</code></td><td><code>--krds-msg-icon-glyph</code></td><td>13.3333px</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-msg--info</code></td><td><code>color</code></td><td><code>--krds-text-information</code></td><td><span class=sw style=background:#096ab3></span>#096ab3 / #53c6e2</td><td><code>color/text/information</code></td></tr><tr><td><code>.ds-msg--info</code></td><td><code>--ico</code></td><td><code>--krds-icon-msg-info</code></td><td>SVG 아이콘</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-msg--success</code></td><td><code>color</code></td><td><code>--krds-text-success</code></td><td><span class=sw style=background:#267337></span>#267337 / #5fd68b</td><td><code>color/text/success</code></td></tr><tr><td><code>.ds-msg--success</code></td><td><code>--ico</code></td><td><code>--krds-icon-msg-success</code></td><td>SVG 아이콘</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-msg--danger</code></td><td><code>color</code></td><td><code>--krds-text-danger</code></td><td><span class=sw style=background:#bd2c0f></span>#bd2c0f / #dd8484</td><td><code>color/text/danger</code></td></tr><tr><td><code>.ds-msg--danger</code></td><td><code>--ico</code></td><td><code>--krds-icon-msg-danger</code></td><td>SVG 아이콘</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-field.is-error .ds-input</code></td><td><code>padding</code></td><td><code>--krds-padding-6</code></td><td>16px</td><td><code>padding/6</code></td></tr><tr><td><code>.ds-field.is-error .ds-input</code></td><td><code>border</code></td><td><code>--krds-border-width-medium</code></td><td>2px</td><td><code>border-width/static-medium</code></td></tr><tr><td><code>.ds-field.is-error .ds-input</code></td><td><code>border</code></td><td><code>--krds-input-border-error</code></td><td><span class=sw style=background:#de3412></span>#de3412 / #da5757</td><td><code>color/input/border-error</code></td></tr></tbody></table></div>
+  <details class="codebox"><summary>코드 보기</summary>
+    <div class="codebar"><span class="ds-help">마크업과 CSS 입니다. 토큰 변수는 tokens.css 에 있습니다.</span><button class="ds-btn ds-btn--tertiary ds-btn--xs" data-copy="snippet" data-target="snip-field" type="button">코드 복사</button></div>
+    <pre class="code snippet"><code id="snip-field">&lt;div class=&quot;ds-field&quot;&gt;
+  &lt;label class=&quot;ds-label&quot; for=&quot;cf-name&quot;&gt;이름&lt;/label&gt;
+  &lt;p class=&quot;ds-help&quot;&gt;입력 시 필요한 정보를 입력해 주세요.&lt;/p&gt;
+  &lt;input class=&quot;ds-input&quot; id=&quot;cf-name&quot; type=&quot;text&quot; placeholder=&quot;이름을 입력해 주세요.&quot;&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;ds-field&quot;&gt;
+  &lt;label class=&quot;ds-label&quot; for=&quot;cf-email&quot;&gt;이메일&lt;span class=&quot;req&quot; aria-hidden=&quot;true&quot;&gt;*&lt;/span&gt;&lt;/label&gt;
+  &lt;input class=&quot;ds-input&quot; id=&quot;cf-email&quot; type=&quot;email&quot; placeholder=&quot;name@example.com&quot; required&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;ds-field&quot;&gt;
+  &lt;label class=&quot;ds-label&quot; for=&quot;cf-a&quot;&gt;안내&lt;/label&gt;
+  &lt;input class=&quot;ds-input&quot; id=&quot;cf-a&quot; type=&quot;text&quot; value=&quot;홍길동&quot;&gt;
+  &lt;p class=&quot;ds-msg ds-msg--info&quot;&gt;메시지를 입력해 주세요&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;ds-field&quot;&gt;
+  &lt;label class=&quot;ds-label&quot; for=&quot;cf-b&quot;&gt;성공&lt;/label&gt;
+  &lt;input class=&quot;ds-input&quot; id=&quot;cf-b&quot; type=&quot;text&quot; value=&quot;hong@example.com&quot;&gt;
+  &lt;p class=&quot;ds-msg ds-msg--success&quot;&gt;사용할 수 있는 이메일이에요&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;ds-field is-error&quot;&gt;
+  &lt;label class=&quot;ds-label&quot; for=&quot;cf-c&quot;&gt;오류&lt;/label&gt;
+  &lt;input class=&quot;ds-input&quot; id=&quot;cf-c&quot; type=&quot;tel&quot; value=&quot;010-12&quot;&gt;
+  &lt;p class=&quot;ds-msg ds-msg--danger&quot;&gt;연락처 형식이 올바르지 않아요&lt;/p&gt;
+&lt;/div&gt;
+
+/* CSS */
+.ds-field {
+  display:flex;
+  flex-direction:column;
+  gap:var(--krds-gap-3);
+  min-width:0;
+  font-family:var(--krds-font-family);
+}
+.ds-label {
+  font-size:var(--krds-font-size-label-sm);
+  font-weight:var(--krds-font-weight-regular);
+  line-height:var(--krds-line-height-body);
+  color:var(--krds-text-basic);
+}
+.ds-label .req {
+  color:var(--krds-text-danger);
+  margin-left:2px;
+}
+.ds-help {
+  font-size:var(--krds-font-size-label-xs);
+  line-height:var(--krds-line-height-body);
+  color:var(--krds-text-subtle);
+}
+.ds-msg {
+  display:flex;
+  align-items:flex-start;
+  gap:var(--krds-gap-2);
+  font-size:var(--krds-font-size-label-xs);
+  line-height:var(--krds-line-height-body);
+}
+.ds-msg::before {
+  content:&quot;&quot;;
+  flex:none;
+  width:var(--krds-msg-icon-size);
+  height:var(--krds-msg-icon-size);
+  margin-top:var(--krds-padding-1);
+  background:var(--ico) center/var(--krds-msg-icon-glyph) no-repeat;
+}
+.ds-msg--info {
+  color:var(--krds-text-information);
+  --ico:var(--krds-icon-msg-info);
+}
+.ds-msg--success {
+  color:var(--krds-text-success);
+  --ico:var(--krds-icon-msg-success);
+}
+.ds-msg--danger {
+  color:var(--krds-text-danger);
+  --ico:var(--krds-icon-msg-danger);
+}
+.ds-field.is-error .ds-input {
+  padding:0 calc(var(--krds-padding-6) - 1px);
+  border:var(--krds-border-width-medium) solid var(--krds-input-border-error);
+}</code></pre>
+  </details>
+</section>
+<section class="comp" id="input">
+  <div class="comp-head"><h2>Select · Input</h2><p>KRDS 셀렉트 박스. 크기 3종(Large 56 · Medium 48 · Small 40), 상태 6종(기본·포커스·완료·오류·비활성·보기). 한 줄 입력과 여러 줄 입력(textarea)도 같은 박스 스타일을 씁니다.</p><div class="classes"><code>.ds-input</code><code>.ds-select</code><code>.ds-options</code><code>.ds-option</code><code>.ds-select-text</code></div><p class="usedby">KRDS Figma 원본: <a href="https://www.figma.com/design/Qb3UO8uvuJI4KYBYYfdBZE/?node-id=288-26188" target="_blank" rel="noopener">Select 컴포넌트</a> · <a href="https://www.figma.com/design/Qb3UO8uvuJI4KYBYYfdBZE/?node-id=5173-4612" target="_blank" rel="noopener">Select 가이드</a></p></div>
+  <div class="demo"><div class="demo-row"><span class="demo-label">크기 — Large · Medium · Small</span><div class="demo-items demo-items--col"><div class="ds-select"><select class="ds-input" aria-label="Large" required>
+  <option value="" selected disabled>선택해주세요.</option><option>옵션 1</option><option>옵션 2</option>
+</select></div>
+<div class="ds-select ds-select--md"><select class="ds-input ds-input--md" aria-label="Medium" required>
+  <option value="" selected disabled>선택해주세요.</option><option>옵션 1</option><option>옵션 2</option>
+</select></div>
+<div class="ds-select ds-select--sm"><select class="ds-input ds-input--sm" aria-label="Small" required>
+  <option value="" selected disabled>선택해주세요.</option><option>옵션 1</option><option>옵션 2</option>
+</select></div></div></div><div class="demo-row"><span class="demo-label">상태 — 기본 · 포커스(눌러 보세요) · 완료 · 오류 · 비활성 · 보기</span><div class="demo-items demo-items--col"><div class="ds-field"><label class="ds-label" for="ci-1">기본</label><div class="ds-select"><select class="ds-input" id="ci-1" required><option value="" selected disabled>선택해주세요.</option><option>옵션 1</option></select></div></div>
+<div class="ds-field"><label class="ds-label" for="ci-2">완료</label><div class="ds-select"><select class="ds-input" id="ci-2"><option selected>옵션 1</option><option>옵션 2</option></select></div><p class="ds-msg ds-msg--success">선택이 완료되었어요</p></div>
+<div class="ds-field is-error"><label class="ds-label" for="ci-3">오류</label><div class="ds-select"><select class="ds-input" id="ci-3" required><option value="" selected disabled>선택해주세요.</option><option>옵션 1</option></select></div><p class="ds-msg ds-msg--danger">필수 항목입니다</p></div>
+<div class="ds-field"><label class="ds-label" for="ci-4">비활성</label><div class="ds-select"><select class="ds-input" id="ci-4" disabled><option>선택해주세요.</option></select></div></div>
+<div class="ds-field"><label class="ds-label" for="ci-5">보기(view)</label><div class="ds-select"><select class="ds-input ds-input--view" id="ci-5" disabled><option>옵션 1</option></select></div></div></div></div><div class="demo-row"><span class="demo-label">열림 (Open) — 옵션 상태: 기본 · 호버 · 눌림 · 선택됨 (마우스를 올려 보세요)</span><div class="demo-items demo-items--col"><ul class="ds-options" role="listbox" aria-label="옵션 목록">
+  <li class="ds-option" role="option">옵션</li>
+  <li class="ds-option" role="option">옵션 (호버해 보세요)</li>
+  <li class="ds-option" role="option" aria-selected="true">옵션 (선택됨)</li>
+  <li class="ds-option" role="option">옵션</li>
+</ul></div></div><div class="demo-row"><span class="demo-label">텍스트형 (Select_text) — xl 24 굵게 · md 17 · sm 15</span><div class="demo-items"><button class="ds-select-text ds-select-text--xl" type="button" aria-haspopup="listbox">레이블</button>
+<button class="ds-select-text" type="button" aria-haspopup="listbox">레이블</button>
+<button class="ds-select-text ds-select-text--sm" type="button" aria-haspopup="listbox">레이블</button></div></div><div class="demo-row"><span class="demo-label">한 줄 입력 · 여러 줄 입력 (같은 박스 스타일, 포커스는 파란 2px)</span><div class="demo-items demo-items--col"><input class="ds-input" type="text" placeholder="내용을 입력해 주세요." aria-label="텍스트">
+<input class="ds-input" type="text" value="수정할 수 없어요." disabled aria-label="비활성 입력">
+<textarea class="ds-input" placeholder="내용을 입력해 주세요." aria-label="여러 줄 입력"></textarea></div></div></div>
+  <h3>사용 규칙</h3>
+  <ul class="plain"><li>셀렉트는 <code>&lt;div class="ds-select"&gt;&lt;select class="ds-input"&gt;</code> 로 감싼다. 화살표는 <code>ds-select</code> 가 그리고, 글자색을 따라 다크 모드에서도 보인다. 크기는 래퍼와 select 양쪽에 <code>--md</code>/<code>--sm</code> 을 붙인다.</li><li>기본 높이 56(Large), <code>--md</code> 48, <code>--sm</code> 40. 플레이스홀더는 <code>&lt;option value="" disabled selected&gt;</code> 로 만들고 <code>required</code> 를 두면 회색으로 보인다.</li><li>포커스는 파란 2px 테두리, 오류는 빨간 2px 테두리(바깥 <code>ds-field</code> 에 <code>is-error</code>), 비활성은 회색 면. 직접 만들지 않는다.</li><li><code>ds-input--view</code> 는 값을 보여 주기만 하는 읽기 전용 상태. 비활성과 면 색은 같고 글자가 더 진하다.</li><li>열림 목록(<code>ds-options</code>)은 네이티브 <code>&lt;select&gt;</code> 의 팝업이 아니라 직접 만드는 목록의 모양이다. 옵션 하나가 <code>ds-option</code>, 선택된 항목은 <code>aria-selected="true"</code> 로 표시하고 앞에 체크가 붙는다.</li><li><code>.ds-select-text</code> 는 박스 없는 텍스트형. 제목 옆 필터처럼 쓰고, 열림 동작은 직접 구현한다.</li><li>단독으로 쓸 때는 <code>aria-label</code> 을 달고, 가능하면 Field 로 감싸 라벨을 보여 준다.</li></ul>
+  <h3>디자인 토큰</h3>
+  <div class="tablewrap"><table class="spec-table"><thead><tr><th>적용 대상</th><th>속성</th><th>토큰</th><th>값 (라이트 / 다크)</th><th>KRDS Figma 변수</th></tr></thead><tbody><tr><td><code>.ds-input:focus-visible</code></td><td><code>outline</code></td><td><code>--ds-color-action-primary-bg</code></td><td><span class=sw style=background:#154cc5></span>#154cc5 / #5784e6</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-input:focus-visible</code></td><td><code>outline-offset</code></td><td><code>--krds-focus-ring-offset</code></td><td>2px</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-input</code></td><td><code>height</code></td><td><code>--krds-size-height-8</code></td><td>56px</td><td><code>size-height/8</code></td></tr><tr><td><code>.ds-input</code></td><td><code>padding</code></td><td><code>--krds-padding-6</code></td><td>16px</td><td><code>padding/6</code></td></tr><tr><td><code>.ds-input</code></td><td><code>border</code></td><td><code>--krds-border-width-regular</code></td><td>1px</td><td><code>border-width/static-regular</code></td></tr><tr><td><code>.ds-input</code></td><td><code>border</code></td><td><code>--krds-input-border</code></td><td><span class=sw style=background:#58616a></span>#58616a / #818ea1</td><td><code>color/input/border</code></td></tr><tr><td><code>.ds-input</code></td><td><code>border-radius</code></td><td><code>--krds-radius-medium3</code></td><td>8px</td><td><code>radius/medium3</code></td></tr><tr><td><code>.ds-input</code></td><td><code>background-color</code></td><td><code>--krds-input-surface</code></td><td><span class=sw style=background:#ffffff></span>#ffffff / #2b323a</td><td><code>color/input/surface</code></td></tr><tr><td><code>.ds-input</code></td><td><code>color</code></td><td><code>--krds-text-basic</code></td><td><span class=sw style=background:#1e2124></span>#1e2124 / #f7f7f8</td><td><code>color/text/basic</code></td></tr><tr><td><code>.ds-input</code></td><td><code>font-family</code></td><td><code>--krds-font-family</code></td><td>Pretendard …</td><td><code>typo/font/type</code></td></tr><tr><td><code>.ds-input</code></td><td><code>font-size</code></td><td><code>--krds-font-size-label-lg</code></td><td>19px</td><td><code>font-size/label/large</code></td></tr><tr><td><code>.ds-input</code></td><td><code>line-height</code></td><td><code>--krds-line-height-body</code></td><td>1.5</td><td><code>label/* lineHeight</code></td></tr><tr><td><code>.ds-input</code></td><td><code>font-weight</code></td><td><code>--krds-font-weight-regular</code></td><td>400</td><td><code>typo/font-weight/regular</code></td></tr><tr><td><code>.ds-input--md</code></td><td><code>height</code></td><td><code>--krds-size-height-7</code></td><td>48px</td><td><code>size-height/7</code></td></tr><tr><td><code>.ds-input--md</code></td><td><code>border-radius</code></td><td><code>--krds-radius-medium2</code></td><td>6px</td><td><code>radius/medium2</code></td></tr><tr><td><code>.ds-input--md</code></td><td><code>font-size</code></td><td><code>--krds-font-size-label-md</code></td><td>17px</td><td><code>font-size/label/medium</code></td></tr><tr><td><code>.ds-input--sm</code></td><td><code>height</code></td><td><code>--krds-size-height-6</code></td><td>40px</td><td><code>size-height/6</code></td></tr><tr><td><code>.ds-input--sm</code></td><td><code>border-radius</code></td><td><code>--krds-radius-medium1</code></td><td>6px</td><td><code>radius/medium1</code></td></tr><tr><td><code>.ds-input--sm</code></td><td><code>font-size</code></td><td><code>--krds-font-size-label-sm</code></td><td>15px</td><td><code>font-size/label/small</code></td></tr><tr><td><code>textarea.ds-input</code></td><td><code>padding</code></td><td><code>--krds-padding-5</code></td><td>12px</td><td><code>padding/5</code></td></tr><tr><td><code>textarea.ds-input</code></td><td><code>padding</code></td><td><code>--krds-padding-6</code></td><td>16px</td><td><code>padding/6</code></td></tr><tr><td><code>.ds-input::placeholder</code></td><td><code>color</code></td><td><code>--krds-text-disabled</code></td><td><span class=sw style=background:#8a949e></span>#8a949e / #64748b</td><td><code>color/text/disabled</code></td></tr><tr><td><code>.ds-input:focus</code></td><td><code>padding</code></td><td><code>--krds-padding-6</code></td><td>16px</td><td><code>padding/6</code></td></tr><tr><td><code>.ds-input:focus</code></td><td><code>border</code></td><td><code>--krds-border-width-medium</code></td><td>2px</td><td><code>border-width/static-medium</code></td></tr><tr><td><code>.ds-input:focus</code></td><td><code>border</code></td><td><code>--krds-input-border-active</code></td><td><span class=sw style=background:#256ef4></span>#256ef4 / #5784e6</td><td><code>color/input/border-active</code></td></tr><tr><td><code>textarea.ds-input:focus</code></td><td><code>padding</code></td><td><code>--krds-padding-5</code></td><td>12px</td><td><code>padding/5</code></td></tr><tr><td><code>textarea.ds-input:focus</code></td><td><code>padding</code></td><td><code>--krds-padding-6</code></td><td>16px</td><td><code>padding/6</code></td></tr><tr><td><code>.ds-input:disabled</code></td><td><code>background-color</code></td><td><code>--krds-input-surface-disabled</code></td><td><span class=sw style=background:#cdd1d5></span>#cdd1d5 / #3e4855</td><td><code>color/input/surface-disabled</code></td></tr><tr><td><code>.ds-input:disabled</code></td><td><code>border-color</code></td><td><code>--krds-input-border-disabled</code></td><td><span class=sw style=background:#b1b8be></span>#b1b8be / #3e4855</td><td><code>color/input/border-disabled</code></td></tr><tr><td><code>.ds-input:disabled</code></td><td><code>color</code></td><td><code>--krds-text-disabled-on</code></td><td><span class=sw style=background:#6d7882></span>#6d7882 / #64748b</td><td><code>color/text/disabled-on</code></td></tr><tr><td><code>.ds-input:disabled::placeholder</code></td><td><code>color</code></td><td><code>--krds-text-disabled-on</code></td><td><span class=sw style=background:#6d7882></span>#6d7882 / #64748b</td><td><code>color/text/disabled-on</code></td></tr><tr><td><code>.ds-field.is-error .ds-input</code></td><td><code>padding</code></td><td><code>--krds-padding-6</code></td><td>16px</td><td><code>padding/6</code></td></tr><tr><td><code>.ds-field.is-error .ds-input</code></td><td><code>border</code></td><td><code>--krds-border-width-medium</code></td><td>2px</td><td><code>border-width/static-medium</code></td></tr><tr><td><code>.ds-field.is-error .ds-input</code></td><td><code>border</code></td><td><code>--krds-input-border-error</code></td><td><span class=sw style=background:#de3412></span>#de3412 / #da5757</td><td><code>color/input/border-error</code></td></tr><tr><td><code>.ds-select&gt;select.ds-input</code></td><td><code>padding-right</code></td><td><code>--krds-padding-6</code></td><td>16px</td><td><code>padding/6</code></td></tr><tr><td><code>.ds-select&gt;select.ds-input</code></td><td><code>padding-right</code></td><td><code>--krds-icon-size-lg</code></td><td>24px</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-select&gt;select.ds-input</code></td><td><code>padding-right</code></td><td><code>--krds-gap-3</code></td><td>8px</td><td><code>gap/3</code></td></tr><tr><td><code>.ds-select&gt;select.ds-input:focus</code></td><td><code>padding-right</code></td><td><code>--krds-padding-6</code></td><td>16px</td><td><code>padding/6</code></td></tr><tr><td><code>.ds-select&gt;select.ds-input:focus</code></td><td><code>padding-right</code></td><td><code>--krds-icon-size-lg</code></td><td>24px</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-select&gt;select.ds-input:focus</code></td><td><code>padding-right</code></td><td><code>--krds-gap-3</code></td><td>8px</td><td><code>gap/3</code></td></tr><tr><td><code>.ds-select&gt;select.ds-input:invalid</code></td><td><code>color</code></td><td><code>--krds-text-disabled</code></td><td><span class=sw style=background:#8a949e></span>#8a949e / #64748b</td><td><code>color/text/disabled</code></td></tr><tr><td><code>.ds-select&gt;select.ds-input option</code></td><td><code>color</code></td><td><code>--krds-text-basic</code></td><td><span class=sw style=background:#1e2124></span>#1e2124 / #f7f7f8</td><td><code>color/text/basic</code></td></tr><tr><td><code>.ds-select&gt;select.ds-input option</code></td><td><code>background</code></td><td><code>--krds-surface-white-subtler</code></td><td><span class=sw style=background:#ffffff></span>#ffffff / #3e4855</td><td><code>color/surface/white-subtler</code></td></tr><tr><td><code>.ds-select::after</code></td><td><code>right</code></td><td><code>--krds-padding-6</code></td><td>16px</td><td><code>padding/6</code></td></tr><tr><td><code>.ds-select::after</code></td><td><code>width</code></td><td><code>--krds-icon-size-lg</code></td><td>24px</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-select::after</code></td><td><code>height</code></td><td><code>--krds-icon-size-lg</code></td><td>24px</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-select::after</code></td><td><code>background-color</code></td><td><code>--krds-icon-gray</code></td><td><span class=sw style=background:#33363d></span>#33363d / #bec3cb</td><td><code>color/icon/gray</code></td></tr><tr><td><code>.ds-select::after</code></td><td><code>-webkit-mask</code></td><td><code>--krds-icon-arrow-down</code></td><td>SVG 아이콘</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-select::after</code></td><td><code>mask</code></td><td><code>--krds-icon-arrow-down</code></td><td>SVG 아이콘</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-select--md::after</code></td><td><code>width</code></td><td><code>--krds-icon-size-md</code></td><td>20px</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-select--md::after</code></td><td><code>height</code></td><td><code>--krds-icon-size-md</code></td><td>20px</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-select--sm::after</code></td><td><code>width</code></td><td><code>--krds-icon-size-sm</code></td><td>16px</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-select--sm::after</code></td><td><code>height</code></td><td><code>--krds-icon-size-sm</code></td><td>16px</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-input--view</code></td><td><code>background-color</code></td><td><code>--krds-input-surface-disabled</code></td><td><span class=sw style=background:#cdd1d5></span>#cdd1d5 / #3e4855</td><td><code>color/input/surface-disabled</code></td></tr><tr><td><code>.ds-input--view</code></td><td><code>border-color</code></td><td><code>--krds-input-border-disabled</code></td><td><span class=sw style=background:#b1b8be></span>#b1b8be / #3e4855</td><td><code>color/input/border-disabled</code></td></tr><tr><td><code>.ds-input--view</code></td><td><code>color</code></td><td><code>--krds-text-subtle</code></td><td><span class=sw style=background:#464c53></span>#464c53 / #bec3cb</td><td><code>color/text/subtle</code></td></tr><tr><td><code>.ds-options</code></td><td><code>padding</code></td><td><code>--krds-padding-3</code></td><td>8px</td><td><code>padding/3</code></td></tr><tr><td><code>.ds-options</code></td><td><code>background</code></td><td><code>--krds-surface-white-subtler</code></td><td><span class=sw style=background:#ffffff></span>#ffffff / #3e4855</td><td><code>color/surface/white-subtler</code></td></tr><tr><td><code>.ds-options</code></td><td><code>border</code></td><td><code>--krds-border-width-regular</code></td><td>1px</td><td><code>border-width/static-regular</code></td></tr><tr><td><code>.ds-options</code></td><td><code>border</code></td><td><code>--krds-border-gray-light</code></td><td><span class=sw style=background:#cdd1d5></span>#cdd1d5 / #3e4855</td><td><code>color/border/gray-light</code></td></tr><tr><td><code>.ds-options</code></td><td><code>border-radius</code></td><td><code>--krds-radius-medium4</code></td><td>8px</td><td><code>radius/medium4</code></td></tr><tr><td><code>.ds-options</code></td><td><code>font-family</code></td><td><code>--krds-font-family</code></td><td>Pretendard …</td><td><code>typo/font/type</code></td></tr><tr><td><code>.ds-option</code></td><td><code>gap</code></td><td><code>--krds-gap-3</code></td><td>8px</td><td><code>gap/3</code></td></tr><tr><td><code>.ds-option</code></td><td><code>padding</code></td><td><code>--krds-padding-4</code></td><td>10px</td><td><code>padding/4</code></td></tr><tr><td><code>.ds-option</code></td><td><code>padding</code></td><td><code>--krds-padding-3</code></td><td>8px</td><td><code>padding/3</code></td></tr><tr><td><code>.ds-option</code></td><td><code>border-radius</code></td><td><code>--krds-radius-medium2</code></td><td>6px</td><td><code>radius/medium2</code></td></tr><tr><td><code>.ds-option</code></td><td><code>background</code></td><td><code>--krds-action-secondary</code></td><td><span class=sw style=background:#ffffff00></span>#ffffff00</td><td><code>color/action/secondary</code></td></tr><tr><td><code>.ds-option</code></td><td><code>color</code></td><td><code>--krds-text-basic</code></td><td><span class=sw style=background:#1e2124></span>#1e2124 / #f7f7f8</td><td><code>color/text/basic</code></td></tr><tr><td><code>.ds-option</code></td><td><code>font-size</code></td><td><code>--krds-font-size-label-lg</code></td><td>19px</td><td><code>font-size/label/large</code></td></tr><tr><td><code>.ds-option</code></td><td><code>line-height</code></td><td><code>--krds-line-height-body</code></td><td>1.5</td><td><code>label/* lineHeight</code></td></tr><tr><td><code>.ds-option:hover</code></td><td><code>background</code></td><td><code>--krds-action-secondary-hover</code></td><td><span class=sw style=background:#eef2f7></span>#eef2f7 / #3e4855</td><td><code>color/action/secondary-hover</code></td></tr><tr><td><code>.ds-option:active</code></td><td><code>background</code></td><td><code>--krds-action-secondary-pressed</code></td><td><span class=sw style=background:#d6e0eb></span>#d6e0eb / #515e70</td><td><code>color/action/secondary-pressed</code></td></tr><tr><td><code>.ds-option[aria-selected="true"]</code></td><td><code>background</code></td><td><code>--krds-action-secondary-selected</code></td><td><span class=sw style=background:#eef2f7></span>#eef2f7 / #3e4855</td><td><code>color/action/secondary-selected</code></td></tr><tr><td><code>.ds-option[aria-selected="true"]</code></td><td><code>color</code></td><td><code>--krds-text-secondary</code></td><td><span class=sw style=background:#052b57></span>#052b57 / #f7f7f8</td><td><code>color/text/secondary</code></td></tr><tr><td><code>.ds-option[aria-selected="true"]::before</code></td><td><code>width</code></td><td><code>--krds-option-check-lg</code></td><td>20px</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-option[aria-selected="true"]::before</code></td><td><code>height</code></td><td><code>--krds-option-check-lg</code></td><td>20px</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-option[aria-selected="true"]::before</code></td><td><code>-webkit-mask</code></td><td><code>--krds-icon-option-check</code></td><td>SVG 아이콘</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-option[aria-selected="true"]::before</code></td><td><code>mask</code></td><td><code>--krds-icon-option-check</code></td><td>SVG 아이콘</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-options--md .ds-option</code></td><td><code>padding</code></td><td><code>--krds-padding-4</code></td><td>10px</td><td><code>padding/4</code></td></tr><tr><td><code>.ds-options--md .ds-option</code></td><td><code>padding</code></td><td><code>--krds-padding-3</code></td><td>8px</td><td><code>padding/3</code></td></tr><tr><td><code>.ds-options--md .ds-option</code></td><td><code>font-size</code></td><td><code>--krds-font-size-label-md</code></td><td>17px</td><td><code>font-size/label/medium</code></td></tr><tr><td><code>.ds-options--md .ds-option[aria-selected="true"]::before</code></td><td><code>width</code></td><td><code>--krds-option-check-md</code></td><td>16px</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-options--md .ds-option[aria-selected="true"]::before</code></td><td><code>height</code></td><td><code>--krds-option-check-md</code></td><td>16px</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-options--sm .ds-option</code></td><td><code>font-size</code></td><td><code>--krds-font-size-label-sm</code></td><td>15px</td><td><code>font-size/label/small</code></td></tr><tr><td><code>.ds-options--sm .ds-option[aria-selected="true"]::before</code></td><td><code>width</code></td><td><code>--krds-option-check-sm</code></td><td>12px</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-options--sm .ds-option[aria-selected="true"]::before</code></td><td><code>height</code></td><td><code>--krds-option-check-sm</code></td><td>12px</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-select-text</code></td><td><code>gap</code></td><td><code>--krds-gap-1</code></td><td>2px</td><td><code>gap/1</code></td></tr><tr><td><code>.ds-select-text</code></td><td><code>padding</code></td><td><code>--krds-padding-2</code></td><td>4px</td><td><code>padding/2</code></td></tr><tr><td><code>.ds-select-text</code></td><td><code>border</code></td><td><code>--krds-border-width-regular</code></td><td>1px</td><td><code>border-width/static-regular</code></td></tr><tr><td><code>.ds-select-text</code></td><td><code>border</code></td><td><code>--krds-border-transparency</code></td><td><span class=sw style=background:#00000000></span>#00000000</td><td><code>color/border/transparency</code></td></tr><tr><td><code>.ds-select-text</code></td><td><code>border-radius</code></td><td><code>--krds-radius-small2</code></td><td>4px</td><td><code>radius/small2</code></td></tr><tr><td><code>.ds-select-text</code></td><td><code>background</code></td><td><code>--krds-action-secondary</code></td><td><span class=sw style=background:#ffffff00></span>#ffffff00</td><td><code>color/action/secondary</code></td></tr><tr><td><code>.ds-select-text</code></td><td><code>color</code></td><td><code>--krds-text-basic</code></td><td><span class=sw style=background:#1e2124></span>#1e2124 / #f7f7f8</td><td><code>color/text/basic</code></td></tr><tr><td><code>.ds-select-text</code></td><td><code>font-family</code></td><td><code>--krds-font-family</code></td><td>Pretendard …</td><td><code>typo/font/type</code></td></tr><tr><td><code>.ds-select-text</code></td><td><code>font-size</code></td><td><code>--krds-font-size-label-md</code></td><td>17px</td><td><code>font-size/label/medium</code></td></tr><tr><td><code>.ds-select-text</code></td><td><code>line-height</code></td><td><code>--krds-line-height-body</code></td><td>1.5</td><td><code>label/* lineHeight</code></td></tr><tr><td><code>.ds-select-text::after</code></td><td><code>width</code></td><td><code>--krds-icon-size-md</code></td><td>20px</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-select-text::after</code></td><td><code>height</code></td><td><code>--krds-icon-size-md</code></td><td>20px</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-select-text::after</code></td><td><code>background-color</code></td><td><code>--krds-icon-gray</code></td><td><span class=sw style=background:#33363d></span>#33363d / #bec3cb</td><td><code>color/icon/gray</code></td></tr><tr><td><code>.ds-select-text::after</code></td><td><code>-webkit-mask</code></td><td><code>--krds-icon-arrow-down</code></td><td>SVG 아이콘</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-select-text::after</code></td><td><code>mask</code></td><td><code>--krds-icon-arrow-down</code></td><td>SVG 아이콘</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-select-text--xl</code></td><td><code>font-size</code></td><td><code>--krds-font-size-heading-md</code></td><td>24px</td><td><code>font-size/heading/medium</code></td></tr><tr><td><code>.ds-select-text--xl</code></td><td><code>font-weight</code></td><td><code>--krds-font-weight-bold</code></td><td>700</td><td><code>typo/font-weight/bold</code></td></tr><tr><td><code>.ds-select-text--xl::after</code></td><td><code>width</code></td><td><code>--krds-icon-size-lg</code></td><td>24px</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-select-text--xl::after</code></td><td><code>height</code></td><td><code>--krds-icon-size-lg</code></td><td>24px</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-select-text--sm</code></td><td><code>padding</code></td><td><code>--krds-padding-1</code></td><td>2px</td><td><code>padding/1</code></td></tr><tr><td><code>.ds-select-text--sm</code></td><td><code>font-size</code></td><td><code>--krds-font-size-label-sm</code></td><td>15px</td><td><code>font-size/label/small</code></td></tr><tr><td><code>.ds-select-text--sm::after</code></td><td><code>width</code></td><td><code>--krds-icon-size-sm</code></td><td>16px</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-select-text--sm::after</code></td><td><code>height</code></td><td><code>--krds-icon-size-sm</code></td><td>16px</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-select-text:hover</code></td><td><code>background</code></td><td><code>--krds-action-secondary-hover</code></td><td><span class=sw style=background:#eef2f7></span>#eef2f7 / #3e4855</td><td><code>color/action/secondary-hover</code></td></tr><tr><td><code>.ds-select-text:active</code></td><td><code>background</code></td><td><code>--krds-action-secondary-pressed</code></td><td><span class=sw style=background:#d6e0eb></span>#d6e0eb / #515e70</td><td><code>color/action/secondary-pressed</code></td></tr></tbody></table></div>
+  <details class="codebox"><summary>코드 보기</summary>
+    <div class="codebar"><span class="ds-help">마크업과 CSS 입니다. 토큰 변수는 tokens.css 에 있습니다.</span><button class="ds-btn ds-btn--tertiary ds-btn--xs" data-copy="snippet" data-target="snip-input" type="button">코드 복사</button></div>
+    <pre class="code snippet"><code id="snip-input">&lt;div class=&quot;ds-select&quot;&gt;&lt;select class=&quot;ds-input&quot; aria-label=&quot;Large&quot; required&gt;
+  &lt;option value=&quot;&quot; selected disabled&gt;선택해주세요.&lt;/option&gt;&lt;option&gt;옵션 1&lt;/option&gt;&lt;option&gt;옵션 2&lt;/option&gt;
+&lt;/select&gt;&lt;/div&gt;
+&lt;div class=&quot;ds-select ds-select--md&quot;&gt;&lt;select class=&quot;ds-input ds-input--md&quot; aria-label=&quot;Medium&quot; required&gt;
+  &lt;option value=&quot;&quot; selected disabled&gt;선택해주세요.&lt;/option&gt;&lt;option&gt;옵션 1&lt;/option&gt;&lt;option&gt;옵션 2&lt;/option&gt;
+&lt;/select&gt;&lt;/div&gt;
+&lt;div class=&quot;ds-select ds-select--sm&quot;&gt;&lt;select class=&quot;ds-input ds-input--sm&quot; aria-label=&quot;Small&quot; required&gt;
+  &lt;option value=&quot;&quot; selected disabled&gt;선택해주세요.&lt;/option&gt;&lt;option&gt;옵션 1&lt;/option&gt;&lt;option&gt;옵션 2&lt;/option&gt;
+&lt;/select&gt;&lt;/div&gt;
+
+&lt;div class=&quot;ds-field&quot;&gt;&lt;label class=&quot;ds-label&quot; for=&quot;ci-1&quot;&gt;기본&lt;/label&gt;&lt;div class=&quot;ds-select&quot;&gt;&lt;select class=&quot;ds-input&quot; id=&quot;ci-1&quot; required&gt;&lt;option value=&quot;&quot; selected disabled&gt;선택해주세요.&lt;/option&gt;&lt;option&gt;옵션 1&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;ds-field&quot;&gt;&lt;label class=&quot;ds-label&quot; for=&quot;ci-2&quot;&gt;완료&lt;/label&gt;&lt;div class=&quot;ds-select&quot;&gt;&lt;select class=&quot;ds-input&quot; id=&quot;ci-2&quot;&gt;&lt;option selected&gt;옵션 1&lt;/option&gt;&lt;option&gt;옵션 2&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;p class=&quot;ds-msg ds-msg--success&quot;&gt;선택이 완료되었어요&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;ds-field is-error&quot;&gt;&lt;label class=&quot;ds-label&quot; for=&quot;ci-3&quot;&gt;오류&lt;/label&gt;&lt;div class=&quot;ds-select&quot;&gt;&lt;select class=&quot;ds-input&quot; id=&quot;ci-3&quot; required&gt;&lt;option value=&quot;&quot; selected disabled&gt;선택해주세요.&lt;/option&gt;&lt;option&gt;옵션 1&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;p class=&quot;ds-msg ds-msg--danger&quot;&gt;필수 항목입니다&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;ds-field&quot;&gt;&lt;label class=&quot;ds-label&quot; for=&quot;ci-4&quot;&gt;비활성&lt;/label&gt;&lt;div class=&quot;ds-select&quot;&gt;&lt;select class=&quot;ds-input&quot; id=&quot;ci-4&quot; disabled&gt;&lt;option&gt;선택해주세요.&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;ds-field&quot;&gt;&lt;label class=&quot;ds-label&quot; for=&quot;ci-5&quot;&gt;보기(view)&lt;/label&gt;&lt;div class=&quot;ds-select&quot;&gt;&lt;select class=&quot;ds-input ds-input--view&quot; id=&quot;ci-5&quot; disabled&gt;&lt;option&gt;옵션 1&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;ul class=&quot;ds-options&quot; role=&quot;listbox&quot; aria-label=&quot;옵션 목록&quot;&gt;
+  &lt;li class=&quot;ds-option&quot; role=&quot;option&quot;&gt;옵션&lt;/li&gt;
+  &lt;li class=&quot;ds-option&quot; role=&quot;option&quot;&gt;옵션 (호버해 보세요)&lt;/li&gt;
+  &lt;li class=&quot;ds-option&quot; role=&quot;option&quot; aria-selected=&quot;true&quot;&gt;옵션 (선택됨)&lt;/li&gt;
+  &lt;li class=&quot;ds-option&quot; role=&quot;option&quot;&gt;옵션&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;button class=&quot;ds-select-text ds-select-text--xl&quot; type=&quot;button&quot; aria-haspopup=&quot;listbox&quot;&gt;레이블&lt;/button&gt;
+&lt;button class=&quot;ds-select-text&quot; type=&quot;button&quot; aria-haspopup=&quot;listbox&quot;&gt;레이블&lt;/button&gt;
+&lt;button class=&quot;ds-select-text ds-select-text--sm&quot; type=&quot;button&quot; aria-haspopup=&quot;listbox&quot;&gt;레이블&lt;/button&gt;
+
+&lt;input class=&quot;ds-input&quot; type=&quot;text&quot; placeholder=&quot;내용을 입력해 주세요.&quot; aria-label=&quot;텍스트&quot;&gt;
+&lt;input class=&quot;ds-input&quot; type=&quot;text&quot; value=&quot;수정할 수 없어요.&quot; disabled aria-label=&quot;비활성 입력&quot;&gt;
+&lt;textarea class=&quot;ds-input&quot; placeholder=&quot;내용을 입력해 주세요.&quot; aria-label=&quot;여러 줄 입력&quot;&gt;&lt;/textarea&gt;
+
+/* CSS */
+.ds-btn:focus-visible,.ds-input:focus-visible,.ds-chip:focus-visible {
+  outline:2px solid var(--ds-color-action-primary-bg);
+  outline-offset:var(--krds-focus-ring-offset);
+}
+.ds-input {
+  width:100%;
+  height:var(--krds-size-height-8);
+  padding:0 var(--krds-padding-6);
+  border:var(--krds-border-width-regular) solid var(--krds-input-border);
+  border-radius:var(--krds-radius-medium3);
+  background-color:var(--krds-input-surface);
+  color:var(--krds-text-basic);
+  font-family:var(--krds-font-family);
+  font-size:var(--krds-font-size-label-lg);
+  line-height:var(--krds-line-height-body);
+  font-weight:var(--krds-font-weight-regular);
+}
+.ds-input--md {
+  height:var(--krds-size-height-7);
+  border-radius:var(--krds-radius-medium2);
+  font-size:var(--krds-font-size-label-md);
+}
+.ds-input--sm {
+  height:var(--krds-size-height-6);
+  border-radius:var(--krds-radius-medium1);
+  font-size:var(--krds-font-size-label-sm);
+}
+textarea.ds-input {
+  height:auto;
+  min-height:112px;
+  padding:var(--krds-padding-5) var(--krds-padding-6);
+  resize:vertical;
+}
+.ds-input::placeholder {
+  color:var(--krds-text-disabled);
+}
+.ds-input:focus {
+  padding:0 calc(var(--krds-padding-6) - 1px);
+  border:var(--krds-border-width-medium) solid var(--krds-input-border-active);
+  outline:none;
+}
+textarea.ds-input:focus {
+  padding:calc(var(--krds-padding-5) - 1px) calc(var(--krds-padding-6) - 1px);
+}
+.ds-input:disabled {
+  background-color:var(--krds-input-surface-disabled);
+  border-color:var(--krds-input-border-disabled);
+  color:var(--krds-text-disabled-on);
+  cursor:not-allowed;
+}
+.ds-input:disabled::placeholder {
+  color:var(--krds-text-disabled-on);
+}
+.ds-field.is-error .ds-input {
+  padding:0 calc(var(--krds-padding-6) - 1px);
+  border:var(--krds-border-width-medium) solid var(--krds-input-border-error);
+}
+.ds-select {
+  position:relative;
+  display:block;
+}
+.ds-select&gt;select.ds-input {
+  appearance:none;
+  -webkit-appearance:none;
+  padding-right:calc(var(--krds-padding-6) + var(--krds-icon-size-lg) + var(--krds-gap-3));
+  cursor:pointer;
+  text-overflow:ellipsis;
+}
+.ds-select&gt;select.ds-input:focus {
+  padding-right:calc(var(--krds-padding-6) + var(--krds-icon-size-lg) + var(--krds-gap-3) - 1px);
+}
+.ds-select&gt;select.ds-input:disabled {
+  cursor:not-allowed;
+}
+.ds-select&gt;select.ds-input:invalid {
+  color:var(--krds-text-disabled);
+}
+.ds-select&gt;select.ds-input option {
+  color:var(--krds-text-basic);
+  background:var(--krds-surface-white-subtler);
+}
+.ds-select::after {
+  content:&quot;&quot;;
+  position:absolute;
+  top:50%;
+  right:var(--krds-padding-6);
+  width:var(--krds-icon-size-lg);
+  height:var(--krds-icon-size-lg);
+  transform:translateY(-50%);
+  pointer-events:none;
+  background-color:var(--krds-icon-gray);
+  -webkit-mask:var(--krds-icon-arrow-down) center/100% 100% no-repeat;
+  mask:var(--krds-icon-arrow-down) center/100% 100% no-repeat;
+}
+.ds-select--md::after {
+  width:var(--krds-icon-size-md);
+  height:var(--krds-icon-size-md);
+}
+.ds-select--sm::after {
+  width:var(--krds-icon-size-sm);
+  height:var(--krds-icon-size-sm);
+}
+.ds-input--view {
+  background-color:var(--krds-input-surface-disabled);
+  border-color:var(--krds-input-border-disabled);
+  color:var(--krds-text-subtle);
+  pointer-events:none;
+}
+.ds-options {
+  list-style:none;
+  margin:0;
+  padding:var(--krds-padding-3);
+  display:flex;
+  flex-direction:column;
+  background:var(--krds-surface-white-subtler);
+  border:var(--krds-border-width-regular) solid var(--krds-border-gray-light);
+  border-radius:var(--krds-radius-medium4);
+  font-family:var(--krds-font-family);
+}
+.ds-option {
+  display:flex;
+  align-items:center;
+  gap:var(--krds-gap-3);
+  padding:var(--krds-padding-4) var(--krds-padding-3);
+  border-radius:var(--krds-radius-medium2);
+  background:var(--krds-action-secondary);
+  color:var(--krds-text-basic);
+  font-size:var(--krds-font-size-label-lg);
+  line-height:var(--krds-line-height-body);
+  cursor:pointer;
+}
+.ds-option:hover {
+  background:var(--krds-action-secondary-hover);
+}
+.ds-option:active {
+  background:var(--krds-action-secondary-pressed);
+}
+.ds-option[aria-selected=&quot;true&quot;] {
+  background:var(--krds-action-secondary-selected);
+  color:var(--krds-text-secondary);
+}
+.ds-option[aria-selected=&quot;true&quot;]::before {
+  content:&quot;&quot;;
+  flex:none;
+  width:var(--krds-option-check-lg);
+  height:var(--krds-option-check-lg);
+  background-color:currentColor;
+  -webkit-mask:var(--krds-icon-option-check) center/100% 100% no-repeat;
+  mask:var(--krds-icon-option-check) center/100% 100% no-repeat;
+}
+.ds-options--md .ds-option {
+  padding:var(--krds-padding-4) var(--krds-padding-3);
+  font-size:var(--krds-font-size-label-md);
+}
+.ds-options--md .ds-option[aria-selected=&quot;true&quot;]::before {
+  width:var(--krds-option-check-md);
+  height:var(--krds-option-check-md);
+}
+.ds-options--sm .ds-option {
+  font-size:var(--krds-font-size-label-sm);
+}
+.ds-options--sm .ds-option[aria-selected=&quot;true&quot;]::before {
+  width:var(--krds-option-check-sm);
+  height:var(--krds-option-check-sm);
+}
+.ds-select-text {
+  display:inline-flex;
+  align-items:center;
+  gap:var(--krds-gap-1);
+  padding:0 var(--krds-padding-2);
+  border:var(--krds-border-width-regular) solid var(--krds-border-transparency);
+  border-radius:var(--krds-radius-small2);
+  background:var(--krds-action-secondary);
+  color:var(--krds-text-basic);
+  font-family:var(--krds-font-family);
+  font-size:var(--krds-font-size-label-md);
+  line-height:var(--krds-line-height-body);
+  cursor:pointer;
+}
+.ds-select-text::after {
+  content:&quot;&quot;;
+  flex:none;
+  width:var(--krds-icon-size-md);
+  height:var(--krds-icon-size-md);
+  background-color:var(--krds-icon-gray);
+  -webkit-mask:var(--krds-icon-arrow-down) center/100% 100% no-repeat;
+  mask:var(--krds-icon-arrow-down) center/100% 100% no-repeat;
+}
+.ds-select-text--xl {
+  font-size:var(--krds-font-size-heading-md);
+  font-weight:var(--krds-font-weight-bold);
+}
+.ds-select-text--xl::after {
+  width:var(--krds-icon-size-lg);
+  height:var(--krds-icon-size-lg);
+}
+.ds-select-text--sm {
+  padding:0 var(--krds-padding-1);
+  font-size:var(--krds-font-size-label-sm);
+}
+.ds-select-text--sm::after {
+  width:var(--krds-icon-size-sm);
+  height:var(--krds-icon-size-sm);
+}
+.ds-select-text:hover {
+  background:var(--krds-action-secondary-hover);
+}
+.ds-select-text:active {
+  background:var(--krds-action-secondary-pressed);
+}</code></pre>
+  </details>
+</section>
+<section class="comp" id="choice">
+  <div class="comp-head"><h2>Checkbox · Radio</h2><p>KRDS 체크박스와 라디오 버튼. 크기 2종(Large 24 · Medium 20), 선택 상태(체크박스는 중간 상태 포함), 비활성, 도움말 글, 목록, 정렬형이 있습니다.</p><div class="classes"><code>.ds-choice</code><code>.ds-choice-group</code><code>.ds-sorting</code></div><p class="usedby">KRDS Figma 원본: <a href="https://www.figma.com/design/Qb3UO8uvuJI4KYBYYfdBZE/?node-id=4853-4682" target="_blank" rel="noopener">Checkbox 가이드</a> · <a href="https://www.figma.com/design/Qb3UO8uvuJI4KYBYYfdBZE/?node-id=313-27157" target="_blank" rel="noopener">Radio button 컴포넌트</a> · <a href="https://www.figma.com/design/Qb3UO8uvuJI4KYBYYfdBZE/?node-id=4864-161729" target="_blank" rel="noopener">Radio button 가이드</a> · <a href="https://www.figma.com/design/Qb3UO8uvuJI4KYBYYfdBZE/?node-id=4864-162333" target="_blank" rel="noopener">Radio button 구성요소</a></p></div>
+  <div class="demo"><div class="demo-row"><span class="demo-label">체크박스 — 기본 · 선택 · 중간(indeterminate) · 비활성. 마지막 둘은 도움말 글 포함</span><div class="demo-items demo-items--col"><div class="ds-choice-group">
+  <label class="ds-choice"><input type="checkbox"><span class="ds-choice__box"></span><span class="ds-choice__label"><span class="ds-choice__text">체크박스</span></span></label>
+  <label class="ds-choice"><input type="checkbox" checked><span class="ds-choice__box"></span><span class="ds-choice__label"><span class="ds-choice__text">체크박스 (선택)</span></span></label>
+  <label class="ds-choice"><input type="checkbox" class="demo-indet"><span class="ds-choice__box"></span><span class="ds-choice__label"><span class="ds-choice__text">체크박스 (중간)</span></span></label>
+  <label class="ds-choice"><input type="checkbox" disabled><span class="ds-choice__box"></span><span class="ds-choice__label"><span class="ds-choice__text">체크박스 (비활성)</span></span></label>
+  <label class="ds-choice"><input type="checkbox" checked><span class="ds-choice__box"></span><span class="ds-choice__label"><span class="ds-choice__text">체크박스</span><span class="ds-choice__hint">부가적인 설명이 들어갑니다.</span></span></label>
+</div></div></div><div class="demo-row"><span class="demo-label">라디오 버튼 — 기본 · 선택 · 비활성(선택/미선택)</span><div class="demo-items demo-items--col"><div class="ds-choice-group" role="radiogroup" aria-label="참여 경로">
+  <label class="ds-choice ds-choice--radio"><input type="radio" name="cc-a"><span class="ds-choice__box"></span><span class="ds-choice__label"><span class="ds-choice__text">라디오버튼</span></span></label>
+  <label class="ds-choice ds-choice--radio"><input type="radio" name="cc-a" checked><span class="ds-choice__box"></span><span class="ds-choice__label"><span class="ds-choice__text">라디오버튼 (선택)</span><span class="ds-choice__hint">부가적인 설명이 들어갑니다.</span></span></label>
+  <label class="ds-choice ds-choice--radio"><input type="radio" name="cc-b" disabled><span class="ds-choice__box"></span><span class="ds-choice__label"><span class="ds-choice__text">라디오버튼 (비활성)</span></span></label>
+  <label class="ds-choice ds-choice--radio"><input type="radio" name="cc-c" checked disabled><span class="ds-choice__box"></span><span class="ds-choice__label"><span class="ds-choice__text">라디오버튼 (비활성, 선택)</span></span></label>
+</div></div></div><div class="demo-row"><span class="demo-label">크기 Medium (--md) — 20px, 글자 17/15</span><div class="demo-items demo-items--col"><div class="ds-choice-group ds-choice-group--md">
+  <label class="ds-choice ds-choice--md"><input type="checkbox" checked><span class="ds-choice__box"></span><span class="ds-choice__label"><span class="ds-choice__text">체크박스 Medium</span></span></label>
+  <label class="ds-choice ds-choice--radio ds-choice--md"><input type="radio" name="cc-d" checked><span class="ds-choice__box"></span><span class="ds-choice__label"><span class="ds-choice__text">라디오버튼 Medium</span></span></label>
+</div></div></div><div class="demo-row"><span class="demo-label">가로형 라디오 그룹 (ds-choice-group--row)</span><div class="demo-items"><div class="ds-choice-group ds-choice-group--row" role="radiogroup" aria-label="가로형">
+  <label class="ds-choice ds-choice--radio"><input type="radio" name="cc-e" checked><span class="ds-choice__box"></span><span class="ds-choice__label"><span class="ds-choice__text">전혀</span></span></label>
+  <label class="ds-choice ds-choice--radio"><input type="radio" name="cc-e"><span class="ds-choice__box"></span><span class="ds-choice__label"><span class="ds-choice__text">가끔</span></span></label>
+  <label class="ds-choice ds-choice--radio"><input type="radio" name="cc-e"><span class="ds-choice__box"></span><span class="ds-choice__label"><span class="ds-choice__text">자주</span></span></label>
+</div></div></div><div class="demo-row"><span class="demo-label">정렬형 라디오 (Radio_button sorting) — 텍스트 토글, 선택되면 밑줄 (눌러 보세요)</span><div class="demo-items"><label class="ds-sorting"><input type="radio" name="cc-s" checked>최신순</label>
+<label class="ds-sorting"><input type="radio" name="cc-s">인기순</label>
+<label class="ds-sorting"><input type="radio" name="cc-s">이름순</label></div></div></div>
+  <h3>사용 규칙</h3>
+  <ul class="plain"><li>선택지 하나의 구조는 <code>label.ds-choice</code> &gt; <code>input</code> + <code>span.ds-choice__box</code> + <code>span.ds-choice__label</code>(안에 <code>ds-choice__text</code>, 선택적으로 <code>ds-choice__hint</code>). 입력 요소는 시각적으로 숨겨지고 박스가 대신 그려진다. 순서를 바꾸지 않는다.</li><li>라디오는 <code>ds-choice--radio</code> 를 더한다. 선택되면 흰 바탕에 파란 테두리와 가운데 점, 체크박스는 파란 면에 흰 체크.</li><li>중간 상태는 HTML 속성이 아니라 스크립트로 켠다: <code>input.indeterminate = true</code>. 이 페이지는 데모를 위해 불러올 때 켜 둔다.</li><li>비활성은 <code>disabled</code> 속성으로만 만든다. 선택된 비활성도 <code>checked disabled</code> 로 만든다.</li><li>라디오는 같은 <code>name</code> 으로 묶고 묶음에 <code>role="radiogroup"</code> 과 <code>aria-label</code>(또는 <code>fieldset</code> + <code>legend</code>)을 단다. 약관처럼 더 볼 내용이 있으면 줄 끝에 <code>&lt;span class="more"&gt;›&lt;/span&gt;</code>.</li><li>도움말 글(<code>ds-choice__hint</code>)은 필요할 때만 쓴다. 글이 없으면 박스 위아래 3px 여백이 줄 높이를 맞춘다.</li><li>정렬형(<code>ds-sorting</code>)은 목록을 정렬하는 라디오이다. 일반 폼 선택에는 쓰지 않는다.</li></ul>
+  <h3>디자인 토큰</h3>
+  <div class="tablewrap"><table class="spec-table"><thead><tr><th>적용 대상</th><th>속성</th><th>토큰</th><th>값 (라이트 / 다크)</th><th>KRDS Figma 변수</th></tr></thead><tbody><tr><td><code>.ds-choice-group</code></td><td><code>gap</code></td><td><code>--krds-gap-7</code></td><td>24px</td><td><code>gap/7</code></td></tr><tr><td><code>.ds-choice-group--md</code></td><td><code>gap</code></td><td><code>--krds-gap-6</code></td><td>20px</td><td><code>gap/6</code></td></tr><tr><td><code>.ds-choice-group--row</code></td><td><code>gap</code></td><td><code>--krds-gap-7</code></td><td>24px</td><td><code>gap/7</code></td></tr><tr><td><code>.ds-choice</code></td><td><code>gap</code></td><td><code>--krds-gap-3</code></td><td>8px</td><td><code>gap/3</code></td></tr><tr><td><code>.ds-choice</code></td><td><code>font-family</code></td><td><code>--krds-font-family</code></td><td>Pretendard …</td><td><code>typo/font/type</code></td></tr><tr><td><code>.ds-choice&gt;input</code></td><td><code>width</code></td><td><code>--krds-size-height-4</code></td><td>24px</td><td><code>size-height/4</code></td></tr><tr><td><code>.ds-choice&gt;input</code></td><td><code>height</code></td><td><code>--krds-size-height-4</code></td><td>24px</td><td><code>size-height/4</code></td></tr><tr><td><code>.ds-choice--radio .ds-choice__box</code></td><td><code>border-color</code></td><td><code>--krds-element-gray-dark</code></td><td><span class=sw style=background:#58616a></span>#58616a / #818ea1</td><td><code>color/element/gray-dark</code></td></tr><tr><td><code>.ds-choice--radio .ds-choice__box</code></td><td><code>border-radius</code></td><td><code>--krds-radius-max</code></td><td>1000px</td><td><code>radius/max</code></td></tr><tr><td><code>.ds-choice--md .ds-choice__box</code></td><td><code>width</code></td><td><code>--krds-size-height-3</code></td><td>20px</td><td><code>size-height/3</code></td></tr><tr><td><code>.ds-choice--md .ds-choice__box</code></td><td><code>height</code></td><td><code>--krds-size-height-3</code></td><td>20px</td><td><code>size-height/3</code></td></tr><tr><td><code>.ds-choice--md .ds-choice__box</code></td><td><code>border-radius</code></td><td><code>--krds-radius-small1</code></td><td>4px</td><td><code>radius/small1</code></td></tr><tr><td><code>.ds-choice--radio.ds-choice--md .ds-choice__box</code></td><td><code>border-radius</code></td><td><code>--krds-radius-max</code></td><td>1000px</td><td><code>radius/max</code></td></tr><tr><td><code>.ds-choice--md .ds-choice__text</code></td><td><code>font-size</code></td><td><code>--krds-font-size-label-md</code></td><td>17px</td><td><code>font-size/label/medium</code></td></tr><tr><td><code>.ds-choice--md .ds-choice__hint</code></td><td><code>font-size</code></td><td><code>--krds-font-size-label-sm</code></td><td>15px</td><td><code>font-size/label/small</code></td></tr><tr><td><code>.ds-choice&gt;input:checked+.ds-choice__box, .ds-choice&gt;input[type="checkbox"]:indeterminate+.ds-choice__box</code></td><td><code>background</code></td><td><code>--krds-element-primary</code></td><td><span class=sw style=background:#256ef4></span>#256ef4 / #5784e6</td><td><code>color/element/primary</code></td></tr><tr><td><code>.ds-choice&gt;input:checked+.ds-choice__box, .ds-choice&gt;input[type="checkbox"]:indeterminate+.ds-choice__box</code></td><td><code>border-color</code></td><td><code>--krds-element-primary</code></td><td><span class=sw style=background:#256ef4></span>#256ef4 / #5784e6</td><td><code>color/element/primary</code></td></tr><tr><td><code>.ds-choice&gt;input:checked+.ds-choice__box::after</code></td><td><code>width</code></td><td><code>--krds-check-size-lg</code></td><td>16px</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-choice&gt;input:checked+.ds-choice__box::after</code></td><td><code>height</code></td><td><code>--krds-check-size-lg</code></td><td>16px</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-choice&gt;input:checked+.ds-choice__box::after</code></td><td><code>background-color</code></td><td><code>--krds-text-inverse-static</code></td><td><span class=sw style=background:#ffffff></span>#ffffff / #181b20</td><td><code>color/text/inverse-static</code></td></tr><tr><td><code>.ds-choice&gt;input:checked+.ds-choice__box::after</code></td><td><code>-webkit-mask</code></td><td><code>--krds-icon-check-lg</code></td><td>SVG 아이콘</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-choice&gt;input:checked+.ds-choice__box::after</code></td><td><code>mask</code></td><td><code>--krds-icon-check-lg</code></td><td>SVG 아이콘</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-choice--md&gt;input:checked+.ds-choice__box::after</code></td><td><code>width</code></td><td><code>--krds-check-size-md</code></td><td>12px</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-choice--md&gt;input:checked+.ds-choice__box::after</code></td><td><code>height</code></td><td><code>--krds-check-size-md</code></td><td>12px</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-choice--md&gt;input:checked+.ds-choice__box::after</code></td><td><code>-webkit-mask-image</code></td><td><code>--krds-icon-check-md</code></td><td>SVG 아이콘</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-choice--md&gt;input:checked+.ds-choice__box::after</code></td><td><code>mask-image</code></td><td><code>--krds-icon-check-md</code></td><td>SVG 아이콘</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-choice&gt;input[type="checkbox"]:indeterminate+.ds-choice__box::after</code></td><td><code>width</code></td><td><code>--krds-dash-width-lg</code></td><td>14px</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-choice&gt;input[type="checkbox"]:indeterminate+.ds-choice__box::after</code></td><td><code>height</code></td><td><code>--krds-dash-height-lg</code></td><td>2px</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-choice&gt;input[type="checkbox"]:indeterminate+.ds-choice__box::after</code></td><td><code>border-radius</code></td><td><code>--krds-dash-height-lg</code></td><td>2px</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-choice&gt;input[type="checkbox"]:indeterminate+.ds-choice__box::after</code></td><td><code>background</code></td><td><code>--krds-text-inverse-static</code></td><td><span class=sw style=background:#ffffff></span>#ffffff / #181b20</td><td><code>color/text/inverse-static</code></td></tr><tr><td><code>.ds-choice--md&gt;input[type="checkbox"]:indeterminate+.ds-choice__box::after</code></td><td><code>width</code></td><td><code>--krds-dash-width-md</code></td><td>11.6px</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-choice--md&gt;input[type="checkbox"]:indeterminate+.ds-choice__box::after</code></td><td><code>height</code></td><td><code>--krds-dash-height-md</code></td><td>1.6px</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-choice--radio&gt;input:checked+.ds-choice__box</code></td><td><code>background</code></td><td><code>--krds-element-inverse</code></td><td><span class=sw style=background:#ffffff></span>#ffffff / #2b323a</td><td><code>color/element/inverse</code></td></tr><tr><td><code>.ds-choice--radio&gt;input:checked+.ds-choice__box</code></td><td><code>border-color</code></td><td><code>--krds-element-primary</code></td><td><span class=sw style=background:#256ef4></span>#256ef4 / #5784e6</td><td><code>color/element/primary</code></td></tr><tr><td><code>.ds-choice--radio&gt;input:checked+.ds-choice__box</code></td><td><code>border-width</code></td><td><code>--krds-radio-ring-lg</code></td><td>1.6px</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-choice--radio&gt;input:checked+.ds-choice__box::after</code></td><td><code>width</code></td><td><code>--krds-radio-dot-lg</code></td><td>12px</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-choice--radio&gt;input:checked+.ds-choice__box::after</code></td><td><code>height</code></td><td><code>--krds-radio-dot-lg</code></td><td>12px</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-choice--radio&gt;input:checked+.ds-choice__box::after</code></td><td><code>border-radius</code></td><td><code>--krds-radius-max</code></td><td>1000px</td><td><code>radius/max</code></td></tr><tr><td><code>.ds-choice--radio&gt;input:checked+.ds-choice__box::after</code></td><td><code>background</code></td><td><code>--krds-element-primary</code></td><td><span class=sw style=background:#256ef4></span>#256ef4 / #5784e6</td><td><code>color/element/primary</code></td></tr><tr><td><code>.ds-choice--radio.ds-choice--md&gt;input:checked+.ds-choice__box</code></td><td><code>border-width</code></td><td><code>--krds-radio-ring-md</code></td><td>1.4px</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-choice--radio.ds-choice--md&gt;input:checked+.ds-choice__box::after</code></td><td><code>width</code></td><td><code>--krds-radio-dot-md</code></td><td>10px</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-choice--radio.ds-choice--md&gt;input:checked+.ds-choice__box::after</code></td><td><code>height</code></td><td><code>--krds-radio-dot-md</code></td><td>10px</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-choice&gt;input:disabled+.ds-choice__box</code></td><td><code>background</code></td><td><code>--krds-element-disabled-light</code></td><td><span class=sw style=background:#cdd1d5></span>#cdd1d5 / #3e4855</td><td><code>color/element/disabled-light</code></td></tr><tr><td><code>.ds-choice&gt;input:disabled+.ds-choice__box</code></td><td><code>border-color</code></td><td><code>--krds-border-disabled</code></td><td><span class=sw style=background:#b1b8be></span>#b1b8be / #3e4855</td><td><code>color/border/disabled</code></td></tr><tr><td><code>.ds-choice--radio&gt;input:disabled+.ds-choice__box</code></td><td><code>border-color</code></td><td><code>--krds-element-disabled-dark</code></td><td><span class=sw style=background:#8a949e></span>#8a949e / #64748b</td><td><code>color/element/disabled-dark</code></td></tr><tr><td><code>.ds-choice&gt;input:disabled:checked+.ds-choice__box::after</code></td><td><code>background-color</code></td><td><code>--krds-element-disabled-dark</code></td><td><span class=sw style=background:#8a949e></span>#8a949e / #64748b</td><td><code>color/element/disabled-dark</code></td></tr><tr><td><code>.ds-choice--radio&gt;input:disabled:checked+.ds-choice__box::after</code></td><td><code>background</code></td><td><code>--krds-element-disabled-dark</code></td><td><span class=sw style=background:#8a949e></span>#8a949e / #64748b</td><td><code>color/element/disabled-dark</code></td></tr><tr><td><code>.ds-choice&gt;input[type="checkbox"]:disabled:indeterminate+.ds-choice__box::after</code></td><td><code>background</code></td><td><code>--krds-element-disabled-dark</code></td><td><span class=sw style=background:#8a949e></span>#8a949e / #64748b</td><td><code>color/element/disabled-dark</code></td></tr><tr><td><code>.ds-choice:has(&gt;input:disabled) .ds-choice__text, .ds-choice:has(&gt;input:disabled) .ds-choice__hint</code></td><td><code>color</code></td><td><code>--krds-text-disabled</code></td><td><span class=sw style=background:#8a949e></span>#8a949e / #64748b</td><td><code>color/text/disabled</code></td></tr><tr><td><code>.ds-choice&gt;input:focus-visible+.ds-choice__box</code></td><td><code>outline</code></td><td><code>--ds-color-action-primary-bg</code></td><td><span class=sw style=background:#154cc5></span>#154cc5 / #5784e6</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-choice&gt;input:focus-visible+.ds-choice__box</code></td><td><code>outline-offset</code></td><td><code>--krds-focus-ring-offset</code></td><td>2px</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-choice .more</code></td><td><code>color</code></td><td><code>--krds-text-subtle</code></td><td><span class=sw style=background:#464c53></span>#464c53 / #bec3cb</td><td><code>color/text/subtle</code></td></tr><tr><td><code>.ds-sorting</code></td><td><code>padding</code></td><td><code>--krds-padding-2</code></td><td>4px</td><td><code>padding/2</code></td></tr><tr><td><code>.ds-sorting</code></td><td><code>gap</code></td><td><code>--krds-gap-1</code></td><td>2px</td><td><code>gap/1</code></td></tr><tr><td><code>.ds-sorting</code></td><td><code>border</code></td><td><code>--krds-border-width-regular</code></td><td>1px</td><td><code>border-width/static-regular</code></td></tr><tr><td><code>.ds-sorting</code></td><td><code>border</code></td><td><code>--krds-border-transparency</code></td><td><span class=sw style=background:#00000000></span>#00000000</td><td><code>color/border/transparency</code></td></tr><tr><td><code>.ds-sorting</code></td><td><code>border-radius</code></td><td><code>--krds-radius-small2</code></td><td>4px</td><td><code>radius/small2</code></td></tr><tr><td><code>.ds-sorting</code></td><td><code>background</code></td><td><code>--krds-action-secondary</code></td><td><span class=sw style=background:#ffffff00></span>#ffffff00</td><td><code>color/action/secondary</code></td></tr><tr><td><code>.ds-sorting</code></td><td><code>color</code></td><td><code>--krds-text-basic</code></td><td><span class=sw style=background:#1e2124></span>#1e2124 / #f7f7f8</td><td><code>color/text/basic</code></td></tr><tr><td><code>.ds-sorting</code></td><td><code>font-family</code></td><td><code>--krds-font-family</code></td><td>Pretendard …</td><td><code>typo/font/type</code></td></tr><tr><td><code>.ds-sorting</code></td><td><code>font-size</code></td><td><code>--krds-font-size-label-md</code></td><td>17px</td><td><code>font-size/label/medium</code></td></tr><tr><td><code>.ds-sorting</code></td><td><code>line-height</code></td><td><code>--krds-line-height-body</code></td><td>1.5</td><td><code>label/* lineHeight</code></td></tr><tr><td><code>.ds-sorting:hover</code></td><td><code>background</code></td><td><code>--krds-action-secondary-hover</code></td><td><span class=sw style=background:#eef2f7></span>#eef2f7 / #3e4855</td><td><code>color/action/secondary-hover</code></td></tr><tr><td><code>.ds-sorting:active</code></td><td><code>background</code></td><td><code>--krds-action-secondary-pressed</code></td><td><span class=sw style=background:#d6e0eb></span>#d6e0eb / #515e70</td><td><code>color/action/secondary-pressed</code></td></tr><tr><td><code>.ds-sorting:has(&gt;input:checked)</code></td><td><code>background</code></td><td><code>--krds-action-secondary-selected</code></td><td><span class=sw style=background:#eef2f7></span>#eef2f7 / #3e4855</td><td><code>color/action/secondary-selected</code></td></tr><tr><td><code>.ds-sorting--sm</code></td><td><code>padding</code></td><td><code>--krds-padding-1</code></td><td>2px</td><td><code>padding/1</code></td></tr><tr><td><code>.ds-sorting--sm</code></td><td><code>font-size</code></td><td><code>--krds-font-size-label-sm</code></td><td>15px</td><td><code>font-size/label/small</code></td></tr><tr><td><code>.ds-sorting:has(&gt;input:focus-visible)</code></td><td><code>outline</code></td><td><code>--ds-color-action-primary-bg</code></td><td><span class=sw style=background:#154cc5></span>#154cc5 / #5784e6</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-sorting:has(&gt;input:focus-visible)</code></td><td><code>outline-offset</code></td><td><code>--krds-focus-ring-offset</code></td><td>2px</td><td><span class=muted>—</span></td></tr></tbody></table></div>
+  <details class="codebox"><summary>코드 보기</summary>
+    <div class="codebar"><span class="ds-help">마크업과 CSS 입니다. 토큰 변수는 tokens.css 에 있습니다.</span><button class="ds-btn ds-btn--tertiary ds-btn--xs" data-copy="snippet" data-target="snip-choice" type="button">코드 복사</button></div>
+    <pre class="code snippet"><code id="snip-choice">&lt;div class=&quot;ds-choice-group&quot;&gt;
+  &lt;label class=&quot;ds-choice&quot;&gt;&lt;input type=&quot;checkbox&quot;&gt;&lt;span class=&quot;ds-choice__box&quot;&gt;&lt;/span&gt;&lt;span class=&quot;ds-choice__label&quot;&gt;&lt;span class=&quot;ds-choice__text&quot;&gt;체크박스&lt;/span&gt;&lt;/span&gt;&lt;/label&gt;
+  &lt;label class=&quot;ds-choice&quot;&gt;&lt;input type=&quot;checkbox&quot; checked&gt;&lt;span class=&quot;ds-choice__box&quot;&gt;&lt;/span&gt;&lt;span class=&quot;ds-choice__label&quot;&gt;&lt;span class=&quot;ds-choice__text&quot;&gt;체크박스 (선택)&lt;/span&gt;&lt;/span&gt;&lt;/label&gt;
+  &lt;label class=&quot;ds-choice&quot;&gt;&lt;input type=&quot;checkbox&quot; class=&quot;demo-indet&quot;&gt;&lt;span class=&quot;ds-choice__box&quot;&gt;&lt;/span&gt;&lt;span class=&quot;ds-choice__label&quot;&gt;&lt;span class=&quot;ds-choice__text&quot;&gt;체크박스 (중간)&lt;/span&gt;&lt;/span&gt;&lt;/label&gt;
+  &lt;label class=&quot;ds-choice&quot;&gt;&lt;input type=&quot;checkbox&quot; disabled&gt;&lt;span class=&quot;ds-choice__box&quot;&gt;&lt;/span&gt;&lt;span class=&quot;ds-choice__label&quot;&gt;&lt;span class=&quot;ds-choice__text&quot;&gt;체크박스 (비활성)&lt;/span&gt;&lt;/span&gt;&lt;/label&gt;
+  &lt;label class=&quot;ds-choice&quot;&gt;&lt;input type=&quot;checkbox&quot; checked&gt;&lt;span class=&quot;ds-choice__box&quot;&gt;&lt;/span&gt;&lt;span class=&quot;ds-choice__label&quot;&gt;&lt;span class=&quot;ds-choice__text&quot;&gt;체크박스&lt;/span&gt;&lt;span class=&quot;ds-choice__hint&quot;&gt;부가적인 설명이 들어갑니다.&lt;/span&gt;&lt;/span&gt;&lt;/label&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;ds-choice-group&quot; role=&quot;radiogroup&quot; aria-label=&quot;참여 경로&quot;&gt;
+  &lt;label class=&quot;ds-choice ds-choice--radio&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;cc-a&quot;&gt;&lt;span class=&quot;ds-choice__box&quot;&gt;&lt;/span&gt;&lt;span class=&quot;ds-choice__label&quot;&gt;&lt;span class=&quot;ds-choice__text&quot;&gt;라디오버튼&lt;/span&gt;&lt;/span&gt;&lt;/label&gt;
+  &lt;label class=&quot;ds-choice ds-choice--radio&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;cc-a&quot; checked&gt;&lt;span class=&quot;ds-choice__box&quot;&gt;&lt;/span&gt;&lt;span class=&quot;ds-choice__label&quot;&gt;&lt;span class=&quot;ds-choice__text&quot;&gt;라디오버튼 (선택)&lt;/span&gt;&lt;span class=&quot;ds-choice__hint&quot;&gt;부가적인 설명이 들어갑니다.&lt;/span&gt;&lt;/span&gt;&lt;/label&gt;
+  &lt;label class=&quot;ds-choice ds-choice--radio&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;cc-b&quot; disabled&gt;&lt;span class=&quot;ds-choice__box&quot;&gt;&lt;/span&gt;&lt;span class=&quot;ds-choice__label&quot;&gt;&lt;span class=&quot;ds-choice__text&quot;&gt;라디오버튼 (비활성)&lt;/span&gt;&lt;/span&gt;&lt;/label&gt;
+  &lt;label class=&quot;ds-choice ds-choice--radio&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;cc-c&quot; checked disabled&gt;&lt;span class=&quot;ds-choice__box&quot;&gt;&lt;/span&gt;&lt;span class=&quot;ds-choice__label&quot;&gt;&lt;span class=&quot;ds-choice__text&quot;&gt;라디오버튼 (비활성, 선택)&lt;/span&gt;&lt;/span&gt;&lt;/label&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;ds-choice-group ds-choice-group--md&quot;&gt;
+  &lt;label class=&quot;ds-choice ds-choice--md&quot;&gt;&lt;input type=&quot;checkbox&quot; checked&gt;&lt;span class=&quot;ds-choice__box&quot;&gt;&lt;/span&gt;&lt;span class=&quot;ds-choice__label&quot;&gt;&lt;span class=&quot;ds-choice__text&quot;&gt;체크박스 Medium&lt;/span&gt;&lt;/span&gt;&lt;/label&gt;
+  &lt;label class=&quot;ds-choice ds-choice--radio ds-choice--md&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;cc-d&quot; checked&gt;&lt;span class=&quot;ds-choice__box&quot;&gt;&lt;/span&gt;&lt;span class=&quot;ds-choice__label&quot;&gt;&lt;span class=&quot;ds-choice__text&quot;&gt;라디오버튼 Medium&lt;/span&gt;&lt;/span&gt;&lt;/label&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;ds-choice-group ds-choice-group--row&quot; role=&quot;radiogroup&quot; aria-label=&quot;가로형&quot;&gt;
+  &lt;label class=&quot;ds-choice ds-choice--radio&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;cc-e&quot; checked&gt;&lt;span class=&quot;ds-choice__box&quot;&gt;&lt;/span&gt;&lt;span class=&quot;ds-choice__label&quot;&gt;&lt;span class=&quot;ds-choice__text&quot;&gt;전혀&lt;/span&gt;&lt;/span&gt;&lt;/label&gt;
+  &lt;label class=&quot;ds-choice ds-choice--radio&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;cc-e&quot;&gt;&lt;span class=&quot;ds-choice__box&quot;&gt;&lt;/span&gt;&lt;span class=&quot;ds-choice__label&quot;&gt;&lt;span class=&quot;ds-choice__text&quot;&gt;가끔&lt;/span&gt;&lt;/span&gt;&lt;/label&gt;
+  &lt;label class=&quot;ds-choice ds-choice--radio&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;cc-e&quot;&gt;&lt;span class=&quot;ds-choice__box&quot;&gt;&lt;/span&gt;&lt;span class=&quot;ds-choice__label&quot;&gt;&lt;span class=&quot;ds-choice__text&quot;&gt;자주&lt;/span&gt;&lt;/span&gt;&lt;/label&gt;
+&lt;/div&gt;
+
+&lt;label class=&quot;ds-sorting&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;cc-s&quot; checked&gt;최신순&lt;/label&gt;
+&lt;label class=&quot;ds-sorting&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;cc-s&quot;&gt;인기순&lt;/label&gt;
+&lt;label class=&quot;ds-sorting&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;cc-s&quot;&gt;이름순&lt;/label&gt;
+
+/* CSS */
+.ds-choice-group {
+  display:flex;
+  flex-direction:column;
+  gap:var(--krds-gap-7);
+}
+.ds-choice-group--md {
+  gap:var(--krds-gap-6);
+}
+.ds-choice-group--row {
+  flex-direction:row;
+  flex-wrap:wrap;
+  gap:var(--krds-gap-7);
+}
+.ds-choice {
+  position:relative;
+  display:flex;
+  align-items:flex-start;
+  gap:var(--krds-gap-3);
+  font-family:var(--krds-font-family);
+  cursor:pointer;
+}
+.ds-choice&gt;input {
+  position:absolute;
+  opacity:0;
+  width:var(--krds-size-height-4);
+  height:var(--krds-size-height-4);
+  margin:0;
+  cursor:inherit;
+}
+.ds-choice--radio .ds-choice__box {
+  border-color:var(--krds-element-gray-dark);
+  border-radius:var(--krds-radius-max);
+}
+.ds-choice--md .ds-choice__box {
+  width:var(--krds-size-height-3);
+  height:var(--krds-size-height-3);
+  border-radius:var(--krds-radius-small1);
+}
+.ds-choice--radio.ds-choice--md .ds-choice__box {
+  border-radius:var(--krds-radius-max);
+}
+.ds-choice--md .ds-choice__text {
+  font-size:var(--krds-font-size-label-md);
+}
+.ds-choice--md .ds-choice__hint {
+  font-size:var(--krds-font-size-label-sm);
+}
+.ds-choice&gt;input:checked+.ds-choice__box,.ds-choice&gt;input[type=&quot;checkbox&quot;]:indeterminate+.ds-choice__box {
+  background:var(--krds-element-primary);
+  border-color:var(--krds-element-primary);
+}
+.ds-choice&gt;input:checked+.ds-choice__box::after {
+  content:&quot;&quot;;
+  width:var(--krds-check-size-lg);
+  height:var(--krds-check-size-lg);
+  background-color:var(--krds-text-inverse-static);
+  -webkit-mask:var(--krds-icon-check-lg) center/100% 100% no-repeat;
+  mask:var(--krds-icon-check-lg) center/100% 100% no-repeat;
+}
+.ds-choice--md&gt;input:checked+.ds-choice__box::after {
+  width:var(--krds-check-size-md);
+  height:var(--krds-check-size-md);
+  -webkit-mask-image:var(--krds-icon-check-md);
+  mask-image:var(--krds-icon-check-md);
+}
+.ds-choice&gt;input[type=&quot;checkbox&quot;]:indeterminate+.ds-choice__box::after {
+  content:&quot;&quot;;
+  width:var(--krds-dash-width-lg);
+  height:var(--krds-dash-height-lg);
+  border-radius:var(--krds-dash-height-lg);
+  background:var(--krds-text-inverse-static);
+}
+.ds-choice--md&gt;input[type=&quot;checkbox&quot;]:indeterminate+.ds-choice__box::after {
+  width:var(--krds-dash-width-md);
+  height:var(--krds-dash-height-md);
+}
+.ds-choice--radio&gt;input:checked+.ds-choice__box {
+  background:var(--krds-element-inverse);
+  border-color:var(--krds-element-primary);
+  border-width:var(--krds-radio-ring-lg);
+}
+.ds-choice--radio&gt;input:checked+.ds-choice__box::after {
+  content:&quot;&quot;;
+  width:var(--krds-radio-dot-lg);
+  height:var(--krds-radio-dot-lg);
+  border-radius:var(--krds-radius-max);
+  background:var(--krds-element-primary);
+  -webkit-mask:none;
+  mask:none;
+}
+.ds-choice--radio.ds-choice--md&gt;input:checked+.ds-choice__box {
+  border-width:var(--krds-radio-ring-md);
+}
+.ds-choice--radio.ds-choice--md&gt;input:checked+.ds-choice__box::after {
+  width:var(--krds-radio-dot-md);
+  height:var(--krds-radio-dot-md);
+}
+.ds-choice:has(&gt;input:disabled) {
+  cursor:not-allowed;
+}
+.ds-choice&gt;input:disabled+.ds-choice__box {
+  background:var(--krds-element-disabled-light);
+  border-color:var(--krds-border-disabled);
+}
+.ds-choice--radio&gt;input:disabled+.ds-choice__box {
+  border-color:var(--krds-element-disabled-dark);
+}
+.ds-choice&gt;input:disabled:checked+.ds-choice__box::after {
+  background-color:var(--krds-element-disabled-dark);
+}
+.ds-choice--radio&gt;input:disabled:checked+.ds-choice__box::after {
+  background:var(--krds-element-disabled-dark);
+}
+.ds-choice&gt;input[type=&quot;checkbox&quot;]:disabled:indeterminate+.ds-choice__box::after {
+  background:var(--krds-element-disabled-dark);
+}
+.ds-choice:has(&gt;input:disabled) .ds-choice__text,.ds-choice:has(&gt;input:disabled) .ds-choice__hint {
+  color:var(--krds-text-disabled);
+}
+.ds-choice&gt;input:focus-visible+.ds-choice__box {
+  outline:2px solid var(--ds-color-action-primary-bg);
+  outline-offset:var(--krds-focus-ring-offset);
+}
+.ds-choice .more {
+  margin-left:auto;
+  color:var(--krds-text-subtle);
+}
+.ds-sorting {
+  display:inline-flex;
+  align-items:center;
+  padding:0 var(--krds-padding-2);
+  gap:var(--krds-gap-1);
+  border:var(--krds-border-width-regular) solid var(--krds-border-transparency);
+  border-radius:var(--krds-radius-small2);
+  background:var(--krds-action-secondary);
+  color:var(--krds-text-basic);
+  font-family:var(--krds-font-family);
+  font-size:var(--krds-font-size-label-md);
+  line-height:var(--krds-line-height-body);
+  cursor:pointer;
+  position:relative;
+}
+.ds-sorting&gt;input {
+  position:absolute;
+  opacity:0;
+  inset:0;
+  margin:0;
+  cursor:pointer;
+}
+.ds-sorting:hover {
+  background:var(--krds-action-secondary-hover);
+}
+.ds-sorting:active {
+  background:var(--krds-action-secondary-pressed);
+}
+.ds-sorting:has(&gt;input:checked) {
+  background:var(--krds-action-secondary-selected);
+  text-decoration:underline;
+}
+.ds-sorting--sm {
+  padding:0 var(--krds-padding-1);
+  font-size:var(--krds-font-size-label-sm);
+}
+.ds-sorting:has(&gt;input:focus-visible) {
+  outline:2px solid var(--ds-color-action-primary-bg);
+  outline-offset:var(--krds-focus-ring-offset);
+}</code></pre>
+  </details>
+</section>
+<section class="comp" id="chip">
+  <div class="comp-head"><h2>Chip</h2><p>필터나 카테고리를 고르는 알약 모양 버튼. 선택 상태는 <code>aria-pressed</code> 로 나타냅니다.</p><div class="classes"><code>.ds-chip</code></div></div>
+  <div class="demo"><div class="demo-row"><span class="demo-label">선택됨 · 선택 안 됨 (눌러 보세요)</span><div class="demo-items"><button class="ds-chip" type="button" aria-pressed="true">전체</button>
+<button class="ds-chip" type="button" aria-pressed="false">디자인</button>
+<button class="ds-chip" type="button" aria-pressed="false">개발</button>
+<button class="ds-chip" type="button" aria-pressed="false">기획</button></div></div></div>
+  <h3>사용 규칙</h3>
+  <ul class="plain"><li>선택 상태는 <code>aria-pressed="true"</code> / <code>"false"</code> 로만 바꾼다. 선택용 클래스를 따로 만들지 않는다.</li><li>높이는 <code>--ds-control-sm</code>, 모서리는 완전한 둥근 모양이다.</li><li>칩 줄이 길어지면 가로 스크롤을 허용하고 칩은 줄어들지 않게 둔다 (List 템플릿 참고).</li></ul>
+  <h3>디자인 토큰</h3>
+  <div class="tablewrap"><table class="spec-table"><thead><tr><th>적용 대상</th><th>속성</th><th>토큰</th><th>값 (라이트 / 다크)</th><th>KRDS Figma 변수</th></tr></thead><tbody><tr><td><code>.ds-chip:focus-visible</code></td><td><code>outline</code></td><td><code>--ds-color-action-primary-bg</code></td><td><span class=sw style=background:#154cc5></span>#154cc5 / #5784e6</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-chip:focus-visible</code></td><td><code>outline-offset</code></td><td><code>--krds-focus-ring-offset</code></td><td>2px</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-chip</code></td><td><code>height</code></td><td><code>--ds-control-sm</code></td><td>32px</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-chip</code></td><td><code>padding</code></td><td><code>--ds-space-component-gap-sm</code></td><td>12px</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-chip</code></td><td><code>background</code></td><td><code>--ds-color-bg-subtle</code></td><td><span class=sw style=background:#dbdde1></span>#dbdde1 / #3e4855</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-chip</code></td><td><code>color</code></td><td><code>--ds-color-text-secondary</code></td><td><span class=sw style=background:#515e70></span>#515e70 / #bec3cb</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-chip</code></td><td><code>font-size</code></td><td><code>--ds-font-size-sm</code></td><td>14px</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-chip:hover</code></td><td><code>color</code></td><td><code>--ds-color-text-primary</code></td><td><span class=sw style=background:#181b20></span>#181b20 / #f7f7f8</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-chip[aria-pressed="true"]</code></td><td><code>background</code></td><td><code>--ds-color-action-primary-bg</code></td><td><span class=sw style=background:#154cc5></span>#154cc5 / #5784e6</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-chip[aria-pressed="true"]</code></td><td><code>color</code></td><td><code>--ds-color-action-primary-text</code></td><td><span class=sw style=background:#ffffff></span>#ffffff / #181b20</td><td><span class=muted>—</span></td></tr></tbody></table></div>
+  <details class="codebox"><summary>코드 보기</summary>
+    <div class="codebar"><span class="ds-help">마크업과 CSS 입니다. 토큰 변수는 tokens.css 에 있습니다.</span><button class="ds-btn ds-btn--tertiary ds-btn--xs" data-copy="snippet" data-target="snip-chip" type="button">코드 복사</button></div>
+    <pre class="code snippet"><code id="snip-chip">&lt;button class=&quot;ds-chip&quot; type=&quot;button&quot; aria-pressed=&quot;true&quot;&gt;전체&lt;/button&gt;
+&lt;button class=&quot;ds-chip&quot; type=&quot;button&quot; aria-pressed=&quot;false&quot;&gt;디자인&lt;/button&gt;
+&lt;button class=&quot;ds-chip&quot; type=&quot;button&quot; aria-pressed=&quot;false&quot;&gt;개발&lt;/button&gt;
+&lt;button class=&quot;ds-chip&quot; type=&quot;button&quot; aria-pressed=&quot;false&quot;&gt;기획&lt;/button&gt;
+
+/* CSS */
+.ds-btn:focus-visible,.ds-input:focus-visible,.ds-chip:focus-visible {
+  outline:2px solid var(--ds-color-action-primary-bg);
+  outline-offset:var(--krds-focus-ring-offset);
+}
+.ds-chip {
+  display:inline-flex;
+  align-items:center;
+  height:var(--ds-control-sm);
+  padding:0 var(--ds-space-component-gap-sm);
+  border:1px solid transparent;
+  border-radius:999px;
+  background:var(--ds-color-bg-subtle);
+  color:var(--ds-color-text-secondary);
+  font:inherit;
+  font-size:var(--ds-font-size-sm);
+  cursor:pointer;
+}
+.ds-chip:hover {
+  color:var(--ds-color-text-primary);
+}
+.ds-chip[aria-pressed=&quot;true&quot;] {
+  background:var(--ds-color-action-primary-bg);
+  color:var(--ds-color-action-primary-text);
+}</code></pre>
+  </details>
+</section>
+<section class="comp" id="badge">
+  <div class="comp-head"><h2>Badge</h2><p>상태나 분류를 짧게 알리는 작은 표시. 기본(정보)과 성공·주의·위험이 있습니다.</p><div class="classes"><code>.ds-badge</code></div></div>
+  <div class="demo"><div class="demo-row"><span class="demo-label">변형</span><div class="demo-items"><span class="ds-badge">정보</span>
+<span class="ds-badge ds-badge--success">정상</span>
+<span class="ds-badge ds-badge--warning">주의</span>
+<span class="ds-badge ds-badge--danger">위험</span></div></div></div>
+  <h3>사용 규칙</h3>
+  <ul class="plain"><li>의미가 같은 상태에는 항상 같은 변형을 쓴다. 색만으로 뜻을 전하지 말고 글자도 함께 적는다.</li><li>클릭되지 않는 표시용이다. 눌러야 하면 Chip 이나 Button 을 쓴다.</li><li>글자는 한 단어 안팎으로 짧게 쓴다.</li></ul>
+  <h3>디자인 토큰</h3>
+  <div class="tablewrap"><table class="spec-table"><thead><tr><th>적용 대상</th><th>속성</th><th>토큰</th><th>값 (라이트 / 다크)</th><th>KRDS Figma 변수</th></tr></thead><tbody><tr><td><code>.ds-badge</code></td><td><code>padding</code></td><td><code>--ds-space-component-gap-xs</code></td><td>8px</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-badge</code></td><td><code>border-radius</code></td><td><code>--ds-radius-sm</code></td><td>2px</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-badge</code></td><td><code>font-size</code></td><td><code>--ds-font-size-xs</code></td><td>12px</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-badge</code></td><td><code>font-weight</code></td><td><code>--ds-font-weight-medium</code></td><td>500</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-badge</code></td><td><code>background</code></td><td><code>--ds-color-status-info-bg</code></td><td><span class=sw style=background:#f4f9fa></span>#f4f9fa / #052a33</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-badge</code></td><td><code>color</code></td><td><code>--ds-color-status-info-fg</code></td><td><span class=sw style=background:#095c71></span>#095c71 / #53c6e2</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-badge--success</code></td><td><code>background</code></td><td><code>--ds-color-status-success-bg</code></td><td><span class=sw style=background:#f5faf7></span>#f5faf7 / #092f17</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-badge--success</code></td><td><code>color</code></td><td><code>--ds-color-status-success-fg</code></td><td><span class=sw style=background:#116731></span>#116731 / #5fd68b</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-badge--warning</code></td><td><code>background</code></td><td><code>--ds-color-status-warning-bg</code></td><td><span class=sw style=background:#fbf8f4></span>#fbf8f4 / #331e05</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-badge--warning</code></td><td><code>color</code></td><td><code>--ds-color-status-warning-fg</code></td><td><span class=sw style=background:#844a08></span>#844a08 / #e8ab64</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-badge--danger</code></td><td><code>background</code></td><td><code>--ds-color-status-danger-bg</code></td><td><span class=sw style=background:#faf5f5></span>#faf5f5 / #2e0a0a</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-badge--danger</code></td><td><code>color</code></td><td><code>--ds-color-status-danger-fg</code></td><td><span class=sw style=background:#841919></span>#841919 / #dd8484</td><td><span class=muted>—</span></td></tr></tbody></table></div>
+  <details class="codebox"><summary>코드 보기</summary>
+    <div class="codebar"><span class="ds-help">마크업과 CSS 입니다. 토큰 변수는 tokens.css 에 있습니다.</span><button class="ds-btn ds-btn--tertiary ds-btn--xs" data-copy="snippet" data-target="snip-badge" type="button">코드 복사</button></div>
+    <pre class="code snippet"><code id="snip-badge">&lt;span class=&quot;ds-badge&quot;&gt;정보&lt;/span&gt;
+&lt;span class=&quot;ds-badge ds-badge--success&quot;&gt;정상&lt;/span&gt;
+&lt;span class=&quot;ds-badge ds-badge--warning&quot;&gt;주의&lt;/span&gt;
+&lt;span class=&quot;ds-badge ds-badge--danger&quot;&gt;위험&lt;/span&gt;
+
+/* CSS */
+.ds-badge {
+  display:inline-flex;
+  align-items:center;
+  height:20px;
+  padding:0 var(--ds-space-component-gap-xs);
+  border-radius:var(--ds-radius-sm);
+  font-size:var(--ds-font-size-xs);
+  font-weight:var(--ds-font-weight-medium);
+  background:var(--ds-color-status-info-bg);
+  color:var(--ds-color-status-info-fg);
+}
+.ds-badge--success {
+  background:var(--ds-color-status-success-bg);
+  color:var(--ds-color-status-success-fg);
+}
+.ds-badge--warning {
+  background:var(--ds-color-status-warning-bg);
+  color:var(--ds-color-status-warning-fg);
+}
+.ds-badge--danger {
+  background:var(--ds-color-status-danger-bg);
+  color:var(--ds-color-status-danger-fg);
+}</code></pre>
+  </details>
+</section>
+<section class="comp" id="card">
+  <div class="comp-head"><h2>Card</h2><p>내용을 묶는 면. 배경은 surface, 1px 테두리, 안쪽 여백은 Card Padding 입니다.</p><div class="classes"><code>.ds-card</code></div></div>
+  <div class="demo"><div class="demo-row"><span class="demo-label">기본</span><div class="demo-items demo-items--col"><div class="ds-card">
+  <p><strong>카드 제목</strong></p>
+  <p class="ds-help">카드 안쪽 여백은 card-padding 토큰이 정합니다.</p>
+</div></div></div></div>
+  <h3>사용 규칙</h3>
+  <ul class="plain"><li>카드 안의 간격(그룹 사이 Stack Group Gap, 요소 사이 Component Gap)은 카드를 쓰는 레이아웃이 정한다.</li><li>카드 안에 카드를 겹치지 않는다. 나눌 때는 Divider 나 간격을 쓴다.</li><li>카드 전체가 링크라면 <code>&lt;a class="ds-card"&gt;</code> 처럼 쓰고 포커스 링을 지우지 않는다 (List 템플릿 참고).</li></ul>
+  <h3>디자인 토큰</h3>
+  <div class="tablewrap"><table class="spec-table"><thead><tr><th>적용 대상</th><th>속성</th><th>토큰</th><th>값 (라이트 / 다크)</th><th>KRDS Figma 변수</th></tr></thead><tbody><tr><td><code>.ds-card</code></td><td><code>background</code></td><td><code>--ds-color-bg-surface</code></td><td><span class=sw style=background:#ffffff></span>#ffffff / #2b323a</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-card</code></td><td><code>border</code></td><td><code>--ds-color-border-default</code></td><td><span class=sw style=background:#bec3cb></span>#bec3cb / #3e4855</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-card</code></td><td><code>border-radius</code></td><td><code>--ds-radius-lg</code></td><td>8px</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-card</code></td><td><code>padding</code></td><td><code>--ds-space-card-padding</code></td><td>24px</td><td><span class=muted>—</span></td></tr></tbody></table></div>
+  <details class="codebox"><summary>코드 보기</summary>
+    <div class="codebar"><span class="ds-help">마크업과 CSS 입니다. 토큰 변수는 tokens.css 에 있습니다.</span><button class="ds-btn ds-btn--tertiary ds-btn--xs" data-copy="snippet" data-target="snip-card" type="button">코드 복사</button></div>
+    <pre class="code snippet"><code id="snip-card">&lt;div class=&quot;ds-card&quot;&gt;
+  &lt;p&gt;&lt;strong&gt;카드 제목&lt;/strong&gt;&lt;/p&gt;
+  &lt;p class=&quot;ds-help&quot;&gt;카드 안쪽 여백은 card-padding 토큰이 정합니다.&lt;/p&gt;
+&lt;/div&gt;
+
+/* CSS */
+.ds-card {
+  background:var(--ds-color-bg-surface);
+  border:1px solid var(--ds-color-border-default);
+  border-radius:var(--ds-radius-lg);
+  padding:var(--ds-space-card-padding);
+}</code></pre>
+  </details>
+</section>
+<section class="comp" id="divider">
+  <div class="comp-head"><h2>Divider</h2><p>내용을 나누는 얇은 선. 가로(기본)와 세로가 있습니다.</p><div class="classes"><code>.ds-divider</code></div></div>
+  <div class="demo"><div class="demo-row"><span class="demo-label">가로</span><div class="demo-items demo-items--col"><p>위 내용</p>
+<hr class="ds-divider">
+<p>아래 내용</p></div></div><div class="demo-row"><span class="demo-label">세로 (Flex 안에서)</span><div class="demo-items"><div class="demo-vrow">
+  <span>왼쪽</span>
+  <hr class="ds-divider ds-divider--v">
+  <span>오른쪽</span>
+</div></div></div></div>
+  <h3>사용 규칙</h3>
+  <ul class="plain"><li>색은 <code>--ds-color-border-default</code>. 선만으로 구분이 필요 없다면 간격으로 나눈다.</li><li>세로 구분선은 부모가 Flex 일 때만 높이가 맞는다 (<code>align-self: stretch</code>).</li><li><code>&lt;hr&gt;</code> 요소를 쓴다. 의미 없는 장식이면 <code>aria-hidden="true"</code> 를 붙여도 된다.</li></ul>
+  <h3>디자인 토큰</h3>
+  <div class="tablewrap"><table class="spec-table"><thead><tr><th>적용 대상</th><th>속성</th><th>토큰</th><th>값 (라이트 / 다크)</th><th>KRDS Figma 변수</th></tr></thead><tbody><tr><td><code>.ds-divider</code></td><td><code>border-top</code></td><td><code>--ds-color-border-default</code></td><td><span class=sw style=background:#bec3cb></span>#bec3cb / #3e4855</td><td><span class=muted>—</span></td></tr><tr><td><code>.ds-divider--v</code></td><td><code>border-left</code></td><td><code>--ds-color-border-default</code></td><td><span class=sw style=background:#bec3cb></span>#bec3cb / #3e4855</td><td><span class=muted>—</span></td></tr></tbody></table></div>
+  <details class="codebox"><summary>코드 보기</summary>
+    <div class="codebar"><span class="ds-help">마크업과 CSS 입니다. 토큰 변수는 tokens.css 에 있습니다.</span><button class="ds-btn ds-btn--tertiary ds-btn--xs" data-copy="snippet" data-target="snip-divider" type="button">코드 복사</button></div>
+    <pre class="code snippet"><code id="snip-divider">&lt;p&gt;위 내용&lt;/p&gt;
+&lt;hr class=&quot;ds-divider&quot;&gt;
+&lt;p&gt;아래 내용&lt;/p&gt;
+
+&lt;div style=&quot;display:flex&quot;&gt;  &lt;!-- 부모는 Flex 여야 한다 --&gt;
+  &lt;span&gt;왼쪽&lt;/span&gt;
+  &lt;hr class=&quot;ds-divider ds-divider--v&quot;&gt;
+  &lt;span&gt;오른쪽&lt;/span&gt;
+&lt;/div&gt;
+
+/* CSS */
+.ds-divider {
+  border:0;
+  border-top:1px solid var(--ds-color-border-default);
+  margin:0;
+}
+.ds-divider--v {
+  border:0;
+  border-left:1px solid var(--ds-color-border-default);
+  align-self:stretch;
+}</code></pre>
+  </details>
+</section>
+    </div>
+  </div>
+  <p class="foot">토큰: Industrial DS v0.1.0</p>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="site.js"></script>
+</body>
+</html>

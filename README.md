@@ -25,11 +25,14 @@ python3 -m http.server 8787       # http://localhost:8787 에서 확인
 |---|---|---|
 | `ds.json` | 디자인 토큰 원본 (Token Studio 에서 내보낸 파일) | **예** — 값을 바꾸면 전체가 바뀜 |
 | `templates_data.py` | 템플릿 내용 (규칙, 구조 표, 코드, Figma 지침) | **예** — 템플릿 추가·수정 |
-| `kit.css` | 공통 컴포넌트 (버튼, 입력, 카드 …) | 예 |
+| `krds.json` | KRDS(Figma 커뮤니티 파일)에서 읽은 컴포넌트 토큰 111개. 값과 Figma 변수 이름, 다크 파생 규칙 | **예** — KRDS 값이 바뀌면 |
+| `assets/icons/` | KRDS 아이콘 SVG 9개 (화살표, 체크, 다운로드, 메시지) | 예 |
+| `components_data.py` | 공통 컴포넌트 목록 (미리보기, 사용 규칙, 클래스) | **예** — 컴포넌트 추가·수정 |
+| `kit.css` | 공통 컴포넌트의 CSS. 컴포넌트 페이지의 토큰 표가 여기서 자동으로 만들어짐 | 예 |
 | `site.css`, `site.js` | 사이트 자체 화면과 동작 | 예 |
 | `build.py` | 위 파일들로 아래 생성물을 만드는 스크립트 | 필요할 때 |
 | `labels.json` | 토큰 한글 설명 | 필요할 때 |
-| `tokens.css`, `index.html`, `start.html`, `templates/*`, `SKILL.md`, `llms.txt` | **생성물** | **아니오** — `build.py` 가 덮어씀 |
+| `tokens.css`, `index.html`, `components.html`, `components.md`, `start.html`, `templates/*`, `SKILL.md`, `llms.txt` | **생성물** | **아니오** — `build.py` 가 덮어씀 |
 
 ## 자주 하는 작업
 
@@ -40,6 +43,10 @@ python3 -m http.server 8787       # http://localhost:8787 에서 확인
 항목의 필드: `id`, `name`, `desc`, `intent`, `structure`, `states`, `markup`, `css`, `script`, `figma`.
 문장 안의 `{{space-text-gap}}` 은 빌드할 때 현재 토큰 값(예: `6px`)으로 바뀝니다.
 색·간격은 `var(--ds-…)` 만 쓰세요. 없는 토큰을 쓰면 빌드가 실패합니다.
+
+**KRDS 컴포넌트 추가하기** — Figma MCP 로 변수와 상태별 값을 읽어 `krds.json` 에 넣고(`figma` 필드에 변수 이름), `kit.css` 에서 `var(--krds-…)` 로 쓴 뒤 `components_data.py` 에 `krds=[(이름, 노드ID)]` 와 함께 항목을 추가합니다.
+
+**컴포넌트 추가하기** — `kit.css` 에 클래스를 만들고 `components_data.py` 에 항목(`classes`, `demos`, `notes`)을 추가한 뒤 `python3 build.py`. 토큰 표는 `kit.css` 에서 자동으로 만들어집니다.
 
 **Claude Code 스킬 설치** — 시작하기 페이지(`start.html`)에서 설치 명령을 복사합니다. 한 번만 하면 됩니다.
 

@@ -55,6 +55,8 @@
     else if (k === 'prompt-figma') copy(promptFigma(), 'Figma 프레임 프롬프트를 복사했어요.');
     else if (k === 'code') copy($('#codeSrc').textContent, '코드를 복사했어요.');
     else if (k === 'install') copy(installCmd(), '설치 명령을 복사했어요. 터미널에 붙여넣으세요.');
+    else if (k === 'snippet') copy($('#' + btn.getAttribute('data-target')).textContent, '코드를 복사했어요.');
+    else if (k === 'mdurl') copy(mdUrl(), 'AI용 문서 주소를 복사했어요. Claude Code에 붙여넣으세요.');
   });
 
   // ---- 시작하기: 설치 명령 표시
@@ -79,6 +81,15 @@
     $$('.tcard .thumb').forEach(function (th) { th.style.setProperty('--s', (th.clientWidth / 1200).toFixed(4)); });
   }
   if ($('.tgrid')) { fitThumbs(); window.addEventListener('resize', fitThumbs); window.addEventListener('load', fitThumbs); }
+
+  // ---- 컴포넌트 페이지: 중간(indeterminate) 체크박스는 HTML 속성이 없어서 스크립트로 켠다
+  $$('.demo-indet').forEach(function (el) { el.indeterminate = true; });
+
+  // ---- 컴포넌트 페이지: 칩 미리보기를 눌러 선택 상태 바꿔 보기
+  document.addEventListener('click', function (e) {
+    var chip = e.target.closest('.demo-items .ds-chip'); if (!chip) return;
+    chip.setAttribute('aria-pressed', String(chip.getAttribute('aria-pressed') !== 'true'));
+  });
 
   // ---- 상세 화면
   if (document.body.getAttribute('data-page') === 'detail') {

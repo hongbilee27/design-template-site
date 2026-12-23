@@ -11,6 +11,7 @@
 - "화면 구조" 표의 골격(카드 개수, 구분 방식, CTA 위치, 컬럼 수)은 요청이 따로 없으면 그대로 지킨다. 바꿔야 하면 먼저 사용자에게 묻는다.
 - 입력 필드는 항상 라벨 → 입력 → 도움말 순서의 한 묶음으로 만들고, 필수 표시와 오류 상태를 함께 둔다.
 - 버튼·입력창의 높이는 `--ds-control-*` 을 쓴다. 클릭 영역을 임의로 줄이지 않는다.
+- 버튼·입력창·칩·배지 같은 공통 컴포넌트는 사이트 루트의 `components.md` 에 있는 마크업과 클래스를 그대로 쓰고, 새로 만들지 않는다.
 - 라이트/다크 모두에서 보여야 한다. 색은 시맨틱 토큰만 쓰면 자동으로 따라온다.
 - 화면에 쓰는 문구는 요청한 화면에 맞게 바꾸되, 구조와 클래스 이름은 유지한다.
 
@@ -43,18 +44,13 @@
 | `--ds-color-bg-subtle` | #dbdde1 / #3e4855 | Semantic/bg.subtle — 약한 구분 면 |
 | `--ds-color-bg-surface` | #ffffff / #2b323a | Semantic/bg.surface — 카드·패널 |
 | `--ds-color-border-default` | #bec3cb / #3e4855 | Semantic/border.default — 기본 구분선 |
-| `--ds-color-border-strong` | #64748b / #818ea1 | Semantic/border.strong — 입력창 테두리 |
-| `--ds-color-status-danger-fg` | #841919 / #dd8484 | Semantic/status.danger.fg — 글자/아이콘 |
-| `--ds-color-text-disabled` | #818ea1 / #64748b | Semantic/text.disabled — 비활성 |
 | `--ds-color-text-primary` | #181b20 / #f7f7f8 | Semantic/text.primary — 본문 |
 | `--ds-color-text-secondary` | #515e70 / #bec3cb | Semantic/text.secondary — 보조 글자 |
-| `--ds-control-md` | 40px | Control/md — 컨트롤 높이 |
 | `--ds-control-sm` | 32px | Control/sm — 컨트롤 높이 |
-| `--ds-font-sans` | Pretendard, … (ds.json type.sans) | Font/Family/Sans |
+| `--ds-font-sans` | Pretendard … | Font/Family/Sans |
 | `--ds-font-size-base` | 16px | Font/Size/base |
 | `--ds-font-size-sm` | 14px | Font/Size/sm |
 | `--ds-font-size-xl` | 23px | Font/Size/xl |
-| `--ds-font-size-xs` | 12px | Font/Size/xs |
 | `--ds-font-weight-bold` | 700 | Font/Weight/bold |
 | `--ds-font-weight-medium` | 500 | Font/Weight/medium |
 | `--ds-line-body` | 1.5 | Font/Line height/Body |
@@ -67,6 +63,32 @@
 | `--ds-space-component-gap-xs` | 8px | Layout/Gap/Component Gap-xs — 아주 가까운 요소 사이 |
 | `--ds-space-section-gap` | 40px | Layout/Gap/Section Gap — 페이지 단위 구역 사이 |
 | `--ds-space-stack-group-gap` | 24px | Layout/Gap/Stack Group Gap — 그룹(카드·섹션) 사이 |
+| `--krds-border-width-regular` | 1px | 테두리 1 |
+| `--krds-button-disabled-fill` | #cdd1d5 / #3e4855 | 채워진 버튼 비활성 배경 |
+| `--krds-button-min-width-lg` | 90px | 버튼 최소 폭 Large |
+| `--krds-button-min-width-md` | 78px | 버튼 최소 폭 Medium |
+| `--krds-button-tertiary-border` | #58616a / #818ea1 | Tertiary 버튼 테두리 |
+| `--krds-button-tertiary-fill` | #ffffff00 | Tertiary 버튼 배경 (투명) |
+| `--krds-button-tertiary-fill-hover` | #f4f5f6 / #3e4855 | Tertiary 버튼 호버 |
+| `--krds-button-tertiary-fill-pressed` | #e6e8ea / #515e70 | Tertiary 버튼 눌림 |
+| `--krds-focus-ring-offset` | 2px | 포커스 링 간격 (KRDS 파일에 정의 없음, 접근성용 임시값) |
+| `--krds-font-family` | Pretendard … | 글꼴 (Pretendard GOV) |
+| `--krds-font-size-label-lg` | 19px | 라벨 Large |
+| `--krds-font-size-label-md` | 17px | 라벨 Medium |
+| `--krds-font-size-label-xs` | 13px | 힌트·메시지 |
+| `--krds-font-weight-regular` | 400 | 글자 굵기 |
+| `--krds-gap-2` | 4px | 간격 4 |
+| `--krds-icon-size-md` | 20px | 아이콘 크기 Medium (버튼 M, 셀렉트 M) |
+| `--krds-line-height-body` | 1.5 | 줄 높이 |
+| `--krds-padding-6` | 16px | 안쪽 여백 16 |
+| `--krds-padding-7` | 20px | 안쪽 여백 20 |
+| `--krds-radius-medium2` | 6px | 모서리 6 |
+| `--krds-radius-medium3` | 8px | 모서리 8 |
+| `--krds-size-height-7` | 48px | 높이 48 |
+| `--krds-size-height-8` | 56px | 높이 56 |
+| `--krds-text-basic` | #1e2124 / #f7f7f8 | 기본 글자 |
+| `--krds-text-disabled-on` | #6d7882 / #64748b | 비활성 면 위의 글자 |
+| `--krds-text-subtle` | #464c53 / #bec3cb | 보조 글자, 힌트 |
 
 ## 상태
 
@@ -107,13 +129,11 @@ Figma MCP 의 use_figma 로 새 프레임을 만든다. 만들기 전에 /figma-
 <style>
 /* 1. 토큰 — ds.json 에서 가져온 값 */
 :root{
-  --ds-control-md:40px;
   --ds-control-sm:32px;
   --ds-font-sans:Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif;
   --ds-font-size-base:16px;
   --ds-font-size-sm:14px;
   --ds-font-size-xl:23px;
-  --ds-font-size-xs:12px;
   --ds-font-weight-bold:700;
   --ds-font-weight-medium:500;
   --ds-line-body:1.5;
@@ -126,17 +146,40 @@ Figma MCP 의 use_figma 로 새 프레임을 만든다. 만들기 전에 /figma-
   --ds-space-component-gap-xs:8px;
   --ds-space-section-gap:40px;
   --ds-space-stack-group-gap:24px;
+  --krds-border-width-regular:1px;
+  --krds-button-min-width-lg:90px;
+  --krds-button-min-width-md:78px;
+  --krds-focus-ring-offset:2px;
+  --krds-font-family:'Pretendard GOV', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif;
+  --krds-font-size-label-lg:19px;
+  --krds-font-size-label-md:17px;
+  --krds-font-size-label-xs:13px;
+  --krds-font-weight-regular:400;
+  --krds-gap-2:4px;
+  --krds-icon-size-md:20px;
+  --krds-line-height-body:1.5;
+  --krds-padding-6:16px;
+  --krds-padding-7:20px;
+  --krds-radius-medium2:6px;
+  --krds-radius-medium3:8px;
+  --krds-size-height-7:48px;
+  --krds-size-height-8:56px;
   --ds-color-action-primary-bg:#154cc5;
   --ds-color-action-primary-text:#ffffff;
   --ds-color-bg-canvas:#f7f7f8;
   --ds-color-bg-subtle:#dbdde1;
   --ds-color-bg-surface:#ffffff;
   --ds-color-border-default:#bec3cb;
-  --ds-color-border-strong:#64748b;
-  --ds-color-status-danger-fg:#841919;
-  --ds-color-text-disabled:#818ea1;
   --ds-color-text-primary:#181b20;
   --ds-color-text-secondary:#515e70;
+  --krds-button-disabled-fill:#cdd1d5;
+  --krds-button-tertiary-border:#58616a;
+  --krds-button-tertiary-fill:#ffffff00;
+  --krds-button-tertiary-fill-hover:#f4f5f6;
+  --krds-button-tertiary-fill-pressed:#e6e8ea;
+  --krds-text-basic:#1e2124;
+  --krds-text-disabled-on:#6d7882;
+  --krds-text-subtle:#464c53;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
@@ -147,11 +190,16 @@ Figma MCP 의 use_figma 로 새 프레임을 만든다. 만들기 전에 /figma-
     --ds-color-bg-subtle:#3e4855;
     --ds-color-bg-surface:#2b323a;
     --ds-color-border-default:#3e4855;
-    --ds-color-border-strong:#818ea1;
-    --ds-color-status-danger-fg:#dd8484;
-    --ds-color-text-disabled:#64748b;
     --ds-color-text-primary:#f7f7f8;
     --ds-color-text-secondary:#bec3cb;
+    --krds-button-disabled-fill:#3e4855;
+    --krds-button-tertiary-border:#818ea1;
+    --krds-button-tertiary-fill:#ffffff00;
+    --krds-button-tertiary-fill-hover:#3e4855;
+    --krds-button-tertiary-fill-pressed:#515e70;
+    --krds-text-basic:#f7f7f8;
+    --krds-text-disabled-on:#64748b;
+    --krds-text-subtle:#bec3cb;
     color-scheme:dark;
   }
 }
@@ -162,11 +210,16 @@ Figma MCP 의 use_figma 로 새 프레임을 만든다. 만들기 전에 /figma-
   --ds-color-bg-subtle:#3e4855;
   --ds-color-bg-surface:#2b323a;
   --ds-color-border-default:#3e4855;
-  --ds-color-border-strong:#818ea1;
-  --ds-color-status-danger-fg:#dd8484;
-  --ds-color-text-disabled:#64748b;
   --ds-color-text-primary:#f7f7f8;
   --ds-color-text-secondary:#bec3cb;
+  --krds-button-disabled-fill:#3e4855;
+  --krds-button-tertiary-border:#818ea1;
+  --krds-button-tertiary-fill:#ffffff00;
+  --krds-button-tertiary-fill-hover:#3e4855;
+  --krds-button-tertiary-fill-pressed:#515e70;
+  --krds-text-basic:#f7f7f8;
+  --krds-text-disabled-on:#64748b;
+  --krds-text-subtle:#bec3cb;
   color-scheme:dark;
 }
 
@@ -175,13 +228,15 @@ Figma MCP 의 use_figma 로 새 프레임을 만든다. 만들기 전에 /figma-
 .ds-root{font-family:var(--ds-font-sans);font-size:var(--ds-font-size-base);line-height:var(--ds-line-body);color:var(--ds-color-text-primary);background:var(--ds-color-bg-canvas);-webkit-font-smoothing:antialiased}
 .ds-root h1,.ds-root h2,.ds-root h3,.ds-root p{margin:0}
 .ds-card{background:var(--ds-color-bg-surface);border:1px solid var(--ds-color-border-default);border-radius:var(--ds-radius-lg);padding:var(--ds-space-card-padding)}
-.ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--ds-space-component-gap-xs);height:var(--ds-control-md);padding:0 var(--ds-space-component-gap-md);border:1px solid transparent;border-radius:var(--ds-radius-md);font:inherit;font-weight:var(--ds-font-weight-medium);cursor:pointer;text-decoration:none;transition:background-color .12s}
-.ds-btn--secondary{background:var(--ds-color-bg-surface);color:var(--ds-color-text-primary);border-color:var(--ds-color-border-strong)}
-.ds-btn--secondary:hover{background:var(--ds-color-bg-subtle)}
-.ds-btn:disabled{background:var(--ds-color-bg-subtle);color:var(--ds-color-text-disabled);border-color:transparent;cursor:not-allowed}
-.ds-btn:focus-visible,.ds-input:focus-visible,.ds-chip:focus-visible{outline:2px solid var(--ds-color-action-primary-bg);outline-offset:2px}
-.ds-help{font-size:var(--ds-font-size-xs);color:var(--ds-color-text-secondary)}
-.ds-field.is-error .ds-help{color:var(--ds-color-status-danger-fg)}
+.ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--krds-gap-2);height:var(--krds-size-height-8);min-width:var(--krds-button-min-width-lg);padding:0 var(--krds-padding-7);border:var(--krds-border-width-regular) solid transparent;border-radius:var(--krds-radius-medium3);font-family:var(--krds-font-family);font-size:var(--krds-font-size-label-lg);font-weight:var(--krds-font-weight-regular);line-height:var(--krds-line-height-body);cursor:pointer;text-decoration:none;white-space:nowrap}
+.ds-btn--md{height:var(--krds-size-height-7);min-width:var(--krds-button-min-width-md);padding:0 var(--krds-padding-6);border-radius:var(--krds-radius-medium2);font-size:var(--krds-font-size-label-md)}
+.ds-btn--tertiary{background:var(--krds-button-tertiary-fill);border-color:var(--krds-button-tertiary-border);color:var(--krds-text-basic)}
+.ds-btn--tertiary:hover{background:var(--krds-button-tertiary-fill-hover)}
+.ds-btn--tertiary:active{background:var(--krds-button-tertiary-fill-pressed)}
+.ds-btn:disabled{background:var(--krds-button-disabled-fill);border-color:transparent;color:var(--krds-text-disabled-on);cursor:not-allowed}
+.ds-btn:focus-visible,.ds-input:focus-visible,.ds-chip:focus-visible{outline:2px solid var(--ds-color-action-primary-bg);outline-offset:var(--krds-focus-ring-offset)}
+.ds-btn--md .ds-btn__icon{width:var(--krds-icon-size-md);height:var(--krds-icon-size-md)}
+.ds-help{font-size:var(--krds-font-size-label-xs);line-height:var(--krds-line-height-body);color:var(--krds-text-subtle)}
 .ds-chip{display:inline-flex;align-items:center;height:var(--ds-control-sm);padding:0 var(--ds-space-component-gap-sm);border:1px solid transparent;border-radius:999px;background:var(--ds-color-bg-subtle);color:var(--ds-color-text-secondary);font:inherit;font-size:var(--ds-font-size-sm);cursor:pointer}
 .ds-chip:hover{color:var(--ds-color-text-primary)}
 .ds-chip[aria-pressed="true"]{background:var(--ds-color-action-primary-bg);color:var(--ds-color-action-primary-text)}
@@ -219,7 +274,7 @@ Figma MCP 의 use_figma 로 새 프레임을 만든다. 만들기 전에 /figma-
     <a class="l-item ds-card" href="#" data-cat="d"><div class="l-thumb" aria-hidden="true"></div><p class="l-name">콘텐츠 제목 5</p><p class="ds-help">마케팅 · 6분</p></a>
     <a class="l-item ds-card" href="#" data-cat="b"><div class="l-thumb" aria-hidden="true"></div><p class="l-name">콘텐츠 제목 6</p><p class="ds-help">개발 · 7분</p></a>
   </div>
-  <div class="l-empty" id="l-empty" hidden><p>조건에 맞는 콘텐츠가 없어요.</p><button class="ds-btn ds-btn--secondary" id="l-reset" type="button">필터 초기화</button></div>
+  <div class="l-empty" id="l-empty" hidden><p>조건에 맞는 콘텐츠가 없어요.</p><button class="ds-btn ds-btn--tertiary ds-btn--md" id="l-reset" type="button">필터 초기화</button></div>
 </main>
 <script>
 (function(){

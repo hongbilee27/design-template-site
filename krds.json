@@ -1,0 +1,808 @@
+{
+  "$comment": "KRDS v1.0.0 (Community) Figma 파일에서 읽은 컴포넌트 토큰. 값은 Figma 변수/컴포넌트에서 가져왔습니다(fileKey Qb3UO8uvuJI4KYBYYfdBZE). KRDS 파일에는 다크 값이 없어서, color 토큰의 dark 는 ds.json 의 시맨틱 색(또는 팔레트 단계)에서 파생했습니다. figma 가 null 인 항목은 변수가 아니라 컴포넌트에 직접 적힌 값입니다.",
+  "source": {
+    "name": "KRDS v1.0.0 (Community)",
+    "fileKey": "Qb3UO8uvuJI4KYBYYfdBZE"
+  },
+  "tokens": {
+    "text-basic": {
+      "kind": "color",
+      "value": "#1e2124",
+      "dark": {
+        "semantic": "text.primary"
+      },
+      "figma": "color/text/basic",
+      "desc": "기본 글자"
+    },
+    "text-bolder": {
+      "kind": "color",
+      "value": "#131416",
+      "dark": {
+        "semantic": "text.primary"
+      },
+      "figma": "color/text/bolder",
+      "desc": "라디오·체크박스 라벨"
+    },
+    "text-subtle": {
+      "kind": "color",
+      "value": "#464c53",
+      "dark": {
+        "semantic": "text.secondary"
+      },
+      "figma": "color/text/subtle",
+      "desc": "보조 글자, 힌트"
+    },
+    "text-disabled": {
+      "kind": "color",
+      "value": "#8a949e",
+      "dark": {
+        "semantic": "text.disabled"
+      },
+      "figma": "color/text/disabled",
+      "desc": "비활성 글자, 플레이스홀더"
+    },
+    "text-disabled-on": {
+      "kind": "color",
+      "value": "#6d7882",
+      "dark": {
+        "semantic": "text.disabled"
+      },
+      "figma": "color/text/disabled-on",
+      "desc": "비활성 면 위의 글자"
+    },
+    "text-inverse-static": {
+      "kind": "color",
+      "value": "#ffffff",
+      "dark": {
+        "semantic": "action.primary.text"
+      },
+      "figma": "color/text/inverse-static",
+      "desc": "채워진 버튼 위 글자, 체크 표시. KRDS 에서는 모드와 무관한 흰색. 다크에서는 밝아진 면 위의 대비를 위해 어두운 글자로 파생"
+    },
+    "text-primary": {
+      "kind": "color",
+      "value": "#0b50d0",
+      "dark": {
+        "semantic": "text.link"
+      },
+      "figma": "color/text/primary",
+      "desc": "보조 버튼 글자"
+    },
+    "text-secondary": {
+      "kind": "color",
+      "value": "#052b57",
+      "dark": {
+        "semantic": "text.primary"
+      },
+      "figma": "color/text/secondary",
+      "desc": "선택된 옵션 글자"
+    },
+    "text-information": {
+      "kind": "color",
+      "value": "#096ab3",
+      "dark": {
+        "semantic": "status.info.fg"
+      },
+      "figma": "color/text/information",
+      "desc": "안내 메시지 글자"
+    },
+    "text-success": {
+      "kind": "color",
+      "value": "#267337",
+      "dark": {
+        "semantic": "status.success.fg"
+      },
+      "figma": "color/text/success",
+      "desc": "성공 메시지 글자"
+    },
+    "text-danger": {
+      "kind": "color",
+      "value": "#bd2c0f",
+      "dark": {
+        "semantic": "status.danger.fg"
+      },
+      "figma": "color/text/danger",
+      "desc": "오류 메시지 글자"
+    },
+    "button-primary-fill": {
+      "kind": "color",
+      "value": "#256ef4",
+      "dark": {
+        "semantic": "action.primary.bg"
+      },
+      "figma": "color/button/primary-fill",
+      "desc": "Primary 버튼 배경"
+    },
+    "button-primary-fill-hover": {
+      "kind": "color",
+      "value": "#0b50d0",
+      "dark": {
+        "semantic": "action.primary.bg-hover"
+      },
+      "figma": "color/button/primary-fill-hover",
+      "desc": "Primary 버튼 호버"
+    },
+    "button-primary-fill-pressed": {
+      "kind": "color",
+      "value": "#083891",
+      "dark": {
+        "primitive": "primary.200"
+      },
+      "figma": "color/button/primary-fill-pressed",
+      "desc": "Primary 버튼 눌림"
+    },
+    "button-secondary-fill": {
+      "kind": "color",
+      "value": "#ecf2fe",
+      "dark": {
+        "primitive": "primary.900"
+      },
+      "figma": "color/button/secondary-fill",
+      "desc": "Secondary 버튼 배경"
+    },
+    "button-secondary-fill-hover": {
+      "kind": "color",
+      "value": "#d8e5fd",
+      "dark": {
+        "primitive": "primary.800"
+      },
+      "figma": "color/button/secondary-fill-hover",
+      "desc": "Secondary 버튼 호버"
+    },
+    "button-secondary-fill-pressed": {
+      "kind": "color",
+      "value": "#b1cefb",
+      "dark": {
+        "primitive": "primary.700"
+      },
+      "figma": "color/button/secondary-fill-pressed",
+      "desc": "Secondary 버튼 눌림"
+    },
+    "button-secondary-border": {
+      "kind": "color",
+      "value": "#256ef4",
+      "dark": {
+        "semantic": "action.primary.bg"
+      },
+      "figma": "color/button/secondary-border",
+      "desc": "Secondary 버튼 테두리"
+    },
+    "button-tertiary-fill": {
+      "kind": "color",
+      "value": "#ffffff00",
+      "dark": null,
+      "figma": "color/button/tertiary-fill",
+      "desc": "Tertiary 버튼 배경 (투명)"
+    },
+    "button-tertiary-fill-hover": {
+      "kind": "color",
+      "value": "#f4f5f6",
+      "dark": {
+        "semantic": "bg.subtle"
+      },
+      "figma": "color/button/tertiary-fill-hover",
+      "desc": "Tertiary 버튼 호버"
+    },
+    "button-tertiary-fill-pressed": {
+      "kind": "color",
+      "value": "#e6e8ea",
+      "dark": {
+        "primitive": "neutral.600"
+      },
+      "figma": "color/button/tertiary-fill-pressed",
+      "desc": "Tertiary 버튼 눌림"
+    },
+    "button-tertiary-border": {
+      "kind": "color",
+      "value": "#58616a",
+      "dark": {
+        "semantic": "border.strong"
+      },
+      "figma": "color/button/tertiary-border",
+      "desc": "Tertiary 버튼 테두리"
+    },
+    "button-text-fill": {
+      "kind": "color",
+      "value": "#ffffff00",
+      "dark": null,
+      "figma": "color/button/text-fill",
+      "desc": "Text 버튼 배경 (투명)"
+    },
+    "button-text-fill-hover": {
+      "kind": "color",
+      "value": "#eef2f7",
+      "dark": {
+        "semantic": "bg.subtle"
+      },
+      "figma": "color/button/text-fill-hover",
+      "desc": "Text 버튼 호버"
+    },
+    "button-text-fill-pressed": {
+      "kind": "color",
+      "value": "#d6e0eb",
+      "dark": {
+        "primitive": "neutral.600"
+      },
+      "figma": "color/button/text-fill-pressed",
+      "desc": "Text 버튼 눌림"
+    },
+    "button-disabled-fill": {
+      "kind": "color",
+      "value": "#cdd1d5",
+      "dark": {
+        "semantic": "bg.subtle"
+      },
+      "figma": "color/button/disabled-fill",
+      "desc": "채워진 버튼 비활성 배경"
+    },
+    "border-transparency": {
+      "kind": "color",
+      "value": "#00000000",
+      "dark": null,
+      "figma": "color/border/transparency",
+      "desc": "투명 테두리"
+    },
+    "input-surface": {
+      "kind": "color",
+      "value": "#ffffff",
+      "dark": {
+        "semantic": "bg.surface"
+      },
+      "figma": "color/input/surface",
+      "desc": "입력·셀렉트 박스 배경"
+    },
+    "input-border": {
+      "kind": "color",
+      "value": "#58616a",
+      "dark": {
+        "semantic": "border.strong"
+      },
+      "figma": "color/input/border",
+      "desc": "입력·셀렉트 박스 테두리"
+    },
+    "input-border-active": {
+      "kind": "color",
+      "value": "#256ef4",
+      "dark": {
+        "semantic": "action.primary.bg"
+      },
+      "figma": "color/input/border-active",
+      "desc": "포커스 테두리"
+    },
+    "input-border-error": {
+      "kind": "color",
+      "value": "#de3412",
+      "dark": {
+        "semantic": "status.danger.solid"
+      },
+      "figma": "color/input/border-error",
+      "desc": "오류 테두리"
+    },
+    "input-surface-disabled": {
+      "kind": "color",
+      "value": "#cdd1d5",
+      "dark": {
+        "semantic": "bg.subtle"
+      },
+      "figma": "color/input/surface-disabled",
+      "desc": "비활성 배경"
+    },
+    "input-border-disabled": {
+      "kind": "color",
+      "value": "#b1b8be",
+      "dark": {
+        "semantic": "border.default"
+      },
+      "figma": "color/input/border-disabled",
+      "desc": "비활성 테두리"
+    },
+    "element-inverse": {
+      "kind": "color",
+      "value": "#ffffff",
+      "dark": {
+        "semantic": "bg.surface"
+      },
+      "figma": "color/element/inverse",
+      "desc": "체크박스·라디오 기본 배경"
+    },
+    "element-gray-dark": {
+      "kind": "color",
+      "value": "#58616a",
+      "dark": {
+        "semantic": "border.strong"
+      },
+      "figma": "color/element/gray-dark",
+      "desc": "라디오 기본 테두리"
+    },
+    "element-primary": {
+      "kind": "color",
+      "value": "#256ef4",
+      "dark": {
+        "semantic": "action.primary.bg"
+      },
+      "figma": "color/element/primary",
+      "desc": "선택된 체크박스·라디오"
+    },
+    "element-disabled-light": {
+      "kind": "color",
+      "value": "#cdd1d5",
+      "dark": {
+        "semantic": "bg.subtle"
+      },
+      "figma": "color/element/disabled-light",
+      "desc": "비활성 배경"
+    },
+    "element-disabled-dark": {
+      "kind": "color",
+      "value": "#8a949e",
+      "dark": {
+        "semantic": "text.disabled"
+      },
+      "figma": "color/element/disabled-dark",
+      "desc": "비활성 표시(점·체크·테두리)"
+    },
+    "border-gray-dark": {
+      "kind": "color",
+      "value": "#58616a",
+      "dark": {
+        "semantic": "border.strong"
+      },
+      "figma": "color/border/gray-dark",
+      "desc": "체크박스 기본 테두리"
+    },
+    "border-gray-light": {
+      "kind": "color",
+      "value": "#cdd1d5",
+      "dark": {
+        "semantic": "border.default"
+      },
+      "figma": "color/border/gray-light",
+      "desc": "옵션 목록 테두리"
+    },
+    "border-disabled": {
+      "kind": "color",
+      "value": "#b1b8be",
+      "dark": {
+        "semantic": "border.default"
+      },
+      "figma": "color/border/disabled",
+      "desc": "체크박스 비활성 테두리"
+    },
+    "icon-gray": {
+      "kind": "color",
+      "value": "#33363d",
+      "dark": {
+        "semantic": "text.secondary"
+      },
+      "figma": "color/icon/gray",
+      "desc": "아이콘 (셀렉트 화살표, Tertiary·Text 버튼 아이콘)"
+    },
+    "surface-white-subtler": {
+      "kind": "color",
+      "value": "#ffffff",
+      "dark": {
+        "semantic": "bg.surface-raised"
+      },
+      "figma": "color/surface/white-subtler",
+      "desc": "옵션 목록 배경"
+    },
+    "action-secondary": {
+      "kind": "color",
+      "value": "#ffffff00",
+      "dark": null,
+      "figma": "color/action/secondary",
+      "desc": "옵션·정렬 항목 기본 (투명)"
+    },
+    "action-secondary-hover": {
+      "kind": "color",
+      "value": "#eef2f7",
+      "dark": {
+        "semantic": "bg.subtle"
+      },
+      "figma": "color/action/secondary-hover",
+      "desc": "옵션·정렬 항목 호버"
+    },
+    "action-secondary-pressed": {
+      "kind": "color",
+      "value": "#d6e0eb",
+      "dark": {
+        "primitive": "neutral.600"
+      },
+      "figma": "color/action/secondary-pressed",
+      "desc": "옵션·정렬 항목 눌림"
+    },
+    "action-secondary-selected": {
+      "kind": "color",
+      "value": "#eef2f7",
+      "dark": {
+        "semantic": "bg.subtle"
+      },
+      "figma": "color/action/secondary-selected",
+      "desc": "옵션·정렬 항목 선택됨"
+    },
+    "font-family": {
+      "kind": "dimension",
+      "value": "'Pretendard GOV', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif",
+      "figma": "typo/font/type",
+      "desc": "글꼴 (Pretendard GOV)"
+    },
+    "font-weight-regular": {
+      "kind": "dimension",
+      "value": "400",
+      "figma": "typo/font-weight/regular",
+      "desc": "글자 굵기"
+    },
+    "line-height-body": {
+      "kind": "dimension",
+      "value": "1.5",
+      "figma": "label/* lineHeight",
+      "desc": "줄 높이"
+    },
+    "font-size-label-lg": {
+      "kind": "dimension",
+      "value": "19px",
+      "figma": "font-size/label/large",
+      "desc": "라벨 Large"
+    },
+    "font-size-label-md": {
+      "kind": "dimension",
+      "value": "17px",
+      "figma": "font-size/label/medium",
+      "desc": "라벨 Medium"
+    },
+    "font-size-label-sm": {
+      "kind": "dimension",
+      "value": "15px",
+      "figma": "font-size/label/small",
+      "desc": "라벨 Small"
+    },
+    "font-size-label-xs": {
+      "kind": "dimension",
+      "value": "13px",
+      "figma": "font-size/label/xsmall",
+      "desc": "힌트·메시지"
+    },
+    "gap-1": {
+      "kind": "dimension",
+      "value": "2px",
+      "figma": "gap/1",
+      "desc": "간격 2"
+    },
+    "gap-2": {
+      "kind": "dimension",
+      "value": "4px",
+      "figma": "gap/2",
+      "desc": "간격 4"
+    },
+    "gap-3": {
+      "kind": "dimension",
+      "value": "8px",
+      "figma": "gap/3",
+      "desc": "간격 8 (필드 안 라벨·박스·메시지)"
+    },
+    "gap-6": {
+      "kind": "dimension",
+      "value": "20px",
+      "figma": "gap/6",
+      "desc": "간격 20 (Medium 목록)"
+    },
+    "gap-7": {
+      "kind": "dimension",
+      "value": "24px",
+      "figma": "gap/7",
+      "desc": "간격 24 (Large 목록)"
+    },
+    "padding-1": {
+      "kind": "dimension",
+      "value": "2px",
+      "figma": "padding/1",
+      "desc": "안쪽 여백 2"
+    },
+    "padding-2": {
+      "kind": "dimension",
+      "value": "4px",
+      "figma": "padding/2",
+      "desc": "안쪽 여백 4"
+    },
+    "padding-3": {
+      "kind": "dimension",
+      "value": "8px",
+      "figma": "padding/3",
+      "desc": "안쪽 여백 8"
+    },
+    "padding-4": {
+      "kind": "dimension",
+      "value": "10px",
+      "figma": "padding/4",
+      "desc": "안쪽 여백 10"
+    },
+    "padding-5": {
+      "kind": "dimension",
+      "value": "12px",
+      "figma": "padding/5",
+      "desc": "안쪽 여백 12"
+    },
+    "padding-6": {
+      "kind": "dimension",
+      "value": "16px",
+      "figma": "padding/6",
+      "desc": "안쪽 여백 16"
+    },
+    "padding-7": {
+      "kind": "dimension",
+      "value": "20px",
+      "figma": "padding/7",
+      "desc": "안쪽 여백 20"
+    },
+    "padding-8": {
+      "kind": "dimension",
+      "value": "24px",
+      "figma": "padding/8",
+      "desc": "안쪽 여백 24"
+    },
+    "size-height-3": {
+      "kind": "dimension",
+      "value": "20px",
+      "figma": "size-height/3",
+      "desc": "높이 20"
+    },
+    "size-height-4": {
+      "kind": "dimension",
+      "value": "24px",
+      "figma": "size-height/4",
+      "desc": "높이 24"
+    },
+    "size-height-5": {
+      "kind": "dimension",
+      "value": "32px",
+      "figma": "size-height/5",
+      "desc": "높이 32"
+    },
+    "size-height-6": {
+      "kind": "dimension",
+      "value": "40px",
+      "figma": "size-height/6",
+      "desc": "높이 40"
+    },
+    "size-height-7": {
+      "kind": "dimension",
+      "value": "48px",
+      "figma": "size-height/7",
+      "desc": "높이 48"
+    },
+    "size-height-8": {
+      "kind": "dimension",
+      "value": "56px",
+      "figma": "size-height/8",
+      "desc": "높이 56"
+    },
+    "size-height-9": {
+      "kind": "dimension",
+      "value": "64px",
+      "figma": "size-height/9",
+      "desc": "높이 64"
+    },
+    "radius-small1": {
+      "kind": "dimension",
+      "value": "4px",
+      "figma": "radius/small1",
+      "desc": "모서리 4"
+    },
+    "radius-small2": {
+      "kind": "dimension",
+      "value": "4px",
+      "figma": "radius/small2",
+      "desc": "모서리 4"
+    },
+    "radius-small3": {
+      "kind": "dimension",
+      "value": "4px",
+      "figma": "radius/small3",
+      "desc": "모서리 4"
+    },
+    "radius-medium1": {
+      "kind": "dimension",
+      "value": "6px",
+      "figma": "radius/medium1",
+      "desc": "모서리 6"
+    },
+    "radius-medium2": {
+      "kind": "dimension",
+      "value": "6px",
+      "figma": "radius/medium2",
+      "desc": "모서리 6"
+    },
+    "radius-medium3": {
+      "kind": "dimension",
+      "value": "8px",
+      "figma": "radius/medium3",
+      "desc": "모서리 8"
+    },
+    "radius-medium4": {
+      "kind": "dimension",
+      "value": "8px",
+      "figma": "radius/medium4",
+      "desc": "모서리 8"
+    },
+    "radius-max": {
+      "kind": "dimension",
+      "value": "1000px",
+      "figma": "radius/max",
+      "desc": "완전한 원"
+    },
+    "border-width-regular": {
+      "kind": "dimension",
+      "value": "1px",
+      "figma": "border-width/static-regular",
+      "desc": "테두리 1"
+    },
+    "border-width-medium": {
+      "kind": "dimension",
+      "value": "2px",
+      "figma": "border-width/static-medium",
+      "desc": "테두리 2 (포커스·오류)"
+    },
+    "button-min-width-xl": {
+      "kind": "dimension",
+      "value": "98px",
+      "figma": null,
+      "desc": "버튼 최소 폭 XLarge"
+    },
+    "button-min-width-lg": {
+      "kind": "dimension",
+      "value": "90px",
+      "figma": null,
+      "desc": "버튼 최소 폭 Large"
+    },
+    "button-min-width-md": {
+      "kind": "dimension",
+      "value": "78px",
+      "figma": null,
+      "desc": "버튼 최소 폭 Medium"
+    },
+    "button-min-width-sm": {
+      "kind": "dimension",
+      "value": "64px",
+      "figma": null,
+      "desc": "버튼 최소 폭 Small"
+    },
+    "button-min-width-xs": {
+      "kind": "dimension",
+      "value": "60px",
+      "figma": null,
+      "desc": "버튼 최소 폭 XSmall"
+    },
+    "icon-size-lg": {
+      "kind": "dimension",
+      "value": "24px",
+      "figma": null,
+      "desc": "아이콘 크기 Large (버튼 XL·L, 셀렉트 L)"
+    },
+    "icon-size-md": {
+      "kind": "dimension",
+      "value": "20px",
+      "figma": null,
+      "desc": "아이콘 크기 Medium (버튼 M, 셀렉트 M)"
+    },
+    "icon-size-sm": {
+      "kind": "dimension",
+      "value": "16px",
+      "figma": null,
+      "desc": "아이콘 크기 Small (버튼 S·XS, 셀렉트 S)"
+    },
+    "choice-item-offset": {
+      "kind": "dimension",
+      "value": "3px",
+      "figma": null,
+      "desc": "체크박스·라디오 위아래 여백"
+    },
+    "radio-dot-lg": {
+      "kind": "dimension",
+      "value": "12px",
+      "figma": null,
+      "desc": "라디오 선택 점 Large"
+    },
+    "radio-dot-md": {
+      "kind": "dimension",
+      "value": "10px",
+      "figma": null,
+      "desc": "라디오 선택 점 Medium"
+    },
+    "radio-ring-lg": {
+      "kind": "dimension",
+      "value": "1.6px",
+      "figma": null,
+      "desc": "선택된 라디오 테두리 Large"
+    },
+    "radio-ring-md": {
+      "kind": "dimension",
+      "value": "1.4px",
+      "figma": null,
+      "desc": "선택된 라디오 테두리 Medium"
+    },
+    "check-size-lg": {
+      "kind": "dimension",
+      "value": "16px",
+      "figma": null,
+      "desc": "체크 표시 크기 Large"
+    },
+    "check-size-md": {
+      "kind": "dimension",
+      "value": "12px",
+      "figma": null,
+      "desc": "체크 표시 크기 Medium"
+    },
+    "dash-width-lg": {
+      "kind": "dimension",
+      "value": "14px",
+      "figma": null,
+      "desc": "중간 상태 막대 폭 Large"
+    },
+    "dash-height-lg": {
+      "kind": "dimension",
+      "value": "2px",
+      "figma": null,
+      "desc": "중간 상태 막대 높이 Large"
+    },
+    "dash-width-md": {
+      "kind": "dimension",
+      "value": "11.6px",
+      "figma": null,
+      "desc": "중간 상태 막대 폭 Medium"
+    },
+    "dash-height-md": {
+      "kind": "dimension",
+      "value": "1.6px",
+      "figma": null,
+      "desc": "중간 상태 막대 높이 Medium"
+    },
+    "option-check-lg": {
+      "kind": "dimension",
+      "value": "20px",
+      "figma": null,
+      "desc": "선택된 옵션 체크 Large"
+    },
+    "option-check-md": {
+      "kind": "dimension",
+      "value": "16px",
+      "figma": null,
+      "desc": "선택된 옵션 체크 Medium"
+    },
+    "option-check-sm": {
+      "kind": "dimension",
+      "value": "12px",
+      "figma": null,
+      "desc": "선택된 옵션 체크 Small"
+    },
+    "msg-icon-size": {
+      "kind": "dimension",
+      "value": "16px",
+      "figma": null,
+      "desc": "메시지 아이콘 영역"
+    },
+    "msg-icon-glyph": {
+      "kind": "dimension",
+      "value": "13.3333px",
+      "figma": null,
+      "desc": "메시지 아이콘 그림"
+    },
+    "focus-ring-offset": {
+      "kind": "dimension",
+      "value": "2px",
+      "figma": null,
+      "desc": "포커스 링 간격 (KRDS 파일에 정의 없음, 접근성용 임시값)"
+    },
+    "font-size-heading-md": {
+      "kind": "dimension",
+      "value": "24px",
+      "figma": "font-size/heading/medium",
+      "desc": "Select 텍스트형 XLarge 글자"
+    },
+    "font-weight-bold": {
+      "kind": "dimension",
+      "value": "700",
+      "figma": "typo/font-weight/bold",
+      "desc": "굵은 글자"
+    }
+  }
+}

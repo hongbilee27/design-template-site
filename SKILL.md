@@ -22,6 +22,7 @@ description: Industrial DS 디자인 템플릿 사이트의 URL(또는 .md)이 �
 - "화면 구조" 표의 골격(카드 개수, 구분 방식, CTA 위치, 컬럼 수)은 요청이 따로 없으면 그대로 지킨다. 바꿔야 하면 먼저 사용자에게 묻는다.
 - 입력 필드는 항상 라벨 → 입력 → 도움말 순서의 한 묶음으로 만들고, 필수 표시와 오류 상태를 함께 둔다.
 - 버튼·입력창의 높이는 `--ds-control-*` 을 쓴다. 클릭 영역을 임의로 줄이지 않는다.
+- 버튼·입력창·칩·배지 같은 공통 컴포넌트는 사이트 루트의 `components.md` 에 있는 마크업과 클래스를 그대로 쓰고, 새로 만들지 않는다.
 - 라이트/다크 모두에서 보여야 한다. 색은 시맨틱 토큰만 쓰면 자동으로 따라온다.
 - 화면에 쓰는 문구는 요청한 화면에 맞게 바꾸되, 구조와 클래스 이름은 유지한다.
 
@@ -50,5 +51,10 @@ description: Industrial DS 디자인 템플릿 사이트의 URL(또는 .md)이 �
 - `form` — Form: 단일 컬럼 가입·신청 폼. 필드·약관·CTA의 수직 흐름 (`templates/form.html`, `templates/form.md`)
 - `form-grid` — Form Grid: 라벨·입력·도움말이 흐르는 입력 폼 화면. 좌측 폼 카드 + 우측 요약·결제 카드 (`templates/form-grid.html`, `templates/form-grid.md`)
 - `list` — List: 필터·정렬 + 카드 그리드의 콘텐츠 탐색 화면 (`templates/list.html`, `templates/list.md`)
+
+## 공통 컴포넌트
+
+버튼, 입력창, 칩, 배지, 카드 등은 `components.md`(사이트 루트)에 마크업·클래스·토큰이 있다. 새로 만들지 말고 그대로 쓴다.
+목록: Button, Field, Select · Input, Checkbox · Radio, Chip, Badge, Card, Divider.
 
 토큰 출처: Industrial DS v0.1.0 (`tokens.css`).
