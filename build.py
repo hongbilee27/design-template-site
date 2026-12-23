@@ -568,7 +568,7 @@ def cs_swatch(hexv):
     return f'<span class="sw" style="background:{hexv}"></span>'
 
 def colors_page():
-    # 원시 팔레트: 라이트 / 다크 두 벌 (파일 이름은 light / high-contrast)
+    # 원시 팔레트: 계열당 한 행. 라이트/다크를 나누지 않고 value-set 의 light 계열 값만 보여 준다.
     fams = []
     for k in VALUE_SET:
         if k.startswith('color/light/'):
@@ -579,14 +579,9 @@ def colors_page():
     for fam in fams:
         steps = [k.split('/')[3] for k in VALUE_SET if k.startswith(f'color/light/{fam}/')]
         cells = ''.join(
-            f'<div class="chipbox" title="{fam}/{st}"><span class="chipbox-sw" style="background:{_cs_hex(VALUE_SET[f"color/light/{fam}/{st}"])}"></span>'
+            f'<div class="chipbox" title="{fam}/{st} {_cs_hex(VALUE_SET[f"color/light/{fam}/{st}"])}"><span class="chipbox-sw" style="background:{_cs_hex(VALUE_SET[f"color/light/{fam}/{st}"])}"></span>'
             f'<span class="chipbox-n">{st}</span></div>' for st in steps)
-        cells_hc = ''.join(
-            f'<div class="chipbox" title="{fam}/{st}"><span class="chipbox-sw" style="background:{_cs_hex(VALUE_SET[f"color/high-contrast/{fam}/{st}"])}"></span>'
-            f'<span class="chipbox-n">{st}</span></div>' for st in steps)
-        changed = any(_cs_hex(VALUE_SET[f'color/light/{fam}/{st}']) != _cs_hex(VALUE_SET[f'color/high-contrast/{fam}/{st}']) for st in steps)
-        prim_rows.append(f'<tr><th scope="row"><code>{fam}</code></th><td><div class="chiprow">{cells}</div></td>'
-                         f'<td>{"<div class=chiprow>" + cells_hc + "</div>" if changed else "<span class=muted>라이트와 같음</span>"}</td></tr>')
+        prim_rows.append(f'<tr><th scope="row">{fam}</th><td><div class="chiprow">{cells}</div></td></tr>')
 
     # 시맨틱: 그룹별, light / high-contrast 값과 원시 별칭
     groups = {}
@@ -615,8 +610,8 @@ def colors_page():
   <p class="lead">이 색들은 CSS 변수 <code>--cs-color-…</code>(시맨틱)와 <code>--cs-primitive-…</code>(원시)로 <code>tokens.css</code>에 들어 있습니다. 컴포넌트는 지금 <code>--krds-…</code> 이름으로 같은 값을 씁니다.</p>
 
   <h2 class="sec">원시 컬러 (value-set)</h2>
-  <p class="ds-help">이름은 <code>--cs-primitive-color-light-gray-50</code> 형식입니다. 숫자는 단계(0이 가장 밝고 100이 가장 어둡습니다).</p>
-  <div class="tablewrap"><table class="spec-table"><thead><tr><th>계열</th><th>라이트 (light)</th><th>다크 (high-contrast)</th></tr></thead><tbody>{''.join(prim_rows)}</tbody></table></div>
+  <p class="ds-help">계열마다 한 줄입니다. 숫자는 단계(0이 가장 밝고 100이 가장 어둡습니다). 색에 마우스를 올리면 값이 보입니다.</p>
+  <div class="tablewrap"><table class="spec-table"><thead><tr><th>계열</th><th>단계</th></tr></thead><tbody>{''.join(prim_rows)}</tbody></table></div>
 
   <h2 class="sec">시맨틱 컬러 (mode)</h2>
   <p class="ds-help">회색 글자는 이 색이 가리키는 원시 팔레트 항목(별칭)입니다. 같은 이름의 토큰이 모드에 따라 다른 원시 색을 가리킵니다.</p>
