@@ -81,21 +81,57 @@ for k, v in ds['control'].items():
 for k, v in ds['shadow'].items():
     TOK[f'--ds-shadow-{k}'] = dict(light=f"0 {v['y']}px {v['blur']}px rgba(0,0,0,{v['a']})", dark=None, kind='shadow', desc=f'Shadow/{k}')
 
-# ---- KRDS 토큰 (krds.json) — 다크 값은 ds.json 에서 파생
-PRIM = ds['resolved']['primitives']
+# ---- Color System (color-system/) — 원시 팔레트(value-set) + 모드 2종. 파일 이름은 light / high-contrast 이고,
+#      사이트에서는 light = 라이트, high-contrast = 다크 모드로 쓴다 (배경이 검정인 어두운 모드).
+CS = ROOT / 'color-system'
+MODES = ('light', 'high-contrast')
 
-def krds_dark(spec, light):
-    if not spec:
-        return light
-    if 'semantic' in spec:
-        return ds['resolved']['dark'][spec['semantic']]
-    fam, step = spec['primitive'].split('.')
-    return PRIM[fam][step]
+def _cs_leaves(o, path=()):
+    for k, v in o.items():
+        if k.startswith('$'):
+            continue
+        if isinstance(v, dict) and '$value' in v:
+            yield '/'.join(path + (k,)), v
+        elif isinstance(v, dict):
+            yield from _cs_leaves(v, path + (k,))
+
+def _cs_hex(v):
+    x = v['$value']
+    if not isinstance(x, dict):
+        return x
+    a = x.get('alpha', 1)
+    h = x['hex'].lower()
+    return h if a == 1 else h + format(round(a * 255), '02x')
+
+def _cs_alias(v):
+    return (v.get('$extensions', {}).get('com.figma.aliasData') or {}).get('targetVariableName')
+
+VALUE_SET = dict(_cs_leaves(json.loads((CS / 'value-set.tokens.json').read_text('utf-8'))))
+SEM_MODE = {m: dict(_cs_leaves(json.loads((CS / 'mode' / f'{m}.tokens.json').read_text('utf-8')))) for m in MODES}
+assert set(SEM_MODE['light']) == set(SEM_MODE['high-contrast']), 'light 와 high-contrast 의 토큰 목록이 다릅니다'
+
+def cs_name(path):
+    """'color/button/primary-fill' → '--cs-color-button-primary-fill'"""
+    return '--cs-' + path.replace('/', '-')
+
+# ---- KRDS 토큰 (krds.json) — 색은 Color System 이 원본, 숫자는 krds.json
+KRDS_COLOR_MAP = {}   # krds 토큰 이름 -> color-system 경로
+for _k, _t in KRDS['tokens'].items():
+    if _t['kind'] != 'color':
+        continue
+    _path = 'color/' + (_t.get('figma') or '').replace('color/', '', 1).split(' ')[0]
+    if _path not in SEM_MODE['light']:
+        raise SystemExit(f'krds.json 의 색 {_k} ({_t.get("figma")}) 가 Color System 에 없습니다: {_path}')
+    KRDS_COLOR_MAP[_k] = _path
 
 for _k, _t in KRDS['tokens'].items():
-    _dark = krds_dark(_t.get('dark'), _t['value']) if _t['kind'] == 'color' else None
-    TOK['--krds-' + _k] = dict(light=_t['value'], dark=_dark, kind='color' if _t['kind'] == 'color' else 'dimension',
-                               desc=_t['desc'], figma=_t.get('figma'), src='krds')
+    if _t['kind'] == 'color':
+        _p = KRDS_COLOR_MAP[_k]
+        # 이전 호환: --krds-* 는 --cs-* 와 같은 값. light 값과 high-contrast 값을 모두 가진다.
+        TOK['--krds-' + _k] = dict(light=_cs_hex(SEM_MODE['light'][_p]), dark=None, hc=_cs_hex(SEM_MODE['high-contrast'][_p]),
+                                   kind='color', desc=_t['desc'], figma=_t.get('figma'), src='krds', cs=_p)
+    else:
+        TOK['--krds-' + _k] = dict(light=_t['value'], dark=None, kind='dimension', desc=_t['desc'], figma=_t.get('figma'), src='krds')
 
 for _p in sorted((ROOT / 'assets' / 'icons').glob('*.svg')):
     _b64 = base64.b64encode(_p.read_bytes()).decode()
@@ -108,6 +144,8 @@ def fmt_val(name, tk):
         return 'SVG 아이콘'
     if name in ('--ds-font-sans', '--krds-font-family'):
         return 'Pretendard …'
+    if tk.get('hc') is not None:
+        return tk['light'] if tk['hc'] == tk['light'] else f"{tk['light']} / {tk['hc']}"
     if tk['dark'] and tk['dark'] != tk['light']:
         return f"{tk['light']} / {tk['dark']}"
     return tk['light']
@@ -126,14 +164,36 @@ for _t in TEMPLATES:
     _t['structure'] = [(a, fill(b)) for a, b in _t['structure']]
     _t['figma'] = [fill(x) for x in _t['figma']]
 
+def cs_semantic_lines(mode):
+    """Color System 시맨틱 토큰 전체(195개 중 색 토큰)를 모드별 CSS 변수로."""
+    return [f'  {cs_name(k)}:{_cs_hex(v)};' for k, v in SEM_MODE[mode].items() if v.get('$type') == 'color']
+
+def cs_primitive_lines():
+    """원시 팔레트. light·high-contrast 두 벌이 모두 이름에 모드가 들어 있어 한 번에 낸다."""
+    return [f'  --cs-primitive-{k.replace("/", "-")}:{_cs_hex(v)};' for k, v in VALUE_SET.items() if k.startswith('color/')]
+
+def cs_number_lines(mode):
+    out = []
+    for k, v in SEM_MODE[mode].items():
+        if k.startswith('border-width/') or k.startswith('shadow/'):
+            out.append(f'  {cs_name(k)}:{v["$value"]}px;')
+    return out
+
 def tokens_css():
     light = [f'  {n}:{t["light"]};' for n, t in TOK.items() if t['kind'] == 'color']
-    dark = [f'  {n}:{t["dark"]};' for n, t in TOK.items() if t['kind'] == 'color']
+    dark = [f'  {n}:{t["dark"]};' for n, t in TOK.items() if t['kind'] == 'color' and t.get('dark')]
     static = [f'  {n}:{t["light"]};' for n, t in TOK.items() if t['kind'] != 'color']
-    out = [f'/* 자동 생성 — build.py 가 ds.json ({SITE_NAME} v{ds["meta"]["version"]}) 에서 만듭니다. 직접 수정하지 마세요. */',
-           ':root{'] + static + ['}', ':root,[data-theme="light"]{', '  color-scheme:light;'] + light + ['}',
+    hc = [f'  {n}:{t["hc"]};' for n, t in TOK.items() if t['kind'] == 'color' and t.get('hc')]
+    dark_all = dark + hc + cs_semantic_lines('high-contrast') + cs_number_lines('high-contrast')
+    out = [f'/* 자동 생성 — build.py 가 ds.json ({SITE_NAME} v{ds["meta"]["version"]}) 과 color-system/ 에서 만듭니다. 직접 수정하지 마세요.',
+           '   모드는 라이트 / 다크 두 가지. Color System 의 light 가 라이트, high-contrast 가 다크이다.',
+           '   --ds-*   : ds.json 기반 토큰 (사이트 화면과 Chip·Badge·Card·Divider). 다크 값은 ds.json 의 dark.',
+           '   --krds-* : KRDS 컴포넌트 토큰. 색은 Color System 과 같은 값 (라이트 = light, 다크 = high-contrast).',
+           '   --cs-*   : Color System 전체. 시맨틱 색(--cs-color-…)과 원시 팔레트(--cs-primitive-…) */',
+           ':root{'] + static + cs_number_lines('light') + cs_primitive_lines() + ['}',
+           ':root,[data-theme="light"]{', '  color-scheme:light;'] + light + cs_semantic_lines('light') + ['}',
            '@media (prefers-color-scheme:dark){', '  :root:not([data-theme="light"]){', '    color-scheme:dark;']
-    out += ['  ' + l for l in dark] + ['  }', '}', '[data-theme="dark"]{', '  color-scheme:dark;'] + dark + ['}', '']
+    out += ['  ' + l for l in dark_all] + ['  }', '}', '[data-theme="dark"]{', '  color-scheme:dark;'] + dark_all + ['}', '']
     return '\n'.join(out)
 
 # ---------------------------------------------------------------- kit.css 분석
@@ -194,10 +254,11 @@ def template_assets(t):
 def root_block(used):
     static = [f'  {n}:{TOK[n]["light"]};' for n in used if TOK[n]['kind'] != 'color']
     light = [f'  {n}:{TOK[n]["light"]};' for n in used if TOK[n]['kind'] == 'color']
-    dark = [f'  {n}:{TOK[n]["dark"]};' for n in used if TOK[n]['kind'] == 'color']
+    dark = [f'  {n}:{TOK[n]["dark"]};' for n in used if TOK[n]['kind'] == 'color' and TOK[n].get('dark')]
+    hc = [f'  {n}:{TOK[n]["hc"]};' for n in used if TOK[n]['kind'] == 'color' and TOK[n].get('hc')]
     out = [':root{'] + static + light + ['  color-scheme:light;', '}',
-           '@media (prefers-color-scheme:dark){', '  :root:not([data-theme="light"]){'] + ['  ' + d for d in dark] + \
-          ['    color-scheme:dark;', '  }', '}', '[data-theme="dark"]{'] + dark + ['  color-scheme:dark;', '}']
+           '@media (prefers-color-scheme:dark){', '  :root:not([data-theme="light"]){'] + ['  ' + d for d in dark + hc] + \
+          ['    color-scheme:dark;', '  }', '}', '[data-theme="dark"]{'] + dark + hc + ['  color-scheme:dark;', '}']
     return '\n'.join(out)
 
 THEME_SCRIPT = ('<script>(function(){var m=location.search.match(/theme=(light|dark)/);'
@@ -240,8 +301,8 @@ def nav(depth, current):
         cur = ' aria-current="page"' if key == current else ''
         return f'<a class="link" href="{pre}{href}"{cur}>{label}</a>'
     return ('<header class="nav"><a class="brand" href="%sindex.html">%s Templates</a>' % (pre, esc(SITE_NAME)) +
-            a('index.html', '템플릿', 'gallery') + a('components.html', '컴포넌트', 'components') + a('start.html', '시작하기', 'start') +
-            '<span class="spacer"></span><button class="ds-btn-text ds-btn-text--md" id="themeBtn" type="button">테마 전환</button></header>')
+            a('index.html', '템플릿', 'gallery') + a('components.html', '컴포넌트', 'components') + a('colors.html', '색상', 'colors') + a('start.html', '시작하기', 'start') +
+            '<span class="spacer"></span><button class="ds-btn-text ds-btn-text--md" id="themeBtn" type="button">테마</button></header>')
 
 def page(title, body, depth, desc='', extra_head='', body_attrs=''):
     pre = '../' if depth else ''
@@ -376,7 +437,8 @@ def detail(t):
         <div class="viewer-tools" data-for="preview">
           <button class="ds-chip" data-vp="desktop" aria-pressed="true" type="button">데스크톱</button>
           <button class="ds-chip" data-vp="mobile" aria-pressed="false" type="button">모바일 390</button>
-          <button class="ds-chip" id="pvTheme" aria-pressed="false" type="button">다크</button>
+          <button class="ds-chip" data-pvtheme="light" aria-pressed="true" type="button">라이트</button>
+          <button class="ds-chip" data-pvtheme="dark" aria-pressed="false" type="button">다크</button>
         </div>
       </div>
       <div class="panel" data-panel="preview"><div class="stage" id="stage"><iframe id="pv" src="{t['id']}.preview.html" title="{esc(t['name'])} 미리보기"></iframe></div></div>
@@ -501,6 +563,68 @@ def comp_snippet(c):
     markup = '\n\n'.join(d.get('code', d['markup']) for d in c['demos'])
     return markup, comp_css(c)
 
+# ---------------------------------------------------------------- 색상 페이지 (Color System)
+def cs_swatch(hexv):
+    return f'<span class="sw" style="background:{hexv}"></span>'
+
+def colors_page():
+    # 원시 팔레트: 라이트 / 다크 두 벌 (파일 이름은 light / high-contrast)
+    fams = []
+    for k in VALUE_SET:
+        if k.startswith('color/light/'):
+            fam = k.split('/')[2]
+            if fam not in fams:
+                fams.append(fam)
+    prim_rows = []
+    for fam in fams:
+        steps = [k.split('/')[3] for k in VALUE_SET if k.startswith(f'color/light/{fam}/')]
+        cells = ''.join(
+            f'<div class="chipbox" title="{fam}/{st}"><span class="chipbox-sw" style="background:{_cs_hex(VALUE_SET[f"color/light/{fam}/{st}"])}"></span>'
+            f'<span class="chipbox-n">{st}</span></div>' for st in steps)
+        cells_hc = ''.join(
+            f'<div class="chipbox" title="{fam}/{st}"><span class="chipbox-sw" style="background:{_cs_hex(VALUE_SET[f"color/high-contrast/{fam}/{st}"])}"></span>'
+            f'<span class="chipbox-n">{st}</span></div>' for st in steps)
+        changed = any(_cs_hex(VALUE_SET[f'color/light/{fam}/{st}']) != _cs_hex(VALUE_SET[f'color/high-contrast/{fam}/{st}']) for st in steps)
+        prim_rows.append(f'<tr><th scope="row"><code>{fam}</code></th><td><div class="chiprow">{cells}</div></td>'
+                         f'<td>{"<div class=chiprow>" + cells_hc + "</div>" if changed else "<span class=muted>라이트와 같음</span>"}</td></tr>')
+
+    # 시맨틱: 그룹별, light / high-contrast 값과 원시 별칭
+    groups = {}
+    for k, v in SEM_MODE['light'].items():
+        if v.get('$type') != 'color':
+            continue
+        groups.setdefault(k.split('/')[1], []).append(k)
+    sem_sections = []
+    for g, keys in groups.items():
+        rows = ''
+        for k in keys:
+            lv, hv = SEM_MODE['light'][k], SEM_MODE['high-contrast'][k]
+            la, ha = _cs_alias(lv), _cs_alias(hv)
+            same = _cs_hex(lv) == _cs_hex(hv)
+            rows += (f'<tr><th scope="row"><code>{k.split("/", 2)[2]}</code></th>'
+                     f'<td>{cs_swatch(_cs_hex(lv))}{_cs_hex(lv)}<br><span class="muted">{esc((la or "직접 값").replace("color/", ""))}</span></td>'
+                     f'<td>{cs_swatch(_cs_hex(hv))}{_cs_hex(hv)}{"" if not same else " <span class=muted>(같음)</span>"}<br><span class="muted">{esc((ha or "직접 값").replace("color/", ""))}</span></td></tr>')
+        sem_sections.append(f'<details class="codebox" {"open" if g in ("button", "text") else ""}><summary>{g} ({len(keys)})</summary>'
+                            f'<div class="tablewrap"><table class="spec-table"><thead><tr><th>토큰</th><th>라이트 (light)</th><th>다크 (high-contrast)</th></tr></thead><tbody>{rows}</tbody></table></div></details>')
+    n_sem = sum(1 for v in SEM_MODE['light'].values() if v.get('$type') == 'color')
+    n_diff = sum(1 for k, v in SEM_MODE['light'].items() if _cs_hex(v) != _cs_hex(SEM_MODE['high-contrast'][k]))
+    body = nav(0, 'colors') + f'''
+<main class="wrap">
+  <h1 class="page-title">Colors</h1>
+  <p class="lead">원시 팔레트와, 그 위에 만든 시맨틱 색 {n_sem}개입니다. 모드는 <strong>라이트</strong>(light)와 <strong>다크</strong>(high-contrast) 두 가지이고, 시맨틱 {n_diff}개가 모드마다 다릅니다. 상단의 <strong>테마</strong> 버튼으로 사이트 전체를 바꿔 볼 수 있습니다.</p>
+  <p class="lead">이 색들은 CSS 변수 <code>--cs-color-…</code>(시맨틱)와 <code>--cs-primitive-…</code>(원시)로 <code>tokens.css</code>에 들어 있습니다. 컴포넌트는 지금 <code>--krds-…</code> 이름으로 같은 값을 씁니다.</p>
+
+  <h2 class="sec">원시 컬러 (value-set)</h2>
+  <p class="ds-help">이름은 <code>--cs-primitive-color-light-gray-50</code> 형식입니다. 숫자는 단계(0이 가장 밝고 100이 가장 어둡습니다).</p>
+  <div class="tablewrap"><table class="spec-table"><thead><tr><th>계열</th><th>라이트 (light)</th><th>다크 (high-contrast)</th></tr></thead><tbody>{''.join(prim_rows)}</tbody></table></div>
+
+  <h2 class="sec">시맨틱 컬러 (mode)</h2>
+  <p class="ds-help">회색 글자는 이 색이 가리키는 원시 팔레트 항목(별칭)입니다. 같은 이름의 토큰이 모드에 따라 다른 원시 색을 가리킵니다.</p>
+  {''.join(sem_sections)}
+  <p class="foot">원본: color-system/value-set.tokens.json · mode/light.tokens.json · mode/high-contrast.tokens.json</p>
+</main>'''
+    return page(f'Colors — {SITE_NAME}', body, 0, '원시 컬러와 라이트·다크 모드')
+
 def components_page():
     toc = ''.join(f'<li><a href="#{c["id"]}">{esc(c["name"])}</a></li>' for c in COMPONENTS)
     sections = []
@@ -624,6 +748,7 @@ def main():
     write('index.html', gallery())
     write('start.html', start_page())
     write('components.html', components_page())
+    write('colors.html', colors_page())
     write('components.md', components_md())
     write('SKILL.md', build_skill())
     write('llms.txt', build_llms())

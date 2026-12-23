@@ -72,20 +72,20 @@
 | `--ds-space-section-gap` | 40px | Layout/Gap/Section Gap — 페이지 단위 구역 사이 |
 | `--ds-space-stack-group-gap` | 24px | Layout/Gap/Stack Group Gap — 그룹(카드·섹션) 사이 |
 | `--ds-space-text-gap` | 6px | Layout/Gap/Text Gap — 라벨·입력·도움말 사이 |
-| `--krds-border-disabled` | #b1b8be / #3e4855 | 체크박스 비활성 테두리 |
-| `--krds-border-gray-dark` | #58616a / #818ea1 | 체크박스 기본 테두리 |
+| `--krds-border-disabled` | #b1b8be / #464c53 | 체크박스 비활성 테두리 |
+| `--krds-border-gray-dark` | #58616a / #8a949e | 체크박스 기본 테두리 |
 | `--krds-border-width-medium` | 2px | 테두리 2 (포커스·오류) |
 | `--krds-border-width-regular` | 1px | 테두리 1 |
-| `--krds-button-disabled-fill` | #cdd1d5 / #3e4855 | 채워진 버튼 비활성 배경 |
+| `--krds-button-disabled-fill` | #cdd1d5 / #33363d | 채워진 버튼 비활성 배경 |
 | `--krds-button-min-width-lg` | 90px | 버튼 최소 폭 Large |
 | `--krds-button-min-width-xs` | 60px | 버튼 최소 폭 XSmall |
-| `--krds-button-primary-fill` | #256ef4 / #5784e6 | Primary 버튼 배경 |
-| `--krds-button-primary-fill-hover` | #0b50d0 / #84a2e5 | Primary 버튼 호버 |
-| `--krds-button-primary-fill-pressed` | #083891 / #aec0e8 | Primary 버튼 눌림 |
-| `--krds-button-tertiary-border` | #58616a / #818ea1 | Tertiary 버튼 테두리 |
-| `--krds-button-tertiary-fill` | #ffffff00 | Tertiary 버튼 배경 (투명) |
-| `--krds-button-tertiary-fill-hover` | #f4f5f6 / #3e4855 | Tertiary 버튼 호버 |
-| `--krds-button-tertiary-fill-pressed` | #e6e8ea / #515e70 | Tertiary 버튼 눌림 |
+| `--krds-button-primary-fill` | #256ef4 | Primary 버튼 배경 |
+| `--krds-button-primary-fill-hover` | #0b50d0 | Primary 버튼 호버 |
+| `--krds-button-primary-fill-pressed` | #083891 | Primary 버튼 눌림 |
+| `--krds-button-tertiary-border` | #58616a / #8a949e | Tertiary 버튼 테두리 |
+| `--krds-button-tertiary-fill` | #ffffff00 / #00000000 | Tertiary 버튼 배경 (투명) |
+| `--krds-button-tertiary-fill-hover` | #f4f5f6 / #131416 | Tertiary 버튼 호버 |
+| `--krds-button-tertiary-fill-pressed` | #e6e8ea / #33363d | Tertiary 버튼 눌림 |
 | `--krds-check-size-lg` | 16px | 체크 표시 크기 Large |
 | `--krds-check-size-md` | 12px | 체크 표시 크기 Medium |
 | `--krds-choice-item-offset` | 3px | 체크박스·라디오 위아래 여백 |
@@ -93,11 +93,11 @@
 | `--krds-dash-height-md` | 1.6px | 중간 상태 막대 높이 Medium |
 | `--krds-dash-width-lg` | 14px | 중간 상태 막대 폭 Large |
 | `--krds-dash-width-md` | 11.6px | 중간 상태 막대 폭 Medium |
-| `--krds-element-disabled-dark` | #8a949e / #64748b | 비활성 표시(점·체크·테두리) |
-| `--krds-element-disabled-light` | #cdd1d5 / #3e4855 | 비활성 배경 |
-| `--krds-element-gray-dark` | #58616a / #818ea1 | 라디오 기본 테두리 |
-| `--krds-element-inverse` | #ffffff / #2b323a | 체크박스·라디오 기본 배경 |
-| `--krds-element-primary` | #256ef4 / #5784e6 | 선택된 체크박스·라디오 |
+| `--krds-element-disabled-dark` | #8a949e / #58616a | 비활성 표시(점·체크·테두리) |
+| `--krds-element-disabled-light` | #cdd1d5 / #33363d | 비활성 배경 |
+| `--krds-element-gray-dark` | #58616a / #8a949e | 라디오 기본 테두리 |
+| `--krds-element-inverse` | #ffffff / #131416 | 체크박스·라디오 기본 배경 |
+| `--krds-element-primary` | #256ef4 | 선택된 체크박스·라디오 |
 | `--krds-focus-ring-offset` | 2px | 포커스 링 간격 (KRDS 파일에 정의 없음, 접근성용 임시값) |
 | `--krds-font-family` | Pretendard … | 글꼴 (Pretendard GOV) |
 | `--krds-font-size-label-lg` | 19px | 라벨 Large |
@@ -112,15 +112,16 @@
 | `--krds-icon-arrow-down` | SVG 아이콘 | 아이콘 assets/icons/arrow-down.svg |
 | `--krds-icon-check-lg` | SVG 아이콘 | 아이콘 assets/icons/check-lg.svg |
 | `--krds-icon-check-md` | SVG 아이콘 | 아이콘 assets/icons/check-md.svg |
-| `--krds-icon-gray` | #33363d / #bec3cb | 아이콘 (셀렉트 화살표, Tertiary·Text 버튼 아이콘) |
+| `--krds-icon-disabled-on` | #6d7882 | 비활성 채워진 버튼 아이콘 (회색 면 위) |
+| `--krds-icon-gray` | #33363d / #f4f5f6 | 아이콘 (셀렉트 화살표, Tertiary·Text 버튼 아이콘) |
 | `--krds-icon-size-lg` | 24px | 아이콘 크기 Large (버튼 XL·L, 셀렉트 L) |
 | `--krds-icon-size-sm` | 16px | 아이콘 크기 Small (버튼 S·XS, 셀렉트 S) |
-| `--krds-input-border` | #58616a / #818ea1 | 입력·셀렉트 박스 테두리 |
-| `--krds-input-border-active` | #256ef4 / #5784e6 | 포커스 테두리 |
-| `--krds-input-border-disabled` | #b1b8be / #3e4855 | 비활성 테두리 |
-| `--krds-input-border-error` | #de3412 / #da5757 | 오류 테두리 |
-| `--krds-input-surface` | #ffffff / #2b323a | 입력·셀렉트 박스 배경 |
-| `--krds-input-surface-disabled` | #cdd1d5 / #3e4855 | 비활성 배경 |
+| `--krds-input-border` | #58616a / #8a949e | 입력·셀렉트 박스 테두리 |
+| `--krds-input-border-active` | #256ef4 | 포커스 테두리 |
+| `--krds-input-border-disabled` | #b1b8be / #464c53 | 비활성 테두리 |
+| `--krds-input-border-error` | #de3412 | 오류 테두리 |
+| `--krds-input-surface` | #ffffff / #1e2124 | 입력·셀렉트 박스 배경 |
+| `--krds-input-surface-disabled` | #cdd1d5 / #131416 | 비활성 배경 |
 | `--krds-line-height-body` | 1.5 | 줄 높이 |
 | `--krds-padding-1` | 2px | 안쪽 여백 2 |
 | `--krds-padding-4` | 10px | 안쪽 여백 10 |
@@ -140,14 +141,14 @@
 | `--krds-size-height-4` | 24px | 높이 24 |
 | `--krds-size-height-5` | 32px | 높이 32 |
 | `--krds-size-height-8` | 56px | 높이 56 |
-| `--krds-surface-white-subtler` | #ffffff / #3e4855 | 옵션 목록 배경 |
-| `--krds-text-basic` | #1e2124 / #f7f7f8 | 기본 글자 |
-| `--krds-text-bolder` | #131416 / #f7f7f8 | 라디오·체크박스 라벨 |
-| `--krds-text-danger` | #bd2c0f / #dd8484 | 오류 메시지 글자 |
-| `--krds-text-disabled` | #8a949e / #64748b | 비활성 글자, 플레이스홀더 |
-| `--krds-text-disabled-on` | #6d7882 / #64748b | 비활성 면 위의 글자 |
-| `--krds-text-inverse-static` | #ffffff / #181b20 | 채워진 버튼 위 글자, 체크 표시. KRDS 에서는 모드와 무관한 흰색. 다크에서는 밝아진 면 위의 대비를 위해 어두운 글자로 파생 |
-| `--krds-text-subtle` | #464c53 / #bec3cb | 보조 글자, 힌트 |
+| `--krds-surface-white-subtler` | #ffffff / #1e2124 | 옵션 목록 배경 |
+| `--krds-text-basic` | #1e2124 / #f4f5f6 | 기본 글자 |
+| `--krds-text-bolder` | #131416 / #e6e8ea | 라디오·체크박스 라벨 |
+| `--krds-text-danger` | #bd2c0f / #f7afa1 | 오류 메시지 글자 |
+| `--krds-text-disabled` | #8a949e / #58616a | 비활성 글자, 플레이스홀더 |
+| `--krds-text-disabled-on` | #6d7882 | 비활성 면 위의 글자 |
+| `--krds-text-inverse-static` | #ffffff | 채워진 버튼 위 글자, 체크 표시. KRDS 에서는 모드와 무관한 흰색. 다크에서는 밝아진 면 위의 대비를 위해 어두운 글자로 파생 |
+| `--krds-text-subtle` | #464c53 / #cdd1d5 | 보조 글자, 힌트 |
 
 ## 상태
 
@@ -271,6 +272,7 @@ CTA 버튼: 요약 카드 맨 아래, 폭 100%, 높이 48px. 페이지 제목은
   --krds-element-gray-dark:#58616a;
   --krds-element-inverse:#ffffff;
   --krds-element-primary:#256ef4;
+  --krds-icon-disabled-on:#6d7882;
   --krds-icon-gray:#33363d;
   --krds-input-border:#58616a;
   --krds-input-border-active:#256ef4;
@@ -296,36 +298,37 @@ CTA 버튼: 요약 카드 맨 아래, 폭 100%, 높이 48px. 페이지 제목은
     --ds-color-bg-surface:#2b323a;
     --ds-color-border-default:#3e4855;
     --ds-color-text-primary:#f7f7f8;
-    --krds-border-disabled:#3e4855;
-    --krds-border-gray-dark:#818ea1;
-    --krds-button-disabled-fill:#3e4855;
-    --krds-button-primary-fill:#5784e6;
-    --krds-button-primary-fill-hover:#84a2e5;
-    --krds-button-primary-fill-pressed:#aec0e8;
-    --krds-button-tertiary-border:#818ea1;
-    --krds-button-tertiary-fill:#ffffff00;
-    --krds-button-tertiary-fill-hover:#3e4855;
-    --krds-button-tertiary-fill-pressed:#515e70;
-    --krds-element-disabled-dark:#64748b;
-    --krds-element-disabled-light:#3e4855;
-    --krds-element-gray-dark:#818ea1;
-    --krds-element-inverse:#2b323a;
-    --krds-element-primary:#5784e6;
-    --krds-icon-gray:#bec3cb;
-    --krds-input-border:#818ea1;
-    --krds-input-border-active:#5784e6;
-    --krds-input-border-disabled:#3e4855;
-    --krds-input-border-error:#da5757;
-    --krds-input-surface:#2b323a;
-    --krds-input-surface-disabled:#3e4855;
-    --krds-surface-white-subtler:#3e4855;
-    --krds-text-basic:#f7f7f8;
-    --krds-text-bolder:#f7f7f8;
-    --krds-text-danger:#dd8484;
-    --krds-text-disabled:#64748b;
-    --krds-text-disabled-on:#64748b;
-    --krds-text-inverse-static:#181b20;
-    --krds-text-subtle:#bec3cb;
+    --krds-border-disabled:#464c53;
+    --krds-border-gray-dark:#8a949e;
+    --krds-button-disabled-fill:#33363d;
+    --krds-button-primary-fill:#256ef4;
+    --krds-button-primary-fill-hover:#0b50d0;
+    --krds-button-primary-fill-pressed:#083891;
+    --krds-button-tertiary-border:#8a949e;
+    --krds-button-tertiary-fill:#00000000;
+    --krds-button-tertiary-fill-hover:#131416;
+    --krds-button-tertiary-fill-pressed:#33363d;
+    --krds-element-disabled-dark:#58616a;
+    --krds-element-disabled-light:#33363d;
+    --krds-element-gray-dark:#8a949e;
+    --krds-element-inverse:#131416;
+    --krds-element-primary:#256ef4;
+    --krds-icon-disabled-on:#6d7882;
+    --krds-icon-gray:#f4f5f6;
+    --krds-input-border:#8a949e;
+    --krds-input-border-active:#256ef4;
+    --krds-input-border-disabled:#464c53;
+    --krds-input-border-error:#de3412;
+    --krds-input-surface:#1e2124;
+    --krds-input-surface-disabled:#131416;
+    --krds-surface-white-subtler:#1e2124;
+    --krds-text-basic:#f4f5f6;
+    --krds-text-bolder:#e6e8ea;
+    --krds-text-danger:#f7afa1;
+    --krds-text-disabled:#58616a;
+    --krds-text-disabled-on:#6d7882;
+    --krds-text-inverse-static:#ffffff;
+    --krds-text-subtle:#cdd1d5;
     color-scheme:dark;
   }
 }
@@ -336,36 +339,37 @@ CTA 버튼: 요약 카드 맨 아래, 폭 100%, 높이 48px. 페이지 제목은
   --ds-color-bg-surface:#2b323a;
   --ds-color-border-default:#3e4855;
   --ds-color-text-primary:#f7f7f8;
-  --krds-border-disabled:#3e4855;
-  --krds-border-gray-dark:#818ea1;
-  --krds-button-disabled-fill:#3e4855;
-  --krds-button-primary-fill:#5784e6;
-  --krds-button-primary-fill-hover:#84a2e5;
-  --krds-button-primary-fill-pressed:#aec0e8;
-  --krds-button-tertiary-border:#818ea1;
-  --krds-button-tertiary-fill:#ffffff00;
-  --krds-button-tertiary-fill-hover:#3e4855;
-  --krds-button-tertiary-fill-pressed:#515e70;
-  --krds-element-disabled-dark:#64748b;
-  --krds-element-disabled-light:#3e4855;
-  --krds-element-gray-dark:#818ea1;
-  --krds-element-inverse:#2b323a;
-  --krds-element-primary:#5784e6;
-  --krds-icon-gray:#bec3cb;
-  --krds-input-border:#818ea1;
-  --krds-input-border-active:#5784e6;
-  --krds-input-border-disabled:#3e4855;
-  --krds-input-border-error:#da5757;
-  --krds-input-surface:#2b323a;
-  --krds-input-surface-disabled:#3e4855;
-  --krds-surface-white-subtler:#3e4855;
-  --krds-text-basic:#f7f7f8;
-  --krds-text-bolder:#f7f7f8;
-  --krds-text-danger:#dd8484;
-  --krds-text-disabled:#64748b;
-  --krds-text-disabled-on:#64748b;
-  --krds-text-inverse-static:#181b20;
-  --krds-text-subtle:#bec3cb;
+  --krds-border-disabled:#464c53;
+  --krds-border-gray-dark:#8a949e;
+  --krds-button-disabled-fill:#33363d;
+  --krds-button-primary-fill:#256ef4;
+  --krds-button-primary-fill-hover:#0b50d0;
+  --krds-button-primary-fill-pressed:#083891;
+  --krds-button-tertiary-border:#8a949e;
+  --krds-button-tertiary-fill:#00000000;
+  --krds-button-tertiary-fill-hover:#131416;
+  --krds-button-tertiary-fill-pressed:#33363d;
+  --krds-element-disabled-dark:#58616a;
+  --krds-element-disabled-light:#33363d;
+  --krds-element-gray-dark:#8a949e;
+  --krds-element-inverse:#131416;
+  --krds-element-primary:#256ef4;
+  --krds-icon-disabled-on:#6d7882;
+  --krds-icon-gray:#f4f5f6;
+  --krds-input-border:#8a949e;
+  --krds-input-border-active:#256ef4;
+  --krds-input-border-disabled:#464c53;
+  --krds-input-border-error:#de3412;
+  --krds-input-surface:#1e2124;
+  --krds-input-surface-disabled:#131416;
+  --krds-surface-white-subtler:#1e2124;
+  --krds-text-basic:#f4f5f6;
+  --krds-text-bolder:#e6e8ea;
+  --krds-text-danger:#f7afa1;
+  --krds-text-disabled:#58616a;
+  --krds-text-disabled-on:#6d7882;
+  --krds-text-inverse-static:#ffffff;
+  --krds-text-subtle:#cdd1d5;
   color-scheme:dark;
 }
 
@@ -388,6 +392,8 @@ CTA 버튼: 요약 카드 맨 아래, 폭 100%, 높이 48px. 페이지 제목은
 .ds-btn:disabled{background:var(--krds-button-disabled-fill);border-color:transparent;color:var(--krds-text-disabled-on);cursor:not-allowed}
 .ds-btn:focus-visible,.ds-input:focus-visible,.ds-chip:focus-visible{outline:2px solid var(--ds-color-action-primary-bg);outline-offset:var(--krds-focus-ring-offset)}
 .ds-btn--sm .ds-btn__icon,.ds-btn--xs .ds-btn__icon{width:var(--krds-icon-size-sm);height:var(--krds-icon-size-sm)}
+.ds-btn--tertiary{--icon-color:var(--krds-icon-gray)}
+.ds-btn:disabled{--icon-color:var(--krds-icon-disabled-on)}
 .ds-field{display:flex;flex-direction:column;gap:var(--krds-gap-3);min-width:0;font-family:var(--krds-font-family)}
 .ds-label{font-size:var(--krds-font-size-label-sm);font-weight:var(--krds-font-weight-regular);line-height:var(--krds-line-height-body);color:var(--krds-text-basic)}
 .ds-label .req{color:var(--krds-text-danger);margin-left:2px}

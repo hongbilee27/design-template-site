@@ -27,9 +27,14 @@
 .ds-btn--tertiary:active{background:var(--krds-button-tertiary-fill-pressed)}
 .ds-btn:disabled{background:var(--krds-button-disabled-fill);border-color:transparent;color:var(--krds-text-disabled-on);cursor:not-allowed}
 .ds-btn:focus-visible,.ds-input:focus-visible,.ds-chip:focus-visible{outline:2px solid var(--ds-color-action-primary-bg);outline-offset:var(--krds-focus-ring-offset)}
-.ds-btn__icon{flex:none;width:var(--krds-icon-size-lg);height:var(--krds-icon-size-lg);background-color:currentColor;-webkit-mask:var(--ico) center/100% 100% no-repeat;mask:var(--ico) center/100% 100% no-repeat}
+.ds-btn__icon{flex:none;width:var(--krds-icon-size-lg);height:var(--krds-icon-size-lg);background-color:var(--icon-color,currentColor);-webkit-mask:var(--ico) center/100% 100% no-repeat;mask:var(--ico) center/100% 100% no-repeat}
 .ds-btn--md .ds-btn__icon{width:var(--krds-icon-size-md);height:var(--krds-icon-size-md)}
 .ds-btn--sm .ds-btn__icon,.ds-btn--xs .ds-btn__icon{width:var(--krds-icon-size-sm);height:var(--krds-icon-size-sm)}
+.ds-btn--secondary{--icon-color:var(--krds-icon-primary)}
+.ds-btn--tertiary{--icon-color:var(--krds-icon-gray)}
+.ds-btn:disabled{--icon-color:var(--krds-icon-disabled-on)}
+.ds-btn-text{--icon-color:var(--krds-icon-gray)}
+.ds-btn-text:disabled{--icon-color:var(--krds-icon-disabled)}
 .ds-btn__icon--download{--ico:var(--krds-icon-download)}
 .ds-btn__icon--arrow-right{--ico:var(--krds-icon-arrow-right)}
 /* 텍스트 버튼 — KRDS Button_text. 테두리·배경 없이 글자만 */

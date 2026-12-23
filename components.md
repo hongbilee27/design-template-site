@@ -14,7 +14,7 @@
 
 ## 목록
 
-- [Button](#button): KRDS 표준 버튼. 유형 3종(Primary, Secondary, Tertiary), 크기 5종(XLarge~XSmall), 상태 4종(기본, 호버, 눌림, 비활성), 아이콘 위치 3종입니다.
+- [Button](#button): KRDS 표준 버튼. 유형 3종(Primary, Secondary, Tertiary) × 크기 5종(XLarge~XSmall) × 상태 4종(기본, 호버, 눌림, 비활성) = 60가지, 아이콘 위치 3종, 텍스트 버튼입니다.
 - [Field](#field): 라벨 → 입력 박스 → 메시지를 한 묶음으로 만드는 틀. KRDS 규칙에 따라 묶음 안 간격은 8px 입니다. 메시지는 안내·성공·오류 3종입니다.
 - [Select · Input](#input): KRDS 셀렉트 박스. 크기 3종(Large 56 · Medium 48 · Small 40), 상태 6종(기본·포커스·완료·오류·비활성·보기). 한 줄 입력과 여러 줄 입력(textarea)도 같은 박스 스타일을 씁니다.
 - [Checkbox · Radio](#choice): KRDS 체크박스와 라디오 버튼. 크기 2종(Large 24 · Medium 20), 선택 상태(체크박스는 중간 상태 포함), 비활성, 도움말 글, 목록, 정렬형이 있습니다.
@@ -25,20 +25,20 @@
 
 ## Button
 
-KRDS 표준 버튼. 유형 3종(Primary, Secondary, Tertiary), 크기 5종(XLarge~XSmall), 상태 4종(기본, 호버, 눌림, 비활성), 아이콘 위치 3종입니다.
+KRDS 표준 버튼. 유형 3종(Primary, Secondary, Tertiary) × 크기 5종(XLarge~XSmall) × 상태 4종(기본, 호버, 눌림, 비활성) = 60가지, 아이콘 위치 3종, 텍스트 버튼입니다.
 
 클래스: `.ds-btn`, `.ds-btn-text`
 
 이 컴포넌트를 쓰는 템플릿: [Form](templates/form.md), [Form Grid](templates/form-grid.md), [List](templates/list.md)
 
-KRDS Figma 원본: [Button 컴포넌트](https://www.figma.com/design/Qb3UO8uvuJI4KYBYYfdBZE/?node-id=300-26057), [Button 가이드](https://www.figma.com/design/Qb3UO8uvuJI4KYBYYfdBZE/?node-id=4768-29663)
+KRDS Figma 원본: [Button 변형 60종](https://www.figma.com/design/Qb3UO8uvuJI4KYBYYfdBZE/?node-id=305-2236), [Button 컴포넌트](https://www.figma.com/design/Qb3UO8uvuJI4KYBYYfdBZE/?node-id=300-26057), [Button 가이드](https://www.figma.com/design/Qb3UO8uvuJI4KYBYYfdBZE/?node-id=4768-29663)
 
 ### 사용 규칙
 
-- 한 화면의 1차 동작(CTA)에는 Primary 를 하나만 쓴다. 보조 동작은 Secondary, 그 아래 위계는 Tertiary, 가장 약한 동작은 텍스트 버튼(`ds-btn-text`).
-- 크기는 클래스로 정한다(`--xl` 64, 기본 56, `--md` 48, `--sm` 40, `--xs` 32). 높이를 직접 지정하지 않는다. 콘텐츠 안에서 위계에 맞는 크기를 고른다.
-- 상태(호버, 눌림)는 CSS 가 자동으로 바꾼다. 비활성은 `disabled` 속성으로만 만든다. 클래스로 흉내 내지 않는다.
-- 아이콘은 `<span class="ds-btn__icon ds-btn__icon--download" aria-hidden="true">` 을 글자 앞(왼쪽), 뒤(오른쪽), 양쪽에 둔다. 아이콘 색은 `currentColor` 라서 상태와 다크 모드를 따라간다.
+- 유형 3종: 한 화면의 1차 동작(CTA)에는 Primary 를 하나만 쓴다. 보조 동작은 Secondary, 그 아래 위계는 Tertiary, 가장 약한 동작은 텍스트 버튼(`ds-btn-text`).
+- 크기 5종은 클래스로 정한다: `--xl` 64, 기본(lg) 56, `--md` 48, `--sm` 40, `--xs` 32. 높이를 직접 지정하지 않는다. 최소 폭은 크기마다 정해져 있다(98·90·78·64·60).
+- 상태 4종: 호버, 눌림은 CSS 가 자동으로 바꾼다. 비활성은 `disabled` 속성으로만 만든다. 비활성은 유형과 관계없이 같은 회색 면(`button-disabled-fill`)이다.
+- 아이콘은 `<span class="ds-btn__icon ds-btn__icon--download" aria-hidden="true">` 을 글자 앞(왼쪽), 뒤(오른쪽), 양쪽에 둔다. 크기 24(xl·lg), 20(md), 16(sm·xs). Primary 는 흰색, Secondary 는 파란색, Tertiary·텍스트는 회색, 비활성은 연한 회색.
 - 링크로 이동하는 동작은 `<a class="ds-btn …">` 로 같은 클래스를 쓴다.
 - 키보드 포커스 링(2px)은 자동으로 나온다. `outline: none` 으로 지우지 않는다. 포커스 링 두께와 간격은 KRDS 파일에 정의가 없어서 임시값이다.
 - 글꼴은 KRDS 의 Pretendard GOV 이다. 페이지에 `pretendard-gov-dynamic-subset.min.css` 를 불러온다.
@@ -63,9 +63,16 @@ KRDS Figma 원본: [Button 컴포넌트](https://www.figma.com/design/Qb3UO8uvuJ
 <button class="ds-btn ds-btn--tertiary" type="button">기본</button>
 <button class="ds-btn ds-btn--tertiary" type="button" disabled>비활성</button>
 
+<div class="demo-matrix">
+<button class="ds-btn ds-btn--primary ds-btn--xl" type="button">XLarge</button><button class="ds-btn ds-btn--primary ds-btn--lg" type="button">Large</button><button class="ds-btn ds-btn--primary ds-btn--md" type="button">Medium</button><button class="ds-btn ds-btn--primary ds-btn--sm" type="button">Small</button><button class="ds-btn ds-btn--primary ds-btn--xs" type="button">XSmall</button>
+<button class="ds-btn ds-btn--secondary ds-btn--xl" type="button">XLarge</button><button class="ds-btn ds-btn--secondary ds-btn--lg" type="button">Large</button><button class="ds-btn ds-btn--secondary ds-btn--md" type="button">Medium</button><button class="ds-btn ds-btn--secondary ds-btn--sm" type="button">Small</button><button class="ds-btn ds-btn--secondary ds-btn--xs" type="button">XSmall</button>
+<button class="ds-btn ds-btn--tertiary ds-btn--xl" type="button">XLarge</button><button class="ds-btn ds-btn--tertiary ds-btn--lg" type="button">Large</button><button class="ds-btn ds-btn--tertiary ds-btn--md" type="button">Medium</button><button class="ds-btn ds-btn--tertiary ds-btn--sm" type="button">Small</button><button class="ds-btn ds-btn--tertiary ds-btn--xs" type="button">XSmall</button>
+</div>
+
 <button class="ds-btn ds-btn--primary" type="button"><span class="ds-btn__icon ds-btn__icon--download" aria-hidden="true"></span>다운로드</button>
 <button class="ds-btn ds-btn--secondary" type="button">다음<span class="ds-btn__icon ds-btn__icon--arrow-right" aria-hidden="true"></span></button>
 <button class="ds-btn ds-btn--tertiary" type="button"><span class="ds-btn__icon ds-btn__icon--download" aria-hidden="true"></span>저장<span class="ds-btn__icon ds-btn__icon--arrow-right" aria-hidden="true"></span></button>
+<button class="ds-btn ds-btn--primary" type="button" disabled><span class="ds-btn__icon ds-btn__icon--download" aria-hidden="true"></span>비활성</button>
 
 <button class="ds-btn ds-btn--primary ds-btn--lg ds-btn--block" type="button">결제하기</button>
 
@@ -111,36 +118,41 @@ KRDS Figma 원본: [Button 컴포넌트](https://www.figma.com/design/Qb3UO8uvuJ
 | `.ds-btn--xs` | `gap` | `--krds-gap-1` | 2px | `gap/1` |
 | `.ds-btn--xs` | `border-radius` | `--krds-radius-small3` | 4px | `radius/small3` |
 | `.ds-btn--xs` | `font-size` | `--krds-font-size-label-sm` | 15px | `font-size/label/small` |
-| `.ds-btn--primary` | `background` | `--krds-button-primary-fill` | #256ef4 / #5784e6 | `color/button/primary-fill` |
-| `.ds-btn--primary` | `color` | `--krds-text-inverse-static` | #ffffff / #181b20 | `color/text/inverse-static` |
-| `.ds-btn--primary:hover` | `background` | `--krds-button-primary-fill-hover` | #0b50d0 / #84a2e5 | `color/button/primary-fill-hover` |
-| `.ds-btn--primary:active` | `background` | `--krds-button-primary-fill-pressed` | #083891 / #aec0e8 | `color/button/primary-fill-pressed` |
-| `.ds-btn--secondary` | `background` | `--krds-button-secondary-fill` | #ecf2fe / #081431 | `color/button/secondary-fill` |
-| `.ds-btn--secondary` | `border-color` | `--krds-button-secondary-border` | #256ef4 / #5784e6 | `color/button/secondary-border` |
-| `.ds-btn--secondary` | `color` | `--krds-text-primary` | #0b50d0 / #84a2e5 | `color/text/primary` |
-| `.ds-btn--secondary:hover` | `background` | `--krds-button-secondary-fill-hover` | #d8e5fd / #0d2761 | `color/button/secondary-fill-hover` |
-| `.ds-btn--secondary:active` | `background` | `--krds-button-secondary-fill-pressed` | #b1cefb / #123a92 | `color/button/secondary-fill-pressed` |
-| `.ds-btn--tertiary` | `background` | `--krds-button-tertiary-fill` | #ffffff00 | `color/button/tertiary-fill` |
-| `.ds-btn--tertiary` | `border-color` | `--krds-button-tertiary-border` | #58616a / #818ea1 | `color/button/tertiary-border` |
-| `.ds-btn--tertiary` | `color` | `--krds-text-basic` | #1e2124 / #f7f7f8 | `color/text/basic` |
-| `.ds-btn--tertiary:hover` | `background` | `--krds-button-tertiary-fill-hover` | #f4f5f6 / #3e4855 | `color/button/tertiary-fill-hover` |
-| `.ds-btn--tertiary:active` | `background` | `--krds-button-tertiary-fill-pressed` | #e6e8ea / #515e70 | `color/button/tertiary-fill-pressed` |
-| `.ds-btn:disabled` | `background` | `--krds-button-disabled-fill` | #cdd1d5 / #3e4855 | `color/button/disabled-fill` |
-| `.ds-btn:disabled` | `color` | `--krds-text-disabled-on` | #6d7882 / #64748b | `color/text/disabled-on` |
+| `.ds-btn--primary` | `background` | `--krds-button-primary-fill` | #256ef4 | `color/button/primary-fill` |
+| `.ds-btn--primary` | `color` | `--krds-text-inverse-static` | #ffffff | `color/text/inverse-static` |
+| `.ds-btn--primary:hover` | `background` | `--krds-button-primary-fill-hover` | #0b50d0 | `color/button/primary-fill-hover` |
+| `.ds-btn--primary:active` | `background` | `--krds-button-primary-fill-pressed` | #083891 | `color/button/primary-fill-pressed` |
+| `.ds-btn--secondary` | `background` | `--krds-button-secondary-fill` | #ecf2fe / #020f27 | `color/button/secondary-fill` |
+| `.ds-btn--secondary` | `border-color` | `--krds-button-secondary-border` | #256ef4 | `color/button/secondary-border` |
+| `.ds-btn--secondary` | `color` | `--krds-text-primary` | #0b50d0 / #b1cefb | `color/text/primary` |
+| `.ds-btn--secondary:hover` | `background` | `--krds-button-secondary-fill-hover` | #d8e5fd / #03163a | `color/button/secondary-fill-hover` |
+| `.ds-btn--secondary:active` | `background` | `--krds-button-secondary-fill-pressed` | #b1cefb / #052561 | `color/button/secondary-fill-pressed` |
+| `.ds-btn--tertiary` | `background` | `--krds-button-tertiary-fill` | #ffffff00 / #00000000 | `color/button/tertiary-fill` |
+| `.ds-btn--tertiary` | `border-color` | `--krds-button-tertiary-border` | #58616a / #8a949e | `color/button/tertiary-border` |
+| `.ds-btn--tertiary` | `color` | `--krds-text-basic` | #1e2124 / #f4f5f6 | `color/text/basic` |
+| `.ds-btn--tertiary:hover` | `background` | `--krds-button-tertiary-fill-hover` | #f4f5f6 / #131416 | `color/button/tertiary-fill-hover` |
+| `.ds-btn--tertiary:active` | `background` | `--krds-button-tertiary-fill-pressed` | #e6e8ea / #33363d | `color/button/tertiary-fill-pressed` |
+| `.ds-btn:disabled` | `background` | `--krds-button-disabled-fill` | #cdd1d5 / #33363d | `color/button/disabled-fill` |
+| `.ds-btn:disabled` | `color` | `--krds-text-disabled-on` | #6d7882 | `color/text/disabled-on` |
 | `.ds-btn:focus-visible` | `outline` | `--ds-color-action-primary-bg` | #154cc5 / #5784e6 | — |
 | `.ds-btn:focus-visible` | `outline-offset` | `--krds-focus-ring-offset` | 2px | — |
 | `.ds-btn--md .ds-btn__icon` | `width` | `--krds-icon-size-md` | 20px | — |
 | `.ds-btn--md .ds-btn__icon` | `height` | `--krds-icon-size-md` | 20px | — |
 | `.ds-btn--sm .ds-btn__icon, .ds-btn--xs .ds-btn__icon` | `width` | `--krds-icon-size-sm` | 16px | — |
 | `.ds-btn--sm .ds-btn__icon, .ds-btn--xs .ds-btn__icon` | `height` | `--krds-icon-size-sm` | 16px | — |
+| `.ds-btn--secondary` | `--icon-color` | `--krds-icon-primary` | #256ef4 / #b1cefb | `color/icon/primary` |
+| `.ds-btn--tertiary` | `--icon-color` | `--krds-icon-gray` | #33363d / #f4f5f6 | `color/icon/gray` |
+| `.ds-btn:disabled` | `--icon-color` | `--krds-icon-disabled-on` | #6d7882 | `color/icon/disabled-on` |
+| `.ds-btn-text` | `--icon-color` | `--krds-icon-gray` | #33363d / #f4f5f6 | `color/icon/gray` |
+| `.ds-btn-text:disabled` | `--icon-color` | `--krds-icon-disabled` | #8a949e / #58616a | `color/icon/disabled` |
 | `.ds-btn-text` | `gap` | `--krds-gap-2` | 4px | `gap/2` |
 | `.ds-btn-text` | `height` | `--krds-size-height-6` | 40px | `size-height/6` |
 | `.ds-btn-text` | `padding` | `--krds-padding-1` | 2px | `padding/1` |
 | `.ds-btn-text` | `border` | `--krds-border-width-regular` | 1px | `border-width/static-regular` |
-| `.ds-btn-text` | `border` | `--krds-border-transparency` | #00000000 | `color/border/transparency` |
+| `.ds-btn-text` | `border` | `--krds-border-transparency` | #00000000 / #ffffff40 | `color/border/transparency` |
 | `.ds-btn-text` | `border-radius` | `--krds-radius-medium1` | 6px | `radius/medium1` |
-| `.ds-btn-text` | `background` | `--krds-button-text-fill` | #ffffff00 | `color/button/text-fill` |
-| `.ds-btn-text` | `color` | `--krds-text-basic` | #1e2124 / #f7f7f8 | `color/text/basic` |
+| `.ds-btn-text` | `background` | `--krds-button-text-fill` | #ffffff00 / #00000000 | `color/button/text-fill` |
+| `.ds-btn-text` | `color` | `--krds-text-basic` | #1e2124 / #f4f5f6 | `color/text/basic` |
 | `.ds-btn-text` | `font-family` | `--krds-font-family` | Pretendard … | `typo/font/type` |
 | `.ds-btn-text` | `font-size` | `--krds-font-size-label-lg` | 19px | `font-size/label/large` |
 | `.ds-btn-text` | `font-weight` | `--krds-font-weight-regular` | 400 | `typo/font-weight/regular` |
@@ -152,10 +164,10 @@ KRDS Figma 원본: [Button 컴포넌트](https://www.figma.com/design/Qb3UO8uvuJ
 | `.ds-btn-text--sm` | `gap` | `--krds-gap-1` | 2px | `gap/1` |
 | `.ds-btn-text--sm` | `border-radius` | `--krds-radius-small2` | 4px | `radius/small2` |
 | `.ds-btn-text--sm` | `font-size` | `--krds-font-size-label-sm` | 15px | `font-size/label/small` |
-| `.ds-btn-text:hover` | `background` | `--krds-button-text-fill-hover` | #eef2f7 / #3e4855 | `color/button/text-fill-hover` |
-| `.ds-btn-text:active` | `background` | `--krds-button-text-fill-pressed` | #d6e0eb / #515e70 | `color/button/text-fill-pressed` |
-| `.ds-btn-text:disabled` | `background` | `--krds-button-text-fill` | #ffffff00 | `color/button/text-fill` |
-| `.ds-btn-text:disabled` | `color` | `--krds-text-disabled` | #8a949e / #64748b | `color/text/disabled` |
+| `.ds-btn-text:hover` | `background` | `--krds-button-text-fill-hover` | #eef2f7 / #091f25 | `color/button/text-fill-hover` |
+| `.ds-btn-text:active` | `background` | `--krds-button-text-fill-pressed` | #d6e0eb / #0e3139 | `color/button/text-fill-pressed` |
+| `.ds-btn-text:disabled` | `background` | `--krds-button-text-fill` | #ffffff00 / #00000000 | `color/button/text-fill` |
+| `.ds-btn-text:disabled` | `color` | `--krds-text-disabled` | #8a949e / #58616a | `color/text/disabled` |
 | `.ds-btn-text:focus-visible` | `outline` | `--ds-color-action-primary-bg` | #154cc5 / #5784e6 | — |
 | `.ds-btn-text:focus-visible` | `outline-offset` | `--krds-focus-ring-offset` | 2px | — |
 
@@ -265,6 +277,21 @@ KRDS Figma 원본: [Button 컴포넌트](https://www.figma.com/design/Qb3UO8uvuJ
   width:var(--krds-icon-size-sm);
   height:var(--krds-icon-size-sm);
 }
+.ds-btn--secondary {
+  --icon-color:var(--krds-icon-primary);
+}
+.ds-btn--tertiary {
+  --icon-color:var(--krds-icon-gray);
+}
+.ds-btn:disabled {
+  --icon-color:var(--krds-icon-disabled-on);
+}
+.ds-btn-text {
+  --icon-color:var(--krds-icon-gray);
+}
+.ds-btn-text:disabled {
+  --icon-color:var(--krds-icon-disabled);
+}
 .ds-btn-text {
   display:inline-flex;
   align-items:center;
@@ -370,11 +397,11 @@ KRDS Figma 원본: [Select 컴포넌트](https://www.figma.com/design/Qb3UO8uvuJ
 | `.ds-label` | `font-size` | `--krds-font-size-label-sm` | 15px | `font-size/label/small` |
 | `.ds-label` | `font-weight` | `--krds-font-weight-regular` | 400 | `typo/font-weight/regular` |
 | `.ds-label` | `line-height` | `--krds-line-height-body` | 1.5 | `label/* lineHeight` |
-| `.ds-label` | `color` | `--krds-text-basic` | #1e2124 / #f7f7f8 | `color/text/basic` |
-| `.ds-label .req` | `color` | `--krds-text-danger` | #bd2c0f / #dd8484 | `color/text/danger` |
+| `.ds-label` | `color` | `--krds-text-basic` | #1e2124 / #f4f5f6 | `color/text/basic` |
+| `.ds-label .req` | `color` | `--krds-text-danger` | #bd2c0f / #f7afa1 | `color/text/danger` |
 | `.ds-help` | `font-size` | `--krds-font-size-label-xs` | 13px | `font-size/label/xsmall` |
 | `.ds-help` | `line-height` | `--krds-line-height-body` | 1.5 | `label/* lineHeight` |
-| `.ds-help` | `color` | `--krds-text-subtle` | #464c53 / #bec3cb | `color/text/subtle` |
+| `.ds-help` | `color` | `--krds-text-subtle` | #464c53 / #cdd1d5 | `color/text/subtle` |
 | `.ds-msg` | `gap` | `--krds-gap-2` | 4px | `gap/2` |
 | `.ds-msg` | `font-size` | `--krds-font-size-label-xs` | 13px | `font-size/label/xsmall` |
 | `.ds-msg` | `line-height` | `--krds-line-height-body` | 1.5 | `label/* lineHeight` |
@@ -382,15 +409,15 @@ KRDS Figma 원본: [Select 컴포넌트](https://www.figma.com/design/Qb3UO8uvuJ
 | `.ds-msg::before` | `height` | `--krds-msg-icon-size` | 16px | — |
 | `.ds-msg::before` | `margin-top` | `--krds-padding-1` | 2px | `padding/1` |
 | `.ds-msg::before` | `background` | `--krds-msg-icon-glyph` | 13.3333px | — |
-| `.ds-msg--info` | `color` | `--krds-text-information` | #096ab3 / #53c6e2 | `color/text/information` |
+| `.ds-msg--info` | `color` | `--krds-text-information` | #096ab3 / #9ed2fa | `color/text/information` |
 | `.ds-msg--info` | `--ico` | `--krds-icon-msg-info` | SVG 아이콘 | — |
-| `.ds-msg--success` | `color` | `--krds-text-success` | #267337 / #5fd68b | `color/text/success` |
+| `.ds-msg--success` | `color` | `--krds-text-success` | #267337 / #a9dab4 | `color/text/success` |
 | `.ds-msg--success` | `--ico` | `--krds-icon-msg-success` | SVG 아이콘 | — |
-| `.ds-msg--danger` | `color` | `--krds-text-danger` | #bd2c0f / #dd8484 | `color/text/danger` |
+| `.ds-msg--danger` | `color` | `--krds-text-danger` | #bd2c0f / #f7afa1 | `color/text/danger` |
 | `.ds-msg--danger` | `--ico` | `--krds-icon-msg-danger` | SVG 아이콘 | — |
 | `.ds-field.is-error .ds-input` | `padding` | `--krds-padding-6` | 16px | `padding/6` |
 | `.ds-field.is-error .ds-input` | `border` | `--krds-border-width-medium` | 2px | `border-width/static-medium` |
-| `.ds-field.is-error .ds-input` | `border` | `--krds-input-border-error` | #de3412 / #da5757 | `color/input/border-error` |
+| `.ds-field.is-error .ds-input` | `border` | `--krds-input-border-error` | #de3412 | `color/input/border-error` |
 
 ### CSS
 
@@ -514,10 +541,10 @@ KRDS Figma 원본: [Select 컴포넌트](https://www.figma.com/design/Qb3UO8uvuJ
 | `.ds-input` | `height` | `--krds-size-height-8` | 56px | `size-height/8` |
 | `.ds-input` | `padding` | `--krds-padding-6` | 16px | `padding/6` |
 | `.ds-input` | `border` | `--krds-border-width-regular` | 1px | `border-width/static-regular` |
-| `.ds-input` | `border` | `--krds-input-border` | #58616a / #818ea1 | `color/input/border` |
+| `.ds-input` | `border` | `--krds-input-border` | #58616a / #8a949e | `color/input/border` |
 | `.ds-input` | `border-radius` | `--krds-radius-medium3` | 8px | `radius/medium3` |
-| `.ds-input` | `background-color` | `--krds-input-surface` | #ffffff / #2b323a | `color/input/surface` |
-| `.ds-input` | `color` | `--krds-text-basic` | #1e2124 / #f7f7f8 | `color/text/basic` |
+| `.ds-input` | `background-color` | `--krds-input-surface` | #ffffff / #1e2124 | `color/input/surface` |
+| `.ds-input` | `color` | `--krds-text-basic` | #1e2124 / #f4f5f6 | `color/text/basic` |
 | `.ds-input` | `font-family` | `--krds-font-family` | Pretendard … | `typo/font/type` |
 | `.ds-input` | `font-size` | `--krds-font-size-label-lg` | 19px | `font-size/label/large` |
 | `.ds-input` | `line-height` | `--krds-line-height-body` | 1.5 | `label/* lineHeight` |
@@ -530,59 +557,59 @@ KRDS Figma 원본: [Select 컴포넌트](https://www.figma.com/design/Qb3UO8uvuJ
 | `.ds-input--sm` | `font-size` | `--krds-font-size-label-sm` | 15px | `font-size/label/small` |
 | `textarea.ds-input` | `padding` | `--krds-padding-5` | 12px | `padding/5` |
 | `textarea.ds-input` | `padding` | `--krds-padding-6` | 16px | `padding/6` |
-| `.ds-input::placeholder` | `color` | `--krds-text-disabled` | #8a949e / #64748b | `color/text/disabled` |
+| `.ds-input::placeholder` | `color` | `--krds-text-disabled` | #8a949e / #58616a | `color/text/disabled` |
 | `.ds-input:focus` | `padding` | `--krds-padding-6` | 16px | `padding/6` |
 | `.ds-input:focus` | `border` | `--krds-border-width-medium` | 2px | `border-width/static-medium` |
-| `.ds-input:focus` | `border` | `--krds-input-border-active` | #256ef4 / #5784e6 | `color/input/border-active` |
+| `.ds-input:focus` | `border` | `--krds-input-border-active` | #256ef4 | `color/input/border-active` |
 | `textarea.ds-input:focus` | `padding` | `--krds-padding-5` | 12px | `padding/5` |
 | `textarea.ds-input:focus` | `padding` | `--krds-padding-6` | 16px | `padding/6` |
-| `.ds-input:disabled` | `background-color` | `--krds-input-surface-disabled` | #cdd1d5 / #3e4855 | `color/input/surface-disabled` |
-| `.ds-input:disabled` | `border-color` | `--krds-input-border-disabled` | #b1b8be / #3e4855 | `color/input/border-disabled` |
-| `.ds-input:disabled` | `color` | `--krds-text-disabled-on` | #6d7882 / #64748b | `color/text/disabled-on` |
-| `.ds-input:disabled::placeholder` | `color` | `--krds-text-disabled-on` | #6d7882 / #64748b | `color/text/disabled-on` |
+| `.ds-input:disabled` | `background-color` | `--krds-input-surface-disabled` | #cdd1d5 / #131416 | `color/input/surface-disabled` |
+| `.ds-input:disabled` | `border-color` | `--krds-input-border-disabled` | #b1b8be / #464c53 | `color/input/border-disabled` |
+| `.ds-input:disabled` | `color` | `--krds-text-disabled-on` | #6d7882 | `color/text/disabled-on` |
+| `.ds-input:disabled::placeholder` | `color` | `--krds-text-disabled-on` | #6d7882 | `color/text/disabled-on` |
 | `.ds-field.is-error .ds-input` | `padding` | `--krds-padding-6` | 16px | `padding/6` |
 | `.ds-field.is-error .ds-input` | `border` | `--krds-border-width-medium` | 2px | `border-width/static-medium` |
-| `.ds-field.is-error .ds-input` | `border` | `--krds-input-border-error` | #de3412 / #da5757 | `color/input/border-error` |
+| `.ds-field.is-error .ds-input` | `border` | `--krds-input-border-error` | #de3412 | `color/input/border-error` |
 | `.ds-select>select.ds-input` | `padding-right` | `--krds-padding-6` | 16px | `padding/6` |
 | `.ds-select>select.ds-input` | `padding-right` | `--krds-icon-size-lg` | 24px | — |
 | `.ds-select>select.ds-input` | `padding-right` | `--krds-gap-3` | 8px | `gap/3` |
 | `.ds-select>select.ds-input:focus` | `padding-right` | `--krds-padding-6` | 16px | `padding/6` |
 | `.ds-select>select.ds-input:focus` | `padding-right` | `--krds-icon-size-lg` | 24px | — |
 | `.ds-select>select.ds-input:focus` | `padding-right` | `--krds-gap-3` | 8px | `gap/3` |
-| `.ds-select>select.ds-input:invalid` | `color` | `--krds-text-disabled` | #8a949e / #64748b | `color/text/disabled` |
-| `.ds-select>select.ds-input option` | `color` | `--krds-text-basic` | #1e2124 / #f7f7f8 | `color/text/basic` |
-| `.ds-select>select.ds-input option` | `background` | `--krds-surface-white-subtler` | #ffffff / #3e4855 | `color/surface/white-subtler` |
+| `.ds-select>select.ds-input:invalid` | `color` | `--krds-text-disabled` | #8a949e / #58616a | `color/text/disabled` |
+| `.ds-select>select.ds-input option` | `color` | `--krds-text-basic` | #1e2124 / #f4f5f6 | `color/text/basic` |
+| `.ds-select>select.ds-input option` | `background` | `--krds-surface-white-subtler` | #ffffff / #1e2124 | `color/surface/white-subtler` |
 | `.ds-select::after` | `right` | `--krds-padding-6` | 16px | `padding/6` |
 | `.ds-select::after` | `width` | `--krds-icon-size-lg` | 24px | — |
 | `.ds-select::after` | `height` | `--krds-icon-size-lg` | 24px | — |
-| `.ds-select::after` | `background-color` | `--krds-icon-gray` | #33363d / #bec3cb | `color/icon/gray` |
+| `.ds-select::after` | `background-color` | `--krds-icon-gray` | #33363d / #f4f5f6 | `color/icon/gray` |
 | `.ds-select::after` | `-webkit-mask` | `--krds-icon-arrow-down` | SVG 아이콘 | — |
 | `.ds-select::after` | `mask` | `--krds-icon-arrow-down` | SVG 아이콘 | — |
 | `.ds-select--md::after` | `width` | `--krds-icon-size-md` | 20px | — |
 | `.ds-select--md::after` | `height` | `--krds-icon-size-md` | 20px | — |
 | `.ds-select--sm::after` | `width` | `--krds-icon-size-sm` | 16px | — |
 | `.ds-select--sm::after` | `height` | `--krds-icon-size-sm` | 16px | — |
-| `.ds-input--view` | `background-color` | `--krds-input-surface-disabled` | #cdd1d5 / #3e4855 | `color/input/surface-disabled` |
-| `.ds-input--view` | `border-color` | `--krds-input-border-disabled` | #b1b8be / #3e4855 | `color/input/border-disabled` |
-| `.ds-input--view` | `color` | `--krds-text-subtle` | #464c53 / #bec3cb | `color/text/subtle` |
+| `.ds-input--view` | `background-color` | `--krds-input-surface-disabled` | #cdd1d5 / #131416 | `color/input/surface-disabled` |
+| `.ds-input--view` | `border-color` | `--krds-input-border-disabled` | #b1b8be / #464c53 | `color/input/border-disabled` |
+| `.ds-input--view` | `color` | `--krds-text-subtle` | #464c53 / #cdd1d5 | `color/text/subtle` |
 | `.ds-options` | `padding` | `--krds-padding-3` | 8px | `padding/3` |
-| `.ds-options` | `background` | `--krds-surface-white-subtler` | #ffffff / #3e4855 | `color/surface/white-subtler` |
+| `.ds-options` | `background` | `--krds-surface-white-subtler` | #ffffff / #1e2124 | `color/surface/white-subtler` |
 | `.ds-options` | `border` | `--krds-border-width-regular` | 1px | `border-width/static-regular` |
-| `.ds-options` | `border` | `--krds-border-gray-light` | #cdd1d5 / #3e4855 | `color/border/gray-light` |
+| `.ds-options` | `border` | `--krds-border-gray-light` | #cdd1d5 / #33363d | `color/border/gray-light` |
 | `.ds-options` | `border-radius` | `--krds-radius-medium4` | 8px | `radius/medium4` |
 | `.ds-options` | `font-family` | `--krds-font-family` | Pretendard … | `typo/font/type` |
 | `.ds-option` | `gap` | `--krds-gap-3` | 8px | `gap/3` |
 | `.ds-option` | `padding` | `--krds-padding-4` | 10px | `padding/4` |
 | `.ds-option` | `padding` | `--krds-padding-3` | 8px | `padding/3` |
 | `.ds-option` | `border-radius` | `--krds-radius-medium2` | 6px | `radius/medium2` |
-| `.ds-option` | `background` | `--krds-action-secondary` | #ffffff00 | `color/action/secondary` |
-| `.ds-option` | `color` | `--krds-text-basic` | #1e2124 / #f7f7f8 | `color/text/basic` |
+| `.ds-option` | `background` | `--krds-action-secondary` | #ffffff00 / #00000000 | `color/action/secondary` |
+| `.ds-option` | `color` | `--krds-text-basic` | #1e2124 / #f4f5f6 | `color/text/basic` |
 | `.ds-option` | `font-size` | `--krds-font-size-label-lg` | 19px | `font-size/label/large` |
 | `.ds-option` | `line-height` | `--krds-line-height-body` | 1.5 | `label/* lineHeight` |
-| `.ds-option:hover` | `background` | `--krds-action-secondary-hover` | #eef2f7 / #3e4855 | `color/action/secondary-hover` |
-| `.ds-option:active` | `background` | `--krds-action-secondary-pressed` | #d6e0eb / #515e70 | `color/action/secondary-pressed` |
-| `.ds-option[aria-selected="true"]` | `background` | `--krds-action-secondary-selected` | #eef2f7 / #3e4855 | `color/action/secondary-selected` |
-| `.ds-option[aria-selected="true"]` | `color` | `--krds-text-secondary` | #052b57 / #f7f7f8 | `color/text/secondary` |
+| `.ds-option:hover` | `background` | `--krds-action-secondary-hover` | #eef2f7 / #091f25 | `color/action/secondary-hover` |
+| `.ds-option:active` | `background` | `--krds-action-secondary-pressed` | #d6e0eb / #0e3139 | `color/action/secondary-pressed` |
+| `.ds-option[aria-selected="true"]` | `background` | `--krds-action-secondary-selected` | #eef2f7 / #091f25 | `color/action/secondary-selected` |
+| `.ds-option[aria-selected="true"]` | `color` | `--krds-text-secondary` | #052b57 / #abd8e3 | `color/text/secondary` |
 | `.ds-option[aria-selected="true"]::before` | `width` | `--krds-option-check-lg` | 20px | — |
 | `.ds-option[aria-selected="true"]::before` | `height` | `--krds-option-check-lg` | 20px | — |
 | `.ds-option[aria-selected="true"]::before` | `-webkit-mask` | `--krds-icon-option-check` | SVG 아이콘 | — |
@@ -598,16 +625,16 @@ KRDS Figma 원본: [Select 컴포넌트](https://www.figma.com/design/Qb3UO8uvuJ
 | `.ds-select-text` | `gap` | `--krds-gap-1` | 2px | `gap/1` |
 | `.ds-select-text` | `padding` | `--krds-padding-2` | 4px | `padding/2` |
 | `.ds-select-text` | `border` | `--krds-border-width-regular` | 1px | `border-width/static-regular` |
-| `.ds-select-text` | `border` | `--krds-border-transparency` | #00000000 | `color/border/transparency` |
+| `.ds-select-text` | `border` | `--krds-border-transparency` | #00000000 / #ffffff40 | `color/border/transparency` |
 | `.ds-select-text` | `border-radius` | `--krds-radius-small2` | 4px | `radius/small2` |
-| `.ds-select-text` | `background` | `--krds-action-secondary` | #ffffff00 | `color/action/secondary` |
-| `.ds-select-text` | `color` | `--krds-text-basic` | #1e2124 / #f7f7f8 | `color/text/basic` |
+| `.ds-select-text` | `background` | `--krds-action-secondary` | #ffffff00 / #00000000 | `color/action/secondary` |
+| `.ds-select-text` | `color` | `--krds-text-basic` | #1e2124 / #f4f5f6 | `color/text/basic` |
 | `.ds-select-text` | `font-family` | `--krds-font-family` | Pretendard … | `typo/font/type` |
 | `.ds-select-text` | `font-size` | `--krds-font-size-label-md` | 17px | `font-size/label/medium` |
 | `.ds-select-text` | `line-height` | `--krds-line-height-body` | 1.5 | `label/* lineHeight` |
 | `.ds-select-text::after` | `width` | `--krds-icon-size-md` | 20px | — |
 | `.ds-select-text::after` | `height` | `--krds-icon-size-md` | 20px | — |
-| `.ds-select-text::after` | `background-color` | `--krds-icon-gray` | #33363d / #bec3cb | `color/icon/gray` |
+| `.ds-select-text::after` | `background-color` | `--krds-icon-gray` | #33363d / #f4f5f6 | `color/icon/gray` |
 | `.ds-select-text::after` | `-webkit-mask` | `--krds-icon-arrow-down` | SVG 아이콘 | — |
 | `.ds-select-text::after` | `mask` | `--krds-icon-arrow-down` | SVG 아이콘 | — |
 | `.ds-select-text--xl` | `font-size` | `--krds-font-size-heading-md` | 24px | `font-size/heading/medium` |
@@ -618,8 +645,8 @@ KRDS Figma 원본: [Select 컴포넌트](https://www.figma.com/design/Qb3UO8uvuJ
 | `.ds-select-text--sm` | `font-size` | `--krds-font-size-label-sm` | 15px | `font-size/label/small` |
 | `.ds-select-text--sm::after` | `width` | `--krds-icon-size-sm` | 16px | — |
 | `.ds-select-text--sm::after` | `height` | `--krds-icon-size-sm` | 16px | — |
-| `.ds-select-text:hover` | `background` | `--krds-action-secondary-hover` | #eef2f7 / #3e4855 | `color/action/secondary-hover` |
-| `.ds-select-text:active` | `background` | `--krds-action-secondary-pressed` | #d6e0eb / #515e70 | `color/action/secondary-pressed` |
+| `.ds-select-text:hover` | `background` | `--krds-action-secondary-hover` | #eef2f7 / #091f25 | `color/action/secondary-hover` |
+| `.ds-select-text:active` | `background` | `--krds-action-secondary-pressed` | #d6e0eb / #0e3139 | `color/action/secondary-pressed` |
 
 ### CSS
 
@@ -901,7 +928,7 @@ KRDS Figma 원본: [Checkbox 가이드](https://www.figma.com/design/Qb3UO8uvuJI
 | `.ds-choice` | `font-family` | `--krds-font-family` | Pretendard … | `typo/font/type` |
 | `.ds-choice>input` | `width` | `--krds-size-height-4` | 24px | `size-height/4` |
 | `.ds-choice>input` | `height` | `--krds-size-height-4` | 24px | `size-height/4` |
-| `.ds-choice--radio .ds-choice__box` | `border-color` | `--krds-element-gray-dark` | #58616a / #818ea1 | `color/element/gray-dark` |
+| `.ds-choice--radio .ds-choice__box` | `border-color` | `--krds-element-gray-dark` | #58616a / #8a949e | `color/element/gray-dark` |
 | `.ds-choice--radio .ds-choice__box` | `border-radius` | `--krds-radius-max` | 1000px | `radius/max` |
 | `.ds-choice--md .ds-choice__box` | `width` | `--krds-size-height-3` | 20px | `size-height/3` |
 | `.ds-choice--md .ds-choice__box` | `height` | `--krds-size-height-3` | 20px | `size-height/3` |
@@ -909,11 +936,11 @@ KRDS Figma 원본: [Checkbox 가이드](https://www.figma.com/design/Qb3UO8uvuJI
 | `.ds-choice--radio.ds-choice--md .ds-choice__box` | `border-radius` | `--krds-radius-max` | 1000px | `radius/max` |
 | `.ds-choice--md .ds-choice__text` | `font-size` | `--krds-font-size-label-md` | 17px | `font-size/label/medium` |
 | `.ds-choice--md .ds-choice__hint` | `font-size` | `--krds-font-size-label-sm` | 15px | `font-size/label/small` |
-| `.ds-choice>input:checked+.ds-choice__box, .ds-choice>input[type="checkbox"]:indeterminate+.ds-choice__box` | `background` | `--krds-element-primary` | #256ef4 / #5784e6 | `color/element/primary` |
-| `.ds-choice>input:checked+.ds-choice__box, .ds-choice>input[type="checkbox"]:indeterminate+.ds-choice__box` | `border-color` | `--krds-element-primary` | #256ef4 / #5784e6 | `color/element/primary` |
+| `.ds-choice>input:checked+.ds-choice__box, .ds-choice>input[type="checkbox"]:indeterminate+.ds-choice__box` | `background` | `--krds-element-primary` | #256ef4 | `color/element/primary` |
+| `.ds-choice>input:checked+.ds-choice__box, .ds-choice>input[type="checkbox"]:indeterminate+.ds-choice__box` | `border-color` | `--krds-element-primary` | #256ef4 | `color/element/primary` |
 | `.ds-choice>input:checked+.ds-choice__box::after` | `width` | `--krds-check-size-lg` | 16px | — |
 | `.ds-choice>input:checked+.ds-choice__box::after` | `height` | `--krds-check-size-lg` | 16px | — |
-| `.ds-choice>input:checked+.ds-choice__box::after` | `background-color` | `--krds-text-inverse-static` | #ffffff / #181b20 | `color/text/inverse-static` |
+| `.ds-choice>input:checked+.ds-choice__box::after` | `background-color` | `--krds-text-inverse-static` | #ffffff | `color/text/inverse-static` |
 | `.ds-choice>input:checked+.ds-choice__box::after` | `-webkit-mask` | `--krds-icon-check-lg` | SVG 아이콘 | — |
 | `.ds-choice>input:checked+.ds-choice__box::after` | `mask` | `--krds-icon-check-lg` | SVG 아이콘 | — |
 | `.ds-choice--md>input:checked+.ds-choice__box::after` | `width` | `--krds-check-size-md` | 12px | — |
@@ -923,42 +950,42 @@ KRDS Figma 원본: [Checkbox 가이드](https://www.figma.com/design/Qb3UO8uvuJI
 | `.ds-choice>input[type="checkbox"]:indeterminate+.ds-choice__box::after` | `width` | `--krds-dash-width-lg` | 14px | — |
 | `.ds-choice>input[type="checkbox"]:indeterminate+.ds-choice__box::after` | `height` | `--krds-dash-height-lg` | 2px | — |
 | `.ds-choice>input[type="checkbox"]:indeterminate+.ds-choice__box::after` | `border-radius` | `--krds-dash-height-lg` | 2px | — |
-| `.ds-choice>input[type="checkbox"]:indeterminate+.ds-choice__box::after` | `background` | `--krds-text-inverse-static` | #ffffff / #181b20 | `color/text/inverse-static` |
+| `.ds-choice>input[type="checkbox"]:indeterminate+.ds-choice__box::after` | `background` | `--krds-text-inverse-static` | #ffffff | `color/text/inverse-static` |
 | `.ds-choice--md>input[type="checkbox"]:indeterminate+.ds-choice__box::after` | `width` | `--krds-dash-width-md` | 11.6px | — |
 | `.ds-choice--md>input[type="checkbox"]:indeterminate+.ds-choice__box::after` | `height` | `--krds-dash-height-md` | 1.6px | — |
-| `.ds-choice--radio>input:checked+.ds-choice__box` | `background` | `--krds-element-inverse` | #ffffff / #2b323a | `color/element/inverse` |
-| `.ds-choice--radio>input:checked+.ds-choice__box` | `border-color` | `--krds-element-primary` | #256ef4 / #5784e6 | `color/element/primary` |
+| `.ds-choice--radio>input:checked+.ds-choice__box` | `background` | `--krds-element-inverse` | #ffffff / #131416 | `color/element/inverse` |
+| `.ds-choice--radio>input:checked+.ds-choice__box` | `border-color` | `--krds-element-primary` | #256ef4 | `color/element/primary` |
 | `.ds-choice--radio>input:checked+.ds-choice__box` | `border-width` | `--krds-radio-ring-lg` | 1.6px | — |
 | `.ds-choice--radio>input:checked+.ds-choice__box::after` | `width` | `--krds-radio-dot-lg` | 12px | — |
 | `.ds-choice--radio>input:checked+.ds-choice__box::after` | `height` | `--krds-radio-dot-lg` | 12px | — |
 | `.ds-choice--radio>input:checked+.ds-choice__box::after` | `border-radius` | `--krds-radius-max` | 1000px | `radius/max` |
-| `.ds-choice--radio>input:checked+.ds-choice__box::after` | `background` | `--krds-element-primary` | #256ef4 / #5784e6 | `color/element/primary` |
+| `.ds-choice--radio>input:checked+.ds-choice__box::after` | `background` | `--krds-element-primary` | #256ef4 | `color/element/primary` |
 | `.ds-choice--radio.ds-choice--md>input:checked+.ds-choice__box` | `border-width` | `--krds-radio-ring-md` | 1.4px | — |
 | `.ds-choice--radio.ds-choice--md>input:checked+.ds-choice__box::after` | `width` | `--krds-radio-dot-md` | 10px | — |
 | `.ds-choice--radio.ds-choice--md>input:checked+.ds-choice__box::after` | `height` | `--krds-radio-dot-md` | 10px | — |
-| `.ds-choice>input:disabled+.ds-choice__box` | `background` | `--krds-element-disabled-light` | #cdd1d5 / #3e4855 | `color/element/disabled-light` |
-| `.ds-choice>input:disabled+.ds-choice__box` | `border-color` | `--krds-border-disabled` | #b1b8be / #3e4855 | `color/border/disabled` |
-| `.ds-choice--radio>input:disabled+.ds-choice__box` | `border-color` | `--krds-element-disabled-dark` | #8a949e / #64748b | `color/element/disabled-dark` |
-| `.ds-choice>input:disabled:checked+.ds-choice__box::after` | `background-color` | `--krds-element-disabled-dark` | #8a949e / #64748b | `color/element/disabled-dark` |
-| `.ds-choice--radio>input:disabled:checked+.ds-choice__box::after` | `background` | `--krds-element-disabled-dark` | #8a949e / #64748b | `color/element/disabled-dark` |
-| `.ds-choice>input[type="checkbox"]:disabled:indeterminate+.ds-choice__box::after` | `background` | `--krds-element-disabled-dark` | #8a949e / #64748b | `color/element/disabled-dark` |
-| `.ds-choice:has(>input:disabled) .ds-choice__text, .ds-choice:has(>input:disabled) .ds-choice__hint` | `color` | `--krds-text-disabled` | #8a949e / #64748b | `color/text/disabled` |
+| `.ds-choice>input:disabled+.ds-choice__box` | `background` | `--krds-element-disabled-light` | #cdd1d5 / #33363d | `color/element/disabled-light` |
+| `.ds-choice>input:disabled+.ds-choice__box` | `border-color` | `--krds-border-disabled` | #b1b8be / #464c53 | `color/border/disabled` |
+| `.ds-choice--radio>input:disabled+.ds-choice__box` | `border-color` | `--krds-element-disabled-dark` | #8a949e / #58616a | `color/element/disabled-dark` |
+| `.ds-choice>input:disabled:checked+.ds-choice__box::after` | `background-color` | `--krds-element-disabled-dark` | #8a949e / #58616a | `color/element/disabled-dark` |
+| `.ds-choice--radio>input:disabled:checked+.ds-choice__box::after` | `background` | `--krds-element-disabled-dark` | #8a949e / #58616a | `color/element/disabled-dark` |
+| `.ds-choice>input[type="checkbox"]:disabled:indeterminate+.ds-choice__box::after` | `background` | `--krds-element-disabled-dark` | #8a949e / #58616a | `color/element/disabled-dark` |
+| `.ds-choice:has(>input:disabled) .ds-choice__text, .ds-choice:has(>input:disabled) .ds-choice__hint` | `color` | `--krds-text-disabled` | #8a949e / #58616a | `color/text/disabled` |
 | `.ds-choice>input:focus-visible+.ds-choice__box` | `outline` | `--ds-color-action-primary-bg` | #154cc5 / #5784e6 | — |
 | `.ds-choice>input:focus-visible+.ds-choice__box` | `outline-offset` | `--krds-focus-ring-offset` | 2px | — |
-| `.ds-choice .more` | `color` | `--krds-text-subtle` | #464c53 / #bec3cb | `color/text/subtle` |
+| `.ds-choice .more` | `color` | `--krds-text-subtle` | #464c53 / #cdd1d5 | `color/text/subtle` |
 | `.ds-sorting` | `padding` | `--krds-padding-2` | 4px | `padding/2` |
 | `.ds-sorting` | `gap` | `--krds-gap-1` | 2px | `gap/1` |
 | `.ds-sorting` | `border` | `--krds-border-width-regular` | 1px | `border-width/static-regular` |
-| `.ds-sorting` | `border` | `--krds-border-transparency` | #00000000 | `color/border/transparency` |
+| `.ds-sorting` | `border` | `--krds-border-transparency` | #00000000 / #ffffff40 | `color/border/transparency` |
 | `.ds-sorting` | `border-radius` | `--krds-radius-small2` | 4px | `radius/small2` |
-| `.ds-sorting` | `background` | `--krds-action-secondary` | #ffffff00 | `color/action/secondary` |
-| `.ds-sorting` | `color` | `--krds-text-basic` | #1e2124 / #f7f7f8 | `color/text/basic` |
+| `.ds-sorting` | `background` | `--krds-action-secondary` | #ffffff00 / #00000000 | `color/action/secondary` |
+| `.ds-sorting` | `color` | `--krds-text-basic` | #1e2124 / #f4f5f6 | `color/text/basic` |
 | `.ds-sorting` | `font-family` | `--krds-font-family` | Pretendard … | `typo/font/type` |
 | `.ds-sorting` | `font-size` | `--krds-font-size-label-md` | 17px | `font-size/label/medium` |
 | `.ds-sorting` | `line-height` | `--krds-line-height-body` | 1.5 | `label/* lineHeight` |
-| `.ds-sorting:hover` | `background` | `--krds-action-secondary-hover` | #eef2f7 / #3e4855 | `color/action/secondary-hover` |
-| `.ds-sorting:active` | `background` | `--krds-action-secondary-pressed` | #d6e0eb / #515e70 | `color/action/secondary-pressed` |
-| `.ds-sorting:has(>input:checked)` | `background` | `--krds-action-secondary-selected` | #eef2f7 / #3e4855 | `color/action/secondary-selected` |
+| `.ds-sorting:hover` | `background` | `--krds-action-secondary-hover` | #eef2f7 / #091f25 | `color/action/secondary-hover` |
+| `.ds-sorting:active` | `background` | `--krds-action-secondary-pressed` | #d6e0eb / #0e3139 | `color/action/secondary-pressed` |
+| `.ds-sorting:has(>input:checked)` | `background` | `--krds-action-secondary-selected` | #eef2f7 / #091f25 | `color/action/secondary-selected` |
 | `.ds-sorting--sm` | `padding` | `--krds-padding-1` | 2px | `padding/1` |
 | `.ds-sorting--sm` | `font-size` | `--krds-font-size-label-sm` | 15px | `font-size/label/small` |
 | `.ds-sorting:has(>input:focus-visible)` | `outline` | `--ds-color-action-primary-bg` | #154cc5 / #5784e6 | — |

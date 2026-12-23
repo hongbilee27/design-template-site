@@ -75,13 +75,13 @@
 | `--ds-space-section-gap` | 40px | Layout/Gap/Section Gap — 페이지 단위 구역 사이 |
 | `--ds-space-stack-group-gap` | 24px | Layout/Gap/Stack Group Gap — 그룹(카드·섹션) 사이 |
 | `--krds-border-width-regular` | 1px | 테두리 1 |
-| `--krds-button-disabled-fill` | #cdd1d5 / #3e4855 | 채워진 버튼 비활성 배경 |
+| `--krds-button-disabled-fill` | #cdd1d5 / #33363d | 채워진 버튼 비활성 배경 |
 | `--krds-button-min-width-lg` | 90px | 버튼 최소 폭 Large |
 | `--krds-button-min-width-md` | 78px | 버튼 최소 폭 Medium |
-| `--krds-button-tertiary-border` | #58616a / #818ea1 | Tertiary 버튼 테두리 |
-| `--krds-button-tertiary-fill` | #ffffff00 | Tertiary 버튼 배경 (투명) |
-| `--krds-button-tertiary-fill-hover` | #f4f5f6 / #3e4855 | Tertiary 버튼 호버 |
-| `--krds-button-tertiary-fill-pressed` | #e6e8ea / #515e70 | Tertiary 버튼 눌림 |
+| `--krds-button-tertiary-border` | #58616a / #8a949e | Tertiary 버튼 테두리 |
+| `--krds-button-tertiary-fill` | #ffffff00 / #00000000 | Tertiary 버튼 배경 (투명) |
+| `--krds-button-tertiary-fill-hover` | #f4f5f6 / #131416 | Tertiary 버튼 호버 |
+| `--krds-button-tertiary-fill-pressed` | #e6e8ea / #33363d | Tertiary 버튼 눌림 |
 | `--krds-focus-ring-offset` | 2px | 포커스 링 간격 (KRDS 파일에 정의 없음, 접근성용 임시값) |
 | `--krds-font-family` | Pretendard … | 글꼴 (Pretendard GOV) |
 | `--krds-font-size-label-lg` | 19px | 라벨 Large |
@@ -89,6 +89,8 @@
 | `--krds-font-size-label-xs` | 13px | 힌트·메시지 |
 | `--krds-font-weight-regular` | 400 | 글자 굵기 |
 | `--krds-gap-2` | 4px | 간격 4 |
+| `--krds-icon-disabled-on` | #6d7882 | 비활성 채워진 버튼 아이콘 (회색 면 위) |
+| `--krds-icon-gray` | #33363d / #f4f5f6 | 아이콘 (셀렉트 화살표, Tertiary·Text 버튼 아이콘) |
 | `--krds-icon-size-md` | 20px | 아이콘 크기 Medium (버튼 M, 셀렉트 M) |
 | `--krds-line-height-body` | 1.5 | 줄 높이 |
 | `--krds-padding-6` | 16px | 안쪽 여백 16 |
@@ -97,9 +99,9 @@
 | `--krds-radius-medium3` | 8px | 모서리 8 |
 | `--krds-size-height-7` | 48px | 높이 48 |
 | `--krds-size-height-8` | 56px | 높이 56 |
-| `--krds-text-basic` | #1e2124 / #f7f7f8 | 기본 글자 |
-| `--krds-text-disabled-on` | #6d7882 / #64748b | 비활성 면 위의 글자 |
-| `--krds-text-subtle` | #464c53 / #bec3cb | 보조 글자, 힌트 |
+| `--krds-text-basic` | #1e2124 / #f4f5f6 | 기본 글자 |
+| `--krds-text-disabled-on` | #6d7882 | 비활성 면 위의 글자 |
+| `--krds-text-subtle` | #464c53 / #cdd1d5 | 보조 글자, 힌트 |
 
 ## 상태
 
@@ -188,6 +190,8 @@ Figma MCP 의 use_figma 로 새 프레임을 만든다. 만들기 전에 /figma-
   --krds-button-tertiary-fill:#ffffff00;
   --krds-button-tertiary-fill-hover:#f4f5f6;
   --krds-button-tertiary-fill-pressed:#e6e8ea;
+  --krds-icon-disabled-on:#6d7882;
+  --krds-icon-gray:#33363d;
   --krds-text-basic:#1e2124;
   --krds-text-disabled-on:#6d7882;
   --krds-text-subtle:#464c53;
@@ -203,14 +207,16 @@ Figma MCP 의 use_figma 로 새 프레임을 만든다. 만들기 전에 /figma-
     --ds-color-border-default:#3e4855;
     --ds-color-text-primary:#f7f7f8;
     --ds-color-text-secondary:#bec3cb;
-    --krds-button-disabled-fill:#3e4855;
-    --krds-button-tertiary-border:#818ea1;
-    --krds-button-tertiary-fill:#ffffff00;
-    --krds-button-tertiary-fill-hover:#3e4855;
-    --krds-button-tertiary-fill-pressed:#515e70;
-    --krds-text-basic:#f7f7f8;
-    --krds-text-disabled-on:#64748b;
-    --krds-text-subtle:#bec3cb;
+    --krds-button-disabled-fill:#33363d;
+    --krds-button-tertiary-border:#8a949e;
+    --krds-button-tertiary-fill:#00000000;
+    --krds-button-tertiary-fill-hover:#131416;
+    --krds-button-tertiary-fill-pressed:#33363d;
+    --krds-icon-disabled-on:#6d7882;
+    --krds-icon-gray:#f4f5f6;
+    --krds-text-basic:#f4f5f6;
+    --krds-text-disabled-on:#6d7882;
+    --krds-text-subtle:#cdd1d5;
     color-scheme:dark;
   }
 }
@@ -223,14 +229,16 @@ Figma MCP 의 use_figma 로 새 프레임을 만든다. 만들기 전에 /figma-
   --ds-color-border-default:#3e4855;
   --ds-color-text-primary:#f7f7f8;
   --ds-color-text-secondary:#bec3cb;
-  --krds-button-disabled-fill:#3e4855;
-  --krds-button-tertiary-border:#818ea1;
-  --krds-button-tertiary-fill:#ffffff00;
-  --krds-button-tertiary-fill-hover:#3e4855;
-  --krds-button-tertiary-fill-pressed:#515e70;
-  --krds-text-basic:#f7f7f8;
-  --krds-text-disabled-on:#64748b;
-  --krds-text-subtle:#bec3cb;
+  --krds-button-disabled-fill:#33363d;
+  --krds-button-tertiary-border:#8a949e;
+  --krds-button-tertiary-fill:#00000000;
+  --krds-button-tertiary-fill-hover:#131416;
+  --krds-button-tertiary-fill-pressed:#33363d;
+  --krds-icon-disabled-on:#6d7882;
+  --krds-icon-gray:#f4f5f6;
+  --krds-text-basic:#f4f5f6;
+  --krds-text-disabled-on:#6d7882;
+  --krds-text-subtle:#cdd1d5;
   color-scheme:dark;
 }
 
@@ -247,6 +255,8 @@ Figma MCP 의 use_figma 로 새 프레임을 만든다. 만들기 전에 /figma-
 .ds-btn:disabled{background:var(--krds-button-disabled-fill);border-color:transparent;color:var(--krds-text-disabled-on);cursor:not-allowed}
 .ds-btn:focus-visible,.ds-input:focus-visible,.ds-chip:focus-visible{outline:2px solid var(--ds-color-action-primary-bg);outline-offset:var(--krds-focus-ring-offset)}
 .ds-btn--md .ds-btn__icon{width:var(--krds-icon-size-md);height:var(--krds-icon-size-md)}
+.ds-btn--tertiary{--icon-color:var(--krds-icon-gray)}
+.ds-btn:disabled{--icon-color:var(--krds-icon-disabled-on)}
 .ds-help{font-size:var(--krds-font-size-label-xs);line-height:var(--krds-line-height-body);color:var(--krds-text-subtle)}
 .ds-chip{display:inline-flex;align-items:center;height:var(--ds-control-sm);padding:0 var(--ds-space-component-gap-sm);border:1px solid transparent;border-radius:999px;background:var(--ds-color-bg-subtle);color:var(--ds-color-text-secondary);font:inherit;font-size:var(--ds-font-size-sm);cursor:pointer}
 .ds-chip:hover{color:var(--ds-color-text-primary)}

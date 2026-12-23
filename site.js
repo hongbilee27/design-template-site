@@ -69,11 +69,16 @@
     if (t) return t;
     return window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   }
+  var THEMES = ['light', 'dark'];
+  var THEME_LABEL = { 'light': '라이트', 'dark': '다크' };
   var themeBtn = $('#themeBtn');
+  function paintThemeBtn() { if (themeBtn) themeBtn.textContent = '테마: ' + THEME_LABEL[siteTheme()]; }
+  paintThemeBtn();
   if (themeBtn) themeBtn.addEventListener('click', function () {
-    var next = siteTheme() === 'dark' ? 'light' : 'dark';
+    var next = THEMES[(THEMES.indexOf(siteTheme()) + 1) % THEMES.length];
     root.setAttribute('data-theme', next);
     try { localStorage.setItem('ds-site-theme', next); } catch (e) {}
+    paintThemeBtn();
   });
 
   // ---- 갤러리 썸네일 크기 (iframe 1200px 를 카드 폭에 맞춰 축소)
@@ -109,11 +114,12 @@
         stage.classList.toggle('is-mobile', c.getAttribute('data-vp') === 'mobile');
       });
     });
-    var pvTheme = $('#pvTheme');
-    pvTheme.addEventListener('click', function () {
-      var dark = pvTheme.getAttribute('aria-pressed') !== 'true';
-      pvTheme.setAttribute('aria-pressed', String(dark));
-      pv.src = id + '.preview.html?theme=' + (dark ? 'dark' : 'light');
+    var pvThemes = $$('[data-pvtheme]');
+    pvThemes.forEach(function (b) {
+      b.addEventListener('click', function () {
+        pvThemes.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        pv.src = id + '.preview.html?theme=' + b.getAttribute('data-pvtheme');
+      });
     });
 
     var tgt = $('#target'); if (tgt) tgt.addEventListener('input', refreshPrompts);

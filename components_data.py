@@ -22,27 +22,33 @@ COMPONENTS = [
     dict(
         id='button',
         name='Button',
-        desc='KRDS 표준 버튼. 유형 3종(Primary, Secondary, Tertiary), 크기 5종(XLarge~XSmall), 상태 4종(기본, 호버, 눌림, 비활성), 아이콘 위치 3종입니다.',
+        desc='KRDS 표준 버튼. 유형 3종(Primary, Secondary, Tertiary) × 크기 5종(XLarge~XSmall) × 상태 4종(기본, 호버, 눌림, 비활성) = 60가지, 아이콘 위치 3종, 텍스트 버튼입니다.',
         classes=['ds-btn', 'ds-btn-text'],
-        krds=[('Button 컴포넌트', '300:26057'), ('Button 가이드', '4768:29663')],
+        krds=[('Button 변형 60종', '305:2236'), ('Button 컴포넌트', '300:26057'), ('Button 가이드', '4768:29663')],
         demos=[
-            dict(label='유형 (Type) — 사용자 과업의 중요도에 따라 위계를 나눕니다', markup='''<button class="ds-btn ds-btn--primary" type="button">Primary</button>
+            dict(label='유형 (Type) — 사용자 과업, 플로우의 중요도에 따라 위계를 나눕니다', markup='''<button class="ds-btn ds-btn--primary" type="button">Primary</button>
 <button class="ds-btn ds-btn--secondary" type="button">Secondary</button>
 <button class="ds-btn ds-btn--tertiary" type="button">Tertiary</button>'''),
-            dict(label='크기 (Size) — xl 64 · lg 56(기본) · md 48 · sm 40 · xs 32', markup='''<button class="ds-btn ds-btn--primary ds-btn--xl" type="button">XLarge</button>
+            dict(label='크기 (Size) — 콘텐츠 안에서 위계에 맞는 크기. xl 64 · lg 56(기본) · md 48 · sm 40 · xs 32', markup='''<button class="ds-btn ds-btn--primary ds-btn--xl" type="button">XLarge</button>
 <button class="ds-btn ds-btn--primary ds-btn--lg" type="button">Large</button>
 <button class="ds-btn ds-btn--primary ds-btn--md" type="button">Medium</button>
 <button class="ds-btn ds-btn--primary ds-btn--sm" type="button">Small</button>
 <button class="ds-btn ds-btn--primary ds-btn--xs" type="button">XSmall</button>'''),
-            dict(label='상태 (State) — 기본 · 눌러서 호버/눌림 확인 · 비활성(disabled 속성)', markup='''<button class="ds-btn ds-btn--primary" type="button">기본</button>
+            dict(label='상태 (State) — 기본 · 호버 · 눌림은 마우스로 확인 · 비활성은 disabled 속성', markup='''<button class="ds-btn ds-btn--primary" type="button">기본</button>
 <button class="ds-btn ds-btn--primary" type="button" disabled>비활성</button>
 <button class="ds-btn ds-btn--secondary" type="button">기본</button>
 <button class="ds-btn ds-btn--secondary" type="button" disabled>비활성</button>
 <button class="ds-btn ds-btn--tertiary" type="button">기본</button>
 <button class="ds-btn ds-btn--tertiary" type="button" disabled>비활성</button>'''),
-            dict(label='아이콘 (Icon) — 왼쪽 · 오른쪽 · 양쪽. 아이콘 색은 글자색을 따릅니다', markup='''<button class="ds-btn ds-btn--primary" type="button"><span class="ds-btn__icon ds-btn__icon--download" aria-hidden="true"></span>다운로드</button>
+            dict(label='유형 × 크기 — 3종 × 5종 전체', markup='''<div class="demo-matrix">
+<button class="ds-btn ds-btn--primary ds-btn--xl" type="button">XLarge</button><button class="ds-btn ds-btn--primary ds-btn--lg" type="button">Large</button><button class="ds-btn ds-btn--primary ds-btn--md" type="button">Medium</button><button class="ds-btn ds-btn--primary ds-btn--sm" type="button">Small</button><button class="ds-btn ds-btn--primary ds-btn--xs" type="button">XSmall</button>
+<button class="ds-btn ds-btn--secondary ds-btn--xl" type="button">XLarge</button><button class="ds-btn ds-btn--secondary ds-btn--lg" type="button">Large</button><button class="ds-btn ds-btn--secondary ds-btn--md" type="button">Medium</button><button class="ds-btn ds-btn--secondary ds-btn--sm" type="button">Small</button><button class="ds-btn ds-btn--secondary ds-btn--xs" type="button">XSmall</button>
+<button class="ds-btn ds-btn--tertiary ds-btn--xl" type="button">XLarge</button><button class="ds-btn ds-btn--tertiary ds-btn--lg" type="button">Large</button><button class="ds-btn ds-btn--tertiary ds-btn--md" type="button">Medium</button><button class="ds-btn ds-btn--tertiary ds-btn--sm" type="button">Small</button><button class="ds-btn ds-btn--tertiary ds-btn--xs" type="button">XSmall</button>
+</div>'''),
+            dict(label='아이콘 (Icon) — 왼쪽 · 오른쪽 · 양쪽. 아이콘 색은 유형과 상태를 따릅니다', markup='''<button class="ds-btn ds-btn--primary" type="button"><span class="ds-btn__icon ds-btn__icon--download" aria-hidden="true"></span>다운로드</button>
 <button class="ds-btn ds-btn--secondary" type="button">다음<span class="ds-btn__icon ds-btn__icon--arrow-right" aria-hidden="true"></span></button>
-<button class="ds-btn ds-btn--tertiary" type="button"><span class="ds-btn__icon ds-btn__icon--download" aria-hidden="true"></span>저장<span class="ds-btn__icon ds-btn__icon--arrow-right" aria-hidden="true"></span></button>'''),
+<button class="ds-btn ds-btn--tertiary" type="button"><span class="ds-btn__icon ds-btn__icon--download" aria-hidden="true"></span>저장<span class="ds-btn__icon ds-btn__icon--arrow-right" aria-hidden="true"></span></button>
+<button class="ds-btn ds-btn--primary" type="button" disabled><span class="ds-btn__icon ds-btn__icon--download" aria-hidden="true"></span>비활성</button>'''),
             dict(label='가로 꽉 채움 (block)', layout='col',
                  markup='<button class="ds-btn ds-btn--primary ds-btn--lg ds-btn--block" type="button">결제하기</button>'),
             dict(label='텍스트 버튼 (Button_text) — lg 40 · md 32 · sm 24. 배경과 테두리가 없습니다', markup='''<button class="ds-btn-text" type="button">Large</button>
@@ -52,10 +58,10 @@ COMPONENTS = [
 <button class="ds-btn-text" type="button"><span class="ds-btn__icon ds-btn__icon--download" aria-hidden="true"></span>저장</button>'''),
         ],
         notes=[
-            '한 화면의 1차 동작(CTA)에는 Primary 를 하나만 쓴다. 보조 동작은 Secondary, 그 아래 위계는 Tertiary, 가장 약한 동작은 텍스트 버튼(`ds-btn-text`).',
-            '크기는 클래스로 정한다(`--xl` 64, 기본 56, `--md` 48, `--sm` 40, `--xs` 32). 높이를 직접 지정하지 않는다. 콘텐츠 안에서 위계에 맞는 크기를 고른다.',
-            '상태(호버, 눌림)는 CSS 가 자동으로 바꾼다. 비활성은 `disabled` 속성으로만 만든다. 클래스로 흉내 내지 않는다.',
-            '아이콘은 `<span class="ds-btn__icon ds-btn__icon--download" aria-hidden="true">` 을 글자 앞(왼쪽), 뒤(오른쪽), 양쪽에 둔다. 아이콘 색은 `currentColor` 라서 상태와 다크 모드를 따라간다.',
+            '유형 3종: 한 화면의 1차 동작(CTA)에는 Primary 를 하나만 쓴다. 보조 동작은 Secondary, 그 아래 위계는 Tertiary, 가장 약한 동작은 텍스트 버튼(`ds-btn-text`).',
+            '크기 5종은 클래스로 정한다: `--xl` 64, 기본(lg) 56, `--md` 48, `--sm` 40, `--xs` 32. 높이를 직접 지정하지 않는다. 최소 폭은 크기마다 정해져 있다(98·90·78·64·60).',
+            '상태 4종: 호버, 눌림은 CSS 가 자동으로 바꾼다. 비활성은 `disabled` 속성으로만 만든다. 비활성은 유형과 관계없이 같은 회색 면(`button-disabled-fill`)이다.',
+            '아이콘은 `<span class="ds-btn__icon ds-btn__icon--download" aria-hidden="true">` 을 글자 앞(왼쪽), 뒤(오른쪽), 양쪽에 둔다. 크기 24(xl·lg), 20(md), 16(sm·xs). Primary 는 흰색, Secondary 는 파란색, Tertiary·텍스트는 회색, 비활성은 연한 회색.',
             '링크로 이동하는 동작은 `<a class="ds-btn …">` 로 같은 클래스를 쓴다.',
             '키보드 포커스 링(2px)은 자동으로 나온다. `outline: none` 으로 지우지 않는다. 포커스 링 두께와 간격은 KRDS 파일에 정의가 없어서 임시값이다.',
             '글꼴은 KRDS 의 Pretendard GOV 이다. 페이지에 `pretendard-gov-dynamic-subset.min.css` 를 불러온다.',
